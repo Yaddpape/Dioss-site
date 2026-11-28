@@ -118,7 +118,9 @@ canvas{position:absolute;inset:0}
   var CFG = {
     avant: Q.get('avant') || '',
     apres: Q.get('apres') || '',
-    chrono: Q.has('chrono') ? +Q.get('chrono') : 90
+    chrono: Q.has('chrono') ? +Q.get('chrono') : 90,
+    titre: Q.get('titre') || 'Hotte grasse ?',
+    reel: Q.get('reel') === '1' // 1 = images confirmées réelles (BENET, vraie surface)
   };
   var REAL = !!(CFG.avant && CFG.apres && Q.has('chrono'));
   var DUR = 15;
@@ -312,7 +314,7 @@ canvas{position:absolute;inset:0}
     return R[0];
   }
   // ---- titres par séquence ----
-  var TT = [[0, 7.9, 'Hotte grasse ?', 'Chrono lancé !'], [7.9, 11.9, 'BENET', 'Action choc !'], [11.9, 99, 'Décolle', 'la graisse !']];
+  var TT = [[0, 7.9, CFG.titre, 'Chrono lancé !'], [7.9, 11.9, 'BENET', 'Action choc !'], [11.9, 99, 'Décolle', 'la graisse !']];
   // Un titre ne déborde jamais : la taille baisse jusqu'à tenir dans 900 px.
   function setTitle(el, txt) {
     if (el.textContent === txt) return;
@@ -323,8 +325,12 @@ canvas{position:absolute;inset:0}
   function fmtc(s) { var c = Math.floor((s % 1) * 100); return fmt(Math.floor(s)) + '<span style="font-size:56px;opacity:.85">.' + (c < 10 ? '0' : '') + c + '</span>'; }
 
   // ---- vidéos réelles, si fournies ----
-  var V = {};
+  var V = {}, IM = {};
   function addVideo(key, src) {
+    if (/\.(jpe?g|png|webp)$/i.test(src)) { // photo : zoom lent pour la garder vivante
+      var im = document.createElement('img'); im.src = src; im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%';
+      $(key).innerHTML = ''; $(key).appendChild(im); IM[key] = im; return;
+    }
     var v = document.createElement('video'); v.src = src; v.muted = true; v.playsInline = true; v.preload = 'auto';
     $(key).innerHTML = ''; $(key).appendChild(v); V[key] = v;
   }
@@ -340,7 +346,7 @@ canvas{position:absolute;inset:0}
     });
   }
   // Une illustration reste marquée comme telle sur chaque image où elle apparaît.
-  if (!CFG.avant || !CFG.apres) $('mq').textContent = 'ILLUSTRATION';
+  if (!CFG.avant || !CFG.apres || !CFG.reel) $('mq').textContent = 'ILLUSTRATION';
   else if (!Q.has('chrono')) $('mq').textContent = 'TEMPS RÉEL À FOURNIR';
   else $('mq').style.display = 'none';
   if (Q.has('chrono')) $('ex').style.display = 'none';
@@ -348,6 +354,8 @@ canvas{position:absolute;inset:0}
   function draw(t) {
     t = cl(t, 0, DUR);
     drawFx(t); drawIll(t); camera(t);
+    if (IM.avant) IM.avant.style.transform = 'scale(' + (1 + .12 * prog(t, 0, 6)) + ')';
+    if (IM.apres) IM.apres.style.transform = 'scale(' + (1.12 - .1 * outCubic(prog(t, 5, 3))) + ')';
     // titres
     for (var i = 0; i < TT.length; i++) if (t >= TT[i][0] && t < TT[i][1]) {
       var a = TT[i][0], v1 = slam(t, a + (i ? .02 : 0), TT[i][1]), v2 = slam(t, a + .12, TT[i][1]);
@@ -411,7 +419,7 @@ canvas{position:absolute;inset:0}
   window.ready = document.fonts.ready.then(function () {
     return Promise.all(['900 40px Archivo', '800 40px Archivo', '600 20px Inter'].map(function (f) { return document.fonts.load(f); }));
   }).then(function () {
-    return Promise.all(Object.keys(V).map(function (k) { return new Promise(function (res) { var v = V[k]; if (v.readyState >= 1) res(); else { v.addEventListener('loadedmetadata', res); v.addEventListener('error', res); } }); }));
+    return Promise.all(Object.keys(IM).map(function (k) { return IM[k].decode().catch(function () {}); }).concat(Object.keys(V).map(function (k) { return new Promise(function (res) { var v = V[k]; if (v.readyState >= 1) res(); else { v.addEventListener('loadedmetadata', res); v.addEventListener('error', res); } }); })));
   });
   if (Q.has('render')) { window.ready.then(function () { draw(0); }); return; }
   fit(); addEventListener('resize', fit);

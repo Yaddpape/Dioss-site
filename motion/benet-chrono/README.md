@@ -17,6 +17,16 @@ Sans vidéos, l'avant/après est une hotte inox dessinée : graisse et coulures,
 node motion/render.js benet-chrono motion/out/benet-chrono-illustration.mp4
 ```
 
+## Avec vos photos ou vidéos
+
+`avant` et `apres` acceptent une vidéo (`.mp4`) ou une photo (`.jpg`, `.png`, avec un zoom lent). Les médias vont dans `media/`, qui n'est pas versionné : le dépôt est public et ces images peuvent montrer des personnes.
+
+```
+node motion/render.js benet-chrono motion/out/benet-chrono-photos.mp4 "avant=media/avant.jpg&apres=media/apres.jpg&titre=Crédence grasse ?"
+```
+
+La mention « ILLUSTRATION » ne disparaît qu'avec `reel=1`, à mettre seulement si les images sont de vraies prises avec BENET sur la même surface. Le chrono garde « EXEMPLE » tant que `chrono=` (le vrai temps, en secondes) n'est pas donné.
+
 ## Pour la version avec vraies vidéos
 
 Il faut trois vraies choses, filmées le même jour sur la même surface :

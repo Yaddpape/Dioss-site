@@ -4,3 +4,4 @@ node_modules/
 motion/out/
 motion/**/*.mp4
 motion/**/*.mov
+motion/*/media/
