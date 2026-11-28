@@ -2,99 +2,164 @@
 
 À lire en entier avant de concevoir, générer ou animer quoi que ce soit.
 
-Sources : le site tel que codé dans ce thème (`assets/css/main.css`, `assets/js/main.js`, `front-page.php`), les images de `assets/img/` et deux couvertures TikTok réelles (`assets/img/videos/`). Aucun dossier `examples/` : le site lui-même sert de référence. Là où ces sources ne disent rien, c'est écrit **ASK ME** : demander avant de choisir.
+Sources :
+- vos visuels de marque, reçus le 28 novembre 2026 et rangés dans `examples/` : affiches promo, catalogue, packshots, logo ;
+- le site tel que codé dans ce thème (`assets/css/main.css`, `assets/js/main.js`, `front-page.php`) ;
+- les couvertures TikTok réelles (`assets/img/videos/`).
 
-## 0. Deux looks : lequel pour quel travail
+Cinq photos reçues montrent des personnes : elles ne sont pas dans le dépôt, qui est public, et sont décrites au §8. Une couleur marquée « éch. » a été échantillonnée sur une image : à remplacer par votre code exact dès que vous l'avez. Là où les sources ne disent rien, c'est écrit **ASK ME** : demander avant de choisir.
 
-- **A. Prestige** (le site) : fonds bleu nuit et noir, or, photos de produits en studio, grain argentique, gestes lents et précis.
-- **B. Terrain** (TikTok @monsieur.dioss) : vraies vidéos de chantier filmées au téléphone, titres gras vert citron cernés de noir, numéro WhatsApp en rouge, mascotte sur fond vert.
+## 0. Trois looks : lequel pour quel travail
 
-**ASK ME** : quel look est le look maître, ou lequel va avec quel travail (par exemple produits et formation en A, preuves de chantier en B). Tout ce qui suit décrit le look A, sauf mention contraire.
+| Look | D'où il vient | Pour quoi (proposé) |
+|---|---|---|
+| **C. Promo produit** | vos affiches, votre catalogue, vos packshots | vidéos produits, promos, recrutement |
+| **A. Prestige** | le site | site, formation, image de marque |
+| **B. Terrain** | TikTok @monsieur.dioss | preuves de chantier, en vraies vidéos |
+
+**ASK ME** : valider cette répartition. Le look C domine vos visuels : il est décrit en premier dans chaque section.
 
 ## 1. Couleurs
 
+**Marque : logo et affiches (éch.)**
+
 | Hex | Rôle |
 |---|---|
-| `#07080B` | Noir. Fond principal. |
-| `#0A1428` | Bleu nuit. Fond des grandes scènes (ouverture, sections). |
-| `#0F1C38` | Bleu nuit clair. Dégradés et cartes. |
-| `#D9B25A` | Or. Le seul accent : mots clés, filets, boutons, contours, sceau. |
-| `#F0CD7A` | Or clair. Survol, éclat de la lame. |
-| `#FFF3CF` | Pointe de lumière de la lame dorée. |
-| `#7A5A12` | Or sombre. Fin des dégradés or, icônes sur fond clair. |
-| `#FFFFFF` | Titres sur fond sombre. |
-| `#E8ECF3` | Texte courant sur fond sombre. |
-| `#C3CBD9` | Chapeaux et textes secondaires. |
-| `#9AA6BC` | Mentions discrètes. |
-| `#22314F` | Filets et bordures sur fond sombre. |
-| `#1E283D` | Mots « éteints » du manifeste avant qu'ils s'allument. |
-| `#132449` | Halo bleu en coin des sections sombres. |
-| `#F5F6F8` | Papier. Sections claires, boutique. |
-| `#0E1526` | Texte sur papier. |
-| `#1FAF5A` | WhatsApp. Uniquement pour un appel à écrire sur WhatsApp. |
+| `#021652` | Bleu marine du logo « Monsieur DIOSS » et du slogan. |
+| `#F50715` | Rouge du cadre du logo et du trait sous le slogan. |
+| `#0498FB` | Étoile bleue à quatre branches du logo. |
+| `#00163F` | Bandeau « Commandez dès maintenant ! », pastille AVANT. |
+| `#FEDF10` | Étiquettes de prix, rond du téléphone, mot en valeur (« maintenant »). |
+| `#FEEA13` → `#F6B712` | Dégradé jaune-or de la 2e ligne des grands titres, reflet `#FDF35F`. |
+| `#6E0201` | Prix sur étiquette jaune. |
+| `#046003` | Pastille APRÈS. |
+| `#FFFFFF` | 1re ligne des grands titres, cartouche du logo, légendes des cases. |
 
-Look B : vert citron, rouge, et les couleurs de la mascotte (vert, jaune, rouge du drapeau sénégalais). **ASK ME** : leurs hex exacts (une couleur lue sur un JPEG n'est jamais juste).
+**Un univers par produit**
+
+| Produit | Couleur (éch.) | Univers sur vos visuels |
+|---|---|---|
+| BENET Dégraissant | `#F66003` orange | étiquette noire, étincelles dorées sur fond brun-noir, cuisine inox |
+| Nettoyant Carreaux & WC | `#ADEB3F` vert citron | salle de bain blanche et bleu clair, citron vert |
+| Nettoyant Carreaux & WC ULTRA | `#EA0A18` rouge | fond rouge, hibiscus |
+| BENET Spray désinfectant | `#0285F2` bleu | bleu et blanc, reflets, « 70 % d'alcool » |
+| NDOMBO+ Déboucheur Express | rouge et noir | éclairs, feu |
+| NDOMBO Déboucheur et anti-odeur | brun et blanc | poudre en pot |
+| BENET Carbon Remover | noir | fond noir |
+| Décapant Choc HCl | violet | pictogramme danger, « Utiliser avec précaution » |
+
+NDOMBO+, NDOMBO, Carbon Remover et Décapant : codes exacts **ASK ME**.
+
+**Site, look A (codes saisis dans `main.css`)**
+
+| Hex | Rôle |
+|---|---|
+| `#07080B` | Noir, fond principal. |
+| `#0A1428` | Bleu nuit, grandes scènes. |
+| `#0F1C38` | Bleu nuit clair, dégradés et cartes. |
+| `#D9B25A` | Or, le seul accent : mots clés, filets, boutons, contours. |
+| `#F0CD7A` / `#FFF3CF` / `#7A5A12` | Or clair, pointe de lumière, or sombre. |
+| `#FFFFFF` / `#E8ECF3` / `#C3CBD9` / `#9AA6BC` | Titres, texte, chapeaux, mentions. |
+| `#22314F` | Filets sur fond sombre. |
+| `#1E283D` | Mots éteints du manifeste. |
+| `#132449` | Halo bleu en coin de section. |
+| `#F5F6F8` / `#0E1526` | Papier et texte sur papier. |
+| `#1FAF5A` | WhatsApp, uniquement pour un appel à écrire sur WhatsApp. |
+
+**Look B** : vert citron et rouge des textes TikTok, codes exacts **ASK ME**.
 
 ## 2. Typographie
 
-- **Archivo 900** pour les titres, **800** pour les boutons et les sur-titres, **Inter 400–700** pour le texte.
-- Titres : interlettrage −0,022 em, interligne 1,02 à 1,08. Les mots clés passent en or, sans italique.
+**Look C**
+- Logo : « Monsieur » au-dessus de « DIOSS », plus grand, en linéale très grasse légèrement inclinée, bleu marine dans un cartouche blanc aux coins arrondis cerclé de rouge. Étoile bleue en haut à droite. Slogan « Le patron de la propreté » en italique bleu marine, souligné d'un trait rouge à main levée. Référence : `examples/logo-reference.png`.
+- Grands titres : capitales très grasses et géométriques, en relief (biseau, ombre portée). Ligne 1 blanche, ligne 2 jaune-or dégradé, point d'exclamation. Exemples : « DÉCOLLE / LA GRAISSE COLLÉE ! », « LE BOUCHON / N'A AUCUNE CHANCE ! ».
+- Noms de produits et étiquettes : capitales grasses condensées (« BENET », « AVANT », « HOTTES ASPIRANTES »).
+- Phrases manuscrites : « Le patron de la propreté ! », « La propreté à portée de main ! » en écriture script, soulignées en jaune.
+- Noms exacts des polices : **ASK ME**. Sans réponse, prendre celles du site.
+
+**Look A**
+- Archivo 900 pour les titres, 800 pour les boutons et sur-titres, Inter 400–700 pour le texte.
+- Titres : interlettrage −0,022 em, interligne 1,02 à 1,08, mots clés en or sans italique.
 - Sur-titre : 13 px, 700, capitales, interlettrage 0,18 em, or, précédé d'un filet de 28 px.
 - Chiffres et mots en écho : en contour (texte transparent, trait or de 1 à 1,2 px).
-- Tailles sur le site : titre d'ouverture 38–70 px, titre de section 30–48 px, manifeste 30–70 px, bande plein écran 34–80 px, chapeau 16–19 px, texte 16 px.
-- Tailles en vidéo (1080 × 1920, 1920 × 1080) : **ASK ME**.
+- Tailles sur le site : ouverture 38–70 px, section 30–48 px, manifeste 30–70 px, bande plein écran 34–80 px, chapeau 16–19 px, texte 16 px.
 
-## 3. Timing
+Tailles en vidéo : **ASK ME**.
 
-**Entrées**
-- Apparition standard : fondu et montée de 26 px en 0,8 s. Éléments voisins décalés de 0,08 s.
+## 3. Composition (look C, d'après vos affiches)
+
+- **Formats** : 4:5 (1122 × 1402, 1792 × 2240) pour le fil ; 9:16 (768 × 1376, 1008 × 1792) pour TikTok et les stories ; 1:1 pour la mascotte.
+- **Haut** : la promesse en deux lignes, puis « Monsieur DIOSS <PRODUIT> – <bénéfice> ».
+- **Centre** : le produit en héros, de face, dans un halo et des rayons de lumière. Autour, quatre cases AVANT/APRÈS : découpe en diagonale, pastille AVANT bleu marine à gauche, APRÈS verte à droite, légende en capitales dans un cartouche blanc, cadre doré arrondi.
+- **Bénéfices** : trois, chacun avec une icône ronde, séparés par des filets.
+- **Prix** : étiquettes jaunes, ancien prix barré de rouge, nouveau prix en bordeaux. Macaron rouge en étoile, incliné (« PRIX DÉCOUVERTE », « PROMO −40 % »). Date de validité dessous.
+- **Bas** : bandeau bleu marine « Commandez dès maintenant ! | 77 252 66 52 – Dakar et banlieue », rond jaune avec le téléphone, « maintenant » en jaune.
+
+## 4. Timing
+
+**Look C** : vos affiches sont fixes. Rythme, durées, tenues et sorties : **ASK ME** (plus rapide et plus énergique que le site, ou aussi posé ?).
+
+**Look A**
+- Apparition standard : fondu et montée de 26 px en 0,8 s, éléments voisins décalés de 0,08 s.
 - Ligne qui se trace : de gauche à droite en 1,8 s, puis des points qui éclosent (0,5 s, petit rebond), un toutes les 0,45 s.
 - Manifeste : les mots s'allument un par un, de `#1E283D` à blanc (mots clés en or), 0,35 s par mot.
-- Compteur : 1,4 s, qui ralentit à la fin. Seulement de vrais chiffres.
-- Ouverture signature : environ 2,5 s en tout, détaillée au §7.
+- Compteur : 1,4 s, ralenti à la fin. Seulement de vrais chiffres.
+- Tenue : un élément entré reste et vit lentement. L'image zoome de 1,03 à 1,12 en 24 s (aller-retour), le sceau fait un tour en 22 s, le bandeau de signatures défile en 38 s.
+- Sorties : sur le site, rien ne repart. Seule la vitre ternie disparaît d'un coup une fois balayée. En vidéo : **ASK ME**.
+- Référence de vitesse (interactions) : réaction en 0,2–0,3 s, soulèvement de 2 à 4 px, zoom photo à 1,05–1,06 en 1 à 1,1 s.
 
-**Tenue**
-- Une fois entré, un élément reste et vit lentement : l'image zoome de 1,03 à 1,12 en 24 s (aller-retour), le sceau fait un tour en 22 s, le bandeau de signatures défile en 38 s.
+Images par seconde : **ASK ME**.
 
-**Sorties**
-- Sur le site, rien ne repart. Seule la vitre ternie disparaît d'un coup, une fois balayée.
-- **ASK ME** : comment un plan quitte l'écran en vidéo.
+## 5. Mouvement
 
-**Référence de vitesse (interactions)** : réaction en 0,2–0,3 s, soulèvement de 2 à 4 px ; zoom photo à 1,05–1,06 en 1 à 1,1 s.
+**Look C : ce que vos images appellent** (dosage : **ASK ME**)
+- Étoiles à quatre branches qui scintillent sur les surfaces propres : la même forme que les étincelles du site.
+- Découpe diagonale AVANT → APRÈS : le même geste que le coup de raclette du site. Seulement avec de vraies images (§7, règle 4).
+- Brume du pulvérisateur, mousse dans la bouteille, éclaboussures d'eau.
+- Halo et rayons derrière le produit. Particules dorées (BENET Dégraissant), éclairs (NDOMBO+), hibiscus (ULTRA), citron vert (Carreaux & WC).
+- Macarons promo qui se posent comme un tampon, trait rouge qui barre l'ancien prix.
+- Mascotte : pointe le spectateur du doigt, lève le pouce, serre le poing.
 
-## 4. Mouvement
+**Look A**
+- Courbes : pour entrer, départ vif et arrivée douce, `cubic-bezier(.2,.7,.2,1)`. Pour un geste qui traverse l'écran (la raclette) : lent, rapide, posé, `cubic-bezier(.62,0,.28,1)`. Pour tracer une ligne : `cubic-bezier(.6,0,.2,1)`. Un seul rebond, petit, pour les points d'étape : `cubic-bezier(.3,1.6,.5,1)`. Linéaire seulement pour les rotations et les défilements continus.
+- Rythme lent et posé. Le mouvement le plus rapide est le reflet qui traverse un bouton (0,75 à 1,1 s).
+- Parallaxe douce : l'image d'une bande plein écran glisse de 16 % de sa hauteur pendant toute la traversée.
+- Geste signature, le coup de raclette : une lame dorée inclinée de 16 % traverse l'image de gauche à droite et révèle le propre sous le terne.
+- Lumière : un halo or (`rgba(217,178,90,.24)`, rayon 420 px) suit le pointeur sur les cartes.
+- Fait main : grain argentique fixe sur toute l'image, brume granuleuse sur la vitre ternie.
+- Mouvement réduit : sur le site, tout est coupé avec `prefers-reduced-motion`. En vidéo : **ASK ME**.
 
-- **Courbes.** Pour entrer : départ vif, arrivée douce, `cubic-bezier(.2,.7,.2,1)`. Pour un geste qui traverse l'écran (la raclette) : lent, rapide, posé, `cubic-bezier(.62,0,.28,1)`. Pour tracer une ligne : `cubic-bezier(.6,0,.2,1)`. Le seul rebond de la marque, petit, est celui des points d'étape : `cubic-bezier(.3,1.6,.5,1)`. Mouvement linéaire seulement pour les rotations et les défilements continus.
-- **Rythme.** Lent et posé. Le mouvement le plus rapide de la marque est le reflet qui traverse un bouton (0,75 à 1,1 s).
-- **Profondeur.** Parallaxe douce : l'image d'une bande plein écran glisse de 16 % de sa hauteur pendant toute la traversée.
-- **Geste signature.** Le coup de raclette : une lame dorée inclinée de 16 % traverse l'image de gauche à droite et révèle le propre sous le terne. Des étincelles à quatre branches s'allument après son passage.
-- **Lumière.** Un halo or (`rgba(217,178,90,.24)`, rayon 420 px) suit le pointeur sur les cartes.
-- **Fait main.** Grain argentique fixe sur toute l'image, brume granuleuse sur la vitre ternie.
-- **Images par seconde** : **ASK ME** (le site anime au rythme de l'écran).
-- **Mouvement réduit.** Sur le site, toute animation est coupée avec `prefers-reduced-motion`. En vidéo : **ASK ME**.
+## 6. Texture et finition
 
-## 5. Texture et finition
+**Look C**
+- Couleurs saturées et lumineuses, titres en relief avec ombre portée, halos derrière les produits, reflets et mousse sur les liquides.
+- Fonds : brun-noir à étincelles dorées (BENET Dégraissant), rouge à éclairs (NDOMBO+), rouge dégradé (ULTRA), bleu roi à liserés dorés (catalogue), marché de Dakar au soleil (recrutement).
+- Packshots : fond blanc de studio, cuisine claire floutée, ou marbre noir veiné d'or avec distributeur doré.
 
-- Grain argentique (bruit fractal) à 4,5 % d'opacité sur toute l'image.
-- Voiles sombres sur les photos pour que le blanc reste lisible : noir à 94 % vers 20 % de gauche à droite, ou à 96 % en bas vers 25 % en haut.
-- Or métal pour la lame : `#7A5A12` → `#D9B25A` → `#FFF3CF` → `#F0CD7A` → noir.
+**Look A**
+- Grain argentique à 4,5 % d'opacité sur toute l'image.
+- Voiles sombres sur les photos : noir à 94 % vers 20 % de gauche à droite, ou à 96 % en bas vers 25 % en haut.
+- Or métal de la lame : `#7A5A12` → `#D9B25A` → `#FFF3CF` → `#F0CD7A` → noir.
 - Reflet : une bande blanche à 60 %, inclinée à 110°, qui traverse une fois un bouton or.
 - Coins arrondis : cartes 18–20 px, boutons 12 px, pastilles entièrement rondes. Filets de 1 px `#22314F`.
-- Halo radial bleu `#132449` dans un coin des sections sombres.
 - Grand mot-symbole « MONSIEUR DIOSS » en contour (trait `#4A3C18`, 1,4 px) pour signer la fin.
-- Images : produits de studio sur fond sombre avec reflets dorés, laboratoire, éclaboussures d'eau bleue. Aucune personne générée.
 
-## 6. Ne jamais
+## 7. Ne jamais
 
 1. Présenter un faux témoignage, un faux avis, un faux chiffre ou une fausse démonstration comme réels.
-2. Inventer un produit, un prix ou une offre. Seulement les vrais produits et leurs vraies photos (`assets/img/produits/`).
-3. Montrer de la Javel mélangée à un acide, ou un produit manipulé sans gants ni aération.
-4. Générer des personnes. Les personnes ne viennent que de vraies vidéos de chantier.
+2. Inventer un produit, un prix ou une offre, ou afficher une promo hors de sa période de validité.
+3. Montrer de la Javel avec un acide (comme le Décapant Choc HCl), ou un produit manipulé sans gants ni aération.
+4. Présenter une image générée comme réelle : un avant/après animé vient de vraies images (chantiers, essais), et une personne générée n'est jamais présentée comme une vraie cliente ou une vraie employée.
 5. Poser un texte illisible : contraste AA au minimum, lisible sur un téléphone de 390 px de large.
 
 **ASK ME** : la chose que votre motion ne doit jamais faire, dans vos mots.
 
-## 7. Exemple réussi : l'ouverture de l'accueil, « le coup de raclette »
+## 8. Mascotte et personnes
+
+- **La mascotte** : homme souriant, barbe, lunettes de protection, casquette blanche « M.DIOSS », t-shirt aux couleurs du Sénégal (vert, jaune, rouge, étoile verte), tablier blanc « M.DIOSS » souligné de rouge, gants bleus, pulvérisateur à la main. Elle existe en dessin (étiquettes, affiches, `assets/img/logo-mascotte.jpg`) et en photo réaliste (reçue, hors dépôt).
+- **Photos avec des personnes, reçues mais hors dépôt** : trois selfies au miroir dans la même salle de bain (deux personnes, dont l'une en polo vert citron Monsieur DIOSS), qui tiennent BENET Dégraissant et Nettoyant Carreaux ; un homme en salopette bleue et tablier Monsieur DIOSS ; un homme penché sur le bidon BENET de 5 L. **ASK ME** : vraies personnes (équipe, ambassadrices) ou images générées ? Peut-on générer des personnes pour les vidéos ?
+
+## 9. Exemple réussi : l'ouverture du site, « le coup de raclette » (look A)
 
 1. **0 – 0,5 s.** La photo du salon est couverte d'une vitre ternie : floue, désaturée, assombrie, granuleuse. Le titre blanc (Archivo 900, mot clé en or) est déjà net au premier plan.
 2. **0,5 – 2,4 s.** Une lame de raclette dorée, inclinée, traverse l'image de gauche à droite en 1,9 s : lente au départ, rapide au milieu, posée à l'arrivée. Derrière elle, la photo est nette et en couleurs, et un reflet clair suit la lame.
@@ -102,4 +167,4 @@ Look B : vert citron, rouge, et les couleurs de la mascotte (vert, jaune, rouge 
 4. **2,4 – 3,5 s.** Un reflet traverse une fois le bouton or.
 5. **Tout du long.** La photo zoome lentement (1,03 → 1,12 en 24 s) et le sceau doré « LE PATRON DE LA PROPRETÉ » tourne d'un tour en 22 s.
 
-Pourquoi ça marche : un seul geste, celui du métier (on nettoie une vitre), une seule couleur d'accent, et le résultat propre reste à l'écran.
+Pourquoi ça marche : un seul geste, celui du métier (on nettoie une vitre), une seule couleur d'accent, et le résultat propre reste à l'écran. En look C, le même geste sert l'avant/après : la raclette passe et l'APRÈS apparaît, à partir de vraies images.
