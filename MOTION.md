@@ -3,21 +3,34 @@
 À lire en entier avant de concevoir, générer ou animer quoi que ce soit.
 
 Sources :
-- vos visuels de marque, reçus le 28 novembre 2026 et rangés dans `examples/` : affiches promo, catalogue, packshots, logo ;
+- vos visuels de marque, reçus le 28 novembre 2026 et rangés dans `examples/` : affiches promo, catalogue, packshots ;
+- votre logo officiel en PNG transparent : `examples/logo.png` (sans halo, cartouche rempli) et `examples/logo-halo.png` (tel que fourni) ;
+- vos réponses du 28 novembre 2026 (cible, rythme, personnes).
 - le site tel que codé dans ce thème (`assets/css/main.css`, `assets/js/main.js`, `front-page.php`) ;
 - les couvertures TikTok réelles (`assets/img/videos/`).
 
 Cinq photos reçues montrent des personnes : elles ne sont pas dans le dépôt, qui est public, et sont décrites au §8. Une couleur marquée « éch. » a été échantillonnée sur une image : à remplacer par votre code exact dès que vous l'avez. Là où les sources ne disent rien, c'est écrit **ASK ME** : demander avant de choisir.
 
-## 0. Trois looks : lequel pour quel travail
+## 0. Les looks : lequel pour quel travail
 
-| Look | D'où il vient | Pour quoi (proposé) |
+**Validés** (28 novembre 2026) :
+
+| Look | D'où il vient | Pour quoi |
 |---|---|---|
 | **C. Promo produit** | vos affiches, votre catalogue, vos packshots | vidéos produits, promos, recrutement |
 | **A. Prestige** | le site | site, formation, image de marque |
 | **B. Terrain** | TikTok @monsieur.dioss | preuves de chantier, en vraies vidéos |
 
-**ASK ME** : valider cette répartition. Le look C domine vos visuels : il est décrit en premier dans chaque section.
+**Proposés**, plus professionnels, construits avec les mêmes couleurs et la même mascotte :
+
+| Look | L'idée | Pour quoi | Skill |
+|---|---|---|---|
+| **D. Studio** | Le produit seul sur fond sombre, éclairé comme une pub de grande marque. Rotation lente, éclaboussure dans la couleur du produit, balayage de lumière sur l'étiquette, coupes nettes au rythme. | lancement d'un produit, publicité premium | `launch-video`, `title-sequence-3d` |
+| **E. Chrono** | Le défi « en temps record » : écran partagé, un vrai chronomètre, la vraie surface avant, le produit, la vraie surface après. Le temps affiché est le temps réel. | preuve d'efficacité, cible pressée | `motion-effects` |
+| **F. Labo** | Fond blanc, inox et verre, gros plans macro sur le liquide, légendes fines comme une fiche technique. Seulement des informations de l'étiquette. | crédibilité, formation, revendeurs | `animated-chart`, `motion-effects` |
+| **G. Documentaire** | Papier, trame et titres condensés, pour raconter : fabriqué au Sénégal, de l'atelier au chantier, devenir fabricant. | formation, histoire de la marque | `vox-explainer` |
+
+Le look C est le look maître des vidéos produits : il est décrit en premier dans chaque section.
 
 ## 1. Couleurs
 
@@ -25,9 +38,11 @@ Cinq photos reçues montrent des personnes : elles ne sont pas dans le dépôt, 
 
 | Hex | Rôle |
 |---|---|
-| `#021652` | Bleu marine du logo « Monsieur DIOSS » et du slogan. |
-| `#F50715` | Rouge du cadre du logo et du trait sous le slogan. |
-| `#0498FB` | Étoile bleue à quatre branches du logo. |
+| `#003058` | Bleu marine du texte « Monsieur DIOSS » (lu sur votre logo PNG). |
+| `#C42E14` | Rouge du cadre du logo (logo PNG). |
+| `#FCEFD9` | Crème du cartouche du logo (logo PNG). |
+| `#019CC3` | Bleu du pulvérisateur et des étincelles de la mascotte (logo PNG). |
+| `#021652` / `#F50715` / `#0498FB` | Les mêmes, tels qu'imprimés sur les affiches : bleu, rouge, étoile bleue. Le logo PNG fait foi. |
 | `#00163F` | Bandeau « Commandez dès maintenant ! », pastille AVANT. |
 | `#FEDF10` | Étiquettes de prix, rond du téléphone, mot en valeur (« maintenant »). |
 | `#FEEA13` → `#F6B712` | Dégradé jaune-or de la 2e ligne des grands titres, reflet `#FDF35F`. |
@@ -71,7 +86,7 @@ NDOMBO+, NDOMBO, Carbon Remover et Décapant : codes exacts **ASK ME**.
 ## 2. Typographie
 
 **Look C**
-- Logo : « Monsieur » au-dessus de « DIOSS », plus grand, en linéale très grasse légèrement inclinée, bleu marine dans un cartouche blanc aux coins arrondis cerclé de rouge. Étoile bleue en haut à droite. Slogan « Le patron de la propreté » en italique bleu marine, souligné d'un trait rouge à main levée. Référence : `examples/logo-reference.png`.
+- Logo : « Monsieur » au-dessus de « DIOSS », plus grand, en linéale très grasse légèrement inclinée, bleu marine dans un cartouche blanc aux coins arrondis cerclé de rouge. Étoile bleue en haut à droite. Slogan « Le patron de la propreté » en italique bleu marine, souligné d'un trait rouge à main levée. Fichiers : `examples/logo.png` (sur n'importe quel fond) et `examples/logo-halo.png` (halo lumineux, pour fond sombre).
 - Grands titres : capitales très grasses et géométriques, en relief (biseau, ombre portée). Ligne 1 blanche, ligne 2 jaune-or dégradé, point d'exclamation. Exemples : « DÉCOLLE / LA GRAISSE COLLÉE ! », « LE BOUCHON / N'A AUCUNE CHANCE ! ».
 - Noms de produits et étiquettes : capitales grasses condensées (« BENET », « AVANT », « HOTTES ASPIRANTES »).
 - Phrases manuscrites : « Le patron de la propreté ! », « La propreté à portée de main ! » en écriture script, soulignées en jaune.
@@ -97,7 +112,13 @@ Tailles en vidéo : **ASK ME**.
 
 ## 4. Timing
 
-**Look C** : vos affiches sont fixes. Rythme, durées, tenues et sorties : **ASK ME** (plus rapide et plus énergique que le site, ou aussi posé ?).
+**Look C : rapide et énergique.** Le but est de donner envie et de faire décider vite.
+- **0 – 3 s, l'accroche.** Elle doit arrêter le pouce. Le problème en gros plan (graisse collée, WC entartré, évier bouché) ou la promesse choc en deux lignes (« DÉCOLLE / LA GRAISSE COLLÉE ! »). Le produit est visible avant 1,5 s. Pas de logo seul, pas d'intro lente.
+- **3 – 8 s, la preuve.** Pulvérisation, puis passage de raclette en diagonale de l'AVANT à l'APRÈS, avec de vraies images.
+- **8 – 12 s, les bénéfices.** Trois, en rafale, une icône et quatre mots au plus chacun.
+- **12 – 15 s, l'offre.** Prix en vigueur (étiquette jaune, ancien prix barré), puis bandeau « Commandez dès maintenant ! » avec le numéro, qui reste à l'écran jusqu'à la fin.
+- Durée : 15 s par défaut, 20 s au plus. Un plan dure 0,5 à 1,5 s. Entrées en 0,15 à 0,3 s avec un léger dépassement, sorties par coupe franche ou glissé rapide. Six mots au plus par carton.
+- 30 images par seconde.
 
 **Look A**
 - Apparition standard : fondu et montée de 26 px en 0,8 s, éléments voisins décalés de 0,08 s.
@@ -112,7 +133,7 @@ Images par seconde : **ASK ME**.
 
 ## 5. Mouvement
 
-**Look C : ce que vos images appellent** (dosage : **ASK ME**)
+**Look C : ce que vos images appellent**
 - Étoiles à quatre branches qui scintillent sur les surfaces propres : la même forme que les étincelles du site.
 - Découpe diagonale AVANT → APRÈS : le même geste que le coup de raclette du site. Seulement avec de vraies images (§7, règle 4).
 - Brume du pulvérisateur, mousse dans la bouteille, éclaboussures d'eau.
@@ -149,15 +170,16 @@ Images par seconde : **ASK ME**.
 1. Présenter un faux témoignage, un faux avis, un faux chiffre ou une fausse démonstration comme réels.
 2. Inventer un produit, un prix ou une offre, ou afficher une promo hors de sa période de validité.
 3. Montrer de la Javel avec un acide (comme le Décapant Choc HCl), ou un produit manipulé sans gants ni aération.
-4. Présenter une image générée comme réelle : un avant/après animé vient de vraies images (chantiers, essais), et une personne générée n'est jamais présentée comme une vraie cliente ou une vraie employée.
-5. Poser un texte illisible : contraste AA au minimum, lisible sur un téléphone de 390 px de large.
+4. Présenter une image générée comme réelle : un avant/après présenté comme un résultat vient de vraies images (chantiers, essais). Les personnes peuvent être réelles ou générées, mais une personne générée ne donne jamais un faux témoignage et n'est jamais présentée comme une vraie cliente.
+5. Inventer l'urgence : pas de faux compte à rebours, pas de « dernières pièces » ni de date limite qui n'existent pas. L'urgence vient d'une vraie offre et de sa vraie date de fin.
+6. Poser un texte illisible : contraste AA au minimum, lisible sur un téléphone de 390 px de large.
 
 **ASK ME** : la chose que votre motion ne doit jamais faire, dans vos mots.
 
 ## 8. Mascotte et personnes
 
 - **La mascotte** : homme souriant, barbe, lunettes de protection, casquette blanche « M.DIOSS », t-shirt aux couleurs du Sénégal (vert, jaune, rouge, étoile verte), tablier blanc « M.DIOSS » souligné de rouge, gants bleus, pulvérisateur à la main. Elle existe en dessin (étiquettes, affiches, `assets/img/logo-mascotte.jpg`) et en photo réaliste (reçue, hors dépôt).
-- **Photos avec des personnes, reçues mais hors dépôt** : trois selfies au miroir dans la même salle de bain (deux personnes, dont l'une en polo vert citron Monsieur DIOSS), qui tiennent BENET Dégraissant et Nettoyant Carreaux ; un homme en salopette bleue et tablier Monsieur DIOSS ; un homme penché sur le bidon BENET de 5 L. **ASK ME** : vraies personnes (équipe, ambassadrices) ou images générées ? Peut-on générer des personnes pour les vidéos ?
+- **Photos avec des personnes, reçues mais hors dépôt** : trois selfies au miroir dans la même salle de bain (deux personnes, dont l'une en polo vert citron Monsieur DIOSS), qui tiennent BENET Dégraissant et Nettoyant Carreaux ; un homme en salopette bleue et tablier Monsieur DIOSS ; un homme penché sur le bidon BENET de 5 L. Réponse du 28 novembre 2026 : photos réelles ou générées, les deux sont permises (équipe, ambassadrices), avec la règle 4 du §7. Les photos avec des personnes restent hors du dépôt public : les demander pour chaque projet.
 
 ## 9. Exemple réussi : l'ouverture du site, « le coup de raclette » (look A)
 
