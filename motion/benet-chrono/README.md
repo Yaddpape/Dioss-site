@@ -9,7 +9,15 @@ Vidéo de 15 s, 1080 × 1920, 30 i/s, pour TikTok et Reels (MOTION.md, look « C
 | 8 – 12 s | « BENET / ACTION CHOC ! », trois bénéfices de l'affiche en rafale. |
 | 12 – 15 s | Logo, prix de l'affiche en cours (valable jusqu'au 31 décembre 2026), « Commandez dès maintenant ! ». |
 
-## Pour la version publiable
+## Version illustrée (par défaut)
+
+Sans vidéos, l'avant/après est une hotte inox dessinée : graisse et coulures, brume du spray, mousse pendant « laisse agir », coup de raclette, inox qui brille. La carte porte « ILLUSTRATION » à chaque image, et le chrono « EXEMPLE » tant qu'aucun vrai temps n'est donné (`chrono=`). Effets : secousses aux impacts, coups de zoom aux changements de séquence, flash après la raclette, ondes de choc, gerbe d'étincelles à l'arrêt du chrono, rayons derrière le produit.
+
+```
+node motion/render.js benet-chrono motion/out/benet-chrono-illustration.mp4
+```
+
+## Pour la version avec vraies vidéos
 
 Il faut trois vraies choses, filmées le même jour sur la même surface :
 1. `avant.mp4` : la hotte grasse, environ 6 s, téléphone à la verticale.

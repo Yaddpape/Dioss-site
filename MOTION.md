@@ -170,7 +170,7 @@ Images par seconde : 30 en look C ; pour les autres looks, **ASK ME**.
 1. Présenter un faux témoignage, un faux avis, un faux chiffre ou une fausse démonstration comme réels.
 2. Inventer un produit, un prix ou une offre, ou afficher une promo hors de sa période de validité.
 3. Montrer de la Javel avec un acide (comme le Décapant Choc HCl), ou un produit manipulé sans gants ni aération.
-4. Présenter une image générée comme réelle : un avant/après présenté comme un résultat vient de vraies images (chantiers, essais). Les personnes peuvent être réelles ou générées, mais une personne générée ne donne jamais un faux témoignage et n'est jamais présentée comme une vraie cliente.
+4. Présenter une image générée comme réelle : un avant/après présenté comme un résultat vient de vraies images (chantiers, essais). Un avant/après dessiné est permis s'il porte la mention « ILLUSTRATION » sur chaque image où il apparaît (validé le 28 novembre 2026). Les personnes peuvent être réelles ou générées, mais une personne générée ne donne jamais un faux témoignage et n'est jamais présentée comme une vraie cliente.
 5. Inventer l'urgence : pas de faux compte à rebours, pas de « dernières pièces » ni de date limite qui n'existent pas. L'urgence vient d'une vraie offre et de sa vraie date de fin.
 6. Poser un texte illisible : contraste AA au minimum, lisible sur un téléphone de 390 px de large.
 
