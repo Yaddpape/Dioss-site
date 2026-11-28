@@ -129,7 +129,7 @@ Tailles en vidéo : **ASK ME**.
 - Sorties : sur le site, rien ne repart. Seule la vitre ternie disparaît d'un coup une fois balayée. En vidéo : **ASK ME**.
 - Référence de vitesse (interactions) : réaction en 0,2–0,3 s, soulèvement de 2 à 4 px, zoom photo à 1,05–1,06 en 1 à 1,1 s.
 
-Images par seconde : **ASK ME**.
+Images par seconde : 30 en look C ; pour les autres looks, **ASK ME**.
 
 ## 5. Mouvement
 
