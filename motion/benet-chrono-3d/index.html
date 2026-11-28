@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BENET Chrono 3D</title>
+<!--
+  Monsieur DIOSS — BENET Dégraissant, style Chrono, maquette 3D (Three.js, MOTION.md look E + look D Studio).
+  15 s, 1080 × 1920, 30 i/s. Une seule horloge : window.seek(secondes). ?render : l'export pilote seek().
+  L'avant/après est une illustration 3D : la mention « ILLUSTRATION » reste à l'écran pendant toute la séquence.
+  Paramètre : ?chrono=<vrai temps en secondes> (sinon 90, marqué « EXEMPLE »).
+-->
+<style>
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+:root{--navy:#00163F;--yellow:#FEDF10;--gold1:#FEEA13;--gold2:#F6B712;--orange:#F66003;--maroon:#6E0201;--red:#F50715;--green:#046003;--star:#0498FB}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(900px 900px at 50% 45%,#3a1704 0%,#160802 55%,#060302 100%);font-family:Inter,sans-serif;color:#fff;transform-origin:0 0}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+canvas.full{position:absolute;inset:0;width:1080px;height:1920px}
+#fx2{pointer-events:none}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,3,2,.92) 0%,rgba(6,3,2,.55) 22%,rgba(6,3,2,0) 34%,rgba(6,3,2,0) 62%,rgba(6,3,2,.6) 78%,rgba(6,3,2,.95) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.title{left:60px;right:120px;text-align:center;font:900 118px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+#t1{top:200px;color:#fff;text-shadow:0 4px 0 #b9b9b9,0 8px 0 #7a7a7a,0 14px 24px rgba(0,0,0,.7)}
+#t2{top:322px;background:linear-gradient(180deg,#FDF35F 0%,var(--gold1) 35%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #8a4a05) drop-shadow(0 12px 18px rgba(0,0,0,.7))}
+.steps{top:470px;left:60px;right:120px;display:flex;justify-content:center;gap:14px}
+.chip{font:800 34px/1 Archivo,sans-serif;text-transform:uppercase;padding:16px 22px;border-radius:999px;background:rgba(0,0,0,.55);border:2px solid rgba(254,223,16,.45);color:#fff;white-space:nowrap}
+.chip b{color:var(--yellow);margin-right:8px}
+#mq{left:80px;top:1180px;font:800 24px/1 Archivo,sans-serif;letter-spacing:.08em;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.6);color:var(--yellow)}
+.pill{font:900 40px/1 Archivo,sans-serif;padding:16px 30px;border-radius:999px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.4);top:560px}
+#pAv{left:80px;background:var(--navy)}#pAp{right:140px;background:var(--green)}
+#chrono{left:80px;top:1250px;width:560px;height:150px;border-radius:999px;background:var(--navy);box-shadow:0 0 0 4px var(--star),0 18px 40px rgba(0,0,0,.6);display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box}
+#chrono svg{width:84px;height:84px;flex:none}
+#cval{font:900 96px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--yellow);letter-spacing:-.02em}
+#ex{position:absolute;top:-40px;left:30px;font:800 24px/1 Archivo,sans-serif;letter-spacing:.1em;color:var(--yellow);background:#000;border:2px solid var(--yellow);padding:6px 10px;border-radius:6px}
+.ben{left:70px;width:500px;display:flex;align-items:center;gap:22px}
+.ben i{flex:none;width:120px;height:120px;border-radius:50%;border:4px solid var(--yellow);display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.ben i svg{width:64px;height:64px}
+.ben span{font:900 46px/1.02 Archivo,sans-serif;text-transform:uppercase}
+#logo{left:80px;top:540px;width:380px}
+.tag{top:1000px;width:300px;height:190px;border-radius:20px;background:var(--yellow);color:#111;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.tag .s{font:900 38px/1 Archivo,sans-serif;margin-top:20px}
+.tag .o{position:relative;display:inline-block;font:800 32px/1 Archivo,sans-serif;color:#6b5a2a;margin-top:10px}
+.tag .o:after{content:"";position:absolute;left:-6px;top:52%;height:5px;width:var(--k,0%);background:var(--red);transform:rotate(-8deg)}
+.tag .n{font:900 62px/1 Archivo,sans-serif;color:var(--maroon);margin-top:12px;letter-spacing:-.02em}
+#mac{left:440px;top:790px;width:180px;height:180px}
+#valid{top:1208px;left:0;right:0;text-align:center;font:600 30px/1 Inter,sans-serif;color:#fff}
+#band{left:60px;top:1262px;width:900px;height:158px;border-radius:40px;background:var(--navy);box-shadow:0 0 0 4px var(--star);display:flex;align-items:center;gap:26px;padding:0 34px;box-sizing:border-box}
+#band .ph1{width:100px;height:100px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;flex:none}
+#band .l1{font:800 44px/1.1 Archivo,sans-serif}#band .l1 em{font-style:normal;color:var(--yellow)}
+#band .l2{font:900 58px/1.1 Archivo,sans-serif;color:#fff}#band .l2 small{font:600 28px Inter,sans-serif;opacity:.9}
+</style>
+<script>window.ready = new Promise(function (r) { window.__ready = r; });</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage">
+ <div id="cam">
+  <canvas id="fx" class="full" width="1080" height="1920"></canvas>
+  <canvas id="gl" class="full"></canvas>
+  <div id="shade"></div>
+  <div id="t1" class="abs title"></div>
+  <div id="t2" class="abs title"></div>
+  <div id="steps" class="abs steps">
+    <div class="chip" id="c1"><b>1</b>Pulvérise</div>
+    <div class="chip" id="c2"><b>2</b>Laisse agir</div>
+    <div class="chip" id="c3"><b>3</b>Essuie</div>
+  </div>
+  <div id="pAv" class="abs pill">AVANT</div><div id="pAp" class="abs pill">APRÈS</div>
+  <div id="mq" class="abs">ILLUSTRATION 3D</div>
+  <div id="chrono" class="abs">
+    <div id="ex">EXEMPLE</div>
+    <svg viewBox="0 0 64 64" fill="none" stroke="#FEDF10" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="36" r="22"/><path d="M26 6h12M32 6v8M32 36l10-8"/></svg>
+    <div id="cval">00:00</div>
+  </div>
+  <div id="b1" class="abs ben"><i><svg viewBox="0 0 64 64" fill="none" stroke="#FEDF10" stroke-width="5" stroke-linejoin="round"><path d="M32 6C22 20 14 30 14 40a18 18 0 0 0 36 0C50 30 42 20 32 6z"/><path d="M24 42a8 8 0 0 0 8 8" stroke-linecap="round"/></svg></i><span>Dégraisse en profondeur</span></div>
+  <div id="b2" class="abs ben"><i><svg viewBox="0 0 64 64" fill="none" stroke="#FEDF10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 38V22a5 5 0 0 1 10 0v12M26 30V14a5 5 0 0 1 10 0v18M36 30V18a5 5 0 0 1 10 0v20c0 12-8 20-18 20-6 0-10-3-14-8l-6-9a5 5 0 0 1 8-6l4 5"/></svg></i><span>Moins de frottage</span></div>
+  <div id="b3" class="abs ben"><i><svg viewBox="0 0 64 64" fill="none" stroke="#FEDF10" stroke-width="5" stroke-linejoin="round"><path d="M8 30L32 10l24 20M16 24v30h32V24"/><path d="M27 54V40h10v14"/></svg></i><span>Pro et grand public</span></div>
+  <img id="logo" class="abs" src="../../examples/logo.png" alt="Monsieur DIOSS">
+  <div id="g1" class="abs tag" style="left:60px"><div class="s">500 ml</div><div class="o">5 000 F CFA</div><div class="n">3 000 F</div></div>
+  <div id="g2" class="abs tag" style="left:390px"><div class="s">750 ml</div><div class="o">7 500 F CFA</div><div class="n">5 000 F</div></div>
+  <div id="g3" class="abs tag" style="left:720px"><div class="s">5 L</div><div class="o">20 000 F CFA</div><div class="n">14 500 F</div></div>
+  <svg id="mac" class="abs" viewBox="0 0 200 200"><polygon fill="#F50715" stroke="#fff" stroke-width="5" points="100,4 118,30 150,18 154,52 188,58 172,88 196,112 164,126 170,160 136,158 122,190 100,166 78,190 64,158 30,160 36,126 4,112 28,88 12,58 46,52 50,18 82,30"/><text x="100" y="92" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="34" fill="#fff">PRIX</text><text x="100" y="128" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="21" fill="#fff">DÉCOUVERTE</text></svg>
+  <div id="valid" class="abs">Offre valable du 15 octobre au 31 décembre 2026</div>
+  <div id="band" class="abs">
+    <div class="ph1"><svg width="56" height="56" viewBox="0 0 24 24" fill="#00163F"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+    <div><div class="l1">Commandez dès <em>maintenant</em> !</div><div class="l2">77 252 66 52 <small>– Dakar et banlieue</small></div></div>
+  </div>
+  <canvas id="fx2" class="full" width="1080" height="1920"></canvas>
+ </div>
+ <div id="flash"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+const Q = new URLSearchParams(location.search);
+const CHRONO = Q.has('chrono') ? +Q.get('chrono') : 90;
+if (Q.has('chrono')) document.getElementById('ex').style.display = 'none';
+const DUR = 15;
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+
+// ---------- temps ----------
+const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+const prog = (t, a, d) => cl((t - a) / d, 0, 1);
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const inOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const outBack = p => { const c = 1.6, c3 = c + 1; return 1 + c3 * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+function bez(x1, y1, x2, y2) {
+  return x => {
+    if (x <= 0 || x >= 1) return x;
+    let t = x;
+    for (let i = 0; i < 8; i++) {
+      const cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x;
+      const dx = 3 * x1 * (1 - t) * (1 - 4 * t + 3 * t * t) + 3 * x2 * t * (2 - 3 * t) + 3 * t * t;
+      if (Math.abs(dx) < 1e-6) break; t -= cx / dx;
+    }
+    return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+  };
+}
+const wipeEase = bez(.62, 0, .28, 1); // le coup de raclette du site
+function slam(t, a, b) {
+  const i = prog(t, a, .25), o = prog(t, b - .15, .15);
+  return { on: t >= a && t < b, s: .6 + .4 * outBack(i), o: Math.min(outCubic(i) * 1.4, 1) * (1 - o), y: 40 * o };
+}
+function show(el, v) {
+  el.style.visibility = v.on ? 'visible' : 'hidden'; el.style.opacity = v.o;
+  el.style.transform = `translateY(${-v.y}px) scale(${v.s})`;
+}
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- scène 3D ----------
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .7;
+const camera = new THREE.PerspectiveCamera(40, W / H, .1, 100);
+
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const kitchen = new THREE.Group(); scene.add(kitchen);
+
+// crédence en carreaux sombres
+const tiles = canvasTex(512, 512, (c, w, h) => {
+  c.fillStyle = '#3b332c'; c.fillRect(0, 0, w, h);
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+    const g = c.createLinearGradient(x * 128, y * 128, x * 128 + 128, y * 128 + 128);
+    g.addColorStop(0, '#5a4f45'); g.addColorStop(1, '#463d35'); c.fillStyle = g; c.fillRect(x * 128 + 4, y * 128 + 4, 120, 120);
+  }
+});
+tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(10, 7);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(10, 7), new THREE.MeshStandardMaterial({ map: tiles, roughness: .35, metalness: 0 }));
+wall.position.set(0, 0, -.02); kitchen.add(wall);
+
+// hotte inox : cheminée, caisson trapézoïdal, rebord
+const steelFace = canvasTex(1024, 512, (c, w, h) => {
+  c.fillStyle = '#c9d0d7'; c.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 3) { c.fillStyle = `rgba(255,255,255,${.04 + (y * 7 % 11) / 200})`; c.fillRect(0, y, w, 1); }
+  c.fillStyle = '#5d6771'; c.beginPath(); c.moveTo(w * .25, h * .2); c.lineTo(w * .75, h * .2); c.lineTo(w * .82, h * .88); c.lineTo(w * .18, h * .88); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(225,232,240,.6)'; c.lineWidth = 6;
+  for (let s = 0; s <= 22; s++) { const u = s / 22; c.beginPath(); c.moveTo(w * (.25 + .5 * u), h * .22); c.lineTo(w * (.18 + .64 * u), h * .86); c.stroke(); }
+});
+const steel = new THREE.MeshStandardMaterial({ color: '#d8dee4', metalness: 1, roughness: .28 });
+const frontMat = new THREE.MeshStandardMaterial({ map: steelFace, metalness: .95, roughness: .3 });
+const trap = new THREE.Shape(); trap.moveTo(-1.2, 0); trap.lineTo(1.2, 0); trap.lineTo(.85, .75); trap.lineTo(-.85, .75); trap.closePath();
+const canopyGeo = new THREE.ExtrudeGeometry(trap, { depth: .9, bevelEnabled: false });
+steelFace.repeat.set(1 / 2.4, 1 / .75); steelFace.offset.set(.5, 0);
+const canopy = new THREE.Mesh(canopyGeo, [frontMat, steel]); kitchen.add(canopy);
+const chimney = new THREE.Mesh(new THREE.BoxGeometry(.72, 2.4, .5), steel); chimney.position.set(0, 1.95, .3); kitchen.add(chimney);
+const lip = new THREE.Mesh(new THREE.BoxGeometry(2.5, .12, .92), steel); lip.position.set(0, -.06, .46); kitchen.add(lip);
+[-.6, .6].forEach(x => { const l = new THREE.Mesh(new THREE.CircleGeometry(.09, 24), new THREE.MeshBasicMaterial({ color: '#ffe7b0' })); l.rotation.x = Math.PI / 2; l.position.set(x, -.121, .5); kitchen.add(l); });
+const under = new THREE.PointLight('#ffcf8a', 6, 3.2, 1.6); under.position.set(0, -.3, .7); kitchen.add(under);
+
+// plan de travail et plaque de cuisson
+const counter = new THREE.Mesh(new THREE.BoxGeometry(6, .12, 1.4), new THREE.MeshStandardMaterial({ color: '#2b2b2e', roughness: .25, metalness: .2 }));
+counter.position.set(0, -1.26, .7); kitchen.add(counter);
+const hob = new THREE.Mesh(new THREE.BoxGeometry(2, .03, .9), new THREE.MeshStandardMaterial({ color: '#0d0d0f', roughness: .08, metalness: .3 }));
+hob.position.set(-.2, -1.185, .62); kitchen.add(hob);
+[[-.75, .45], [.3, .45], [-.75, .85], [.3, .85]].forEach(([x, z]) => {
+  const r = new THREE.Mesh(new THREE.TorusGeometry(.2, .025, 10, 40), new THREE.MeshStandardMaterial({ color: '#3a3a3e', metalness: .8, roughness: .4 }));
+  r.rotation.x = Math.PI / 2; r.position.set(x, -1.16, z); kitchen.add(r);
+});
+
+// graisse : une texture dessinée, posée devant la façade, effacée par la raclette
+const GC = document.createElement('canvas'); GC.width = GC.height = 1024; const g = GC.getContext('2d');
+const greaseTex = new THREE.CanvasTexture(GC); greaseTex.colorSpace = THREE.SRGBColorSpace;
+const grease = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), new THREE.MeshStandardMaterial({ map: greaseTex, transparent: true, roughness: .12, metalness: 0, depthWrite: false }));
+grease.position.set(0, .175, .925); kitchen.add(grease);
+const PX = (x, y) => [(x + 1.25) / 2.5 * 1024, (.8 - y) / 1.25 * 1024];
+const BL = [], DR = [];
+for (let k = 0; k < 70; k++) { const top = rnd() < .7; const y = top ? .05 + rnd() * .65 : -.11 + rnd() * .1; const half = top ? 1.2 - (y / .75) * .35 : 1.24; BL.push({ x: (rnd() * 2 - 1) * (half - .05), y, r: .04 + rnd() * .11, d: rnd() }); }
+for (let k = 0; k < 22; k++) DR.push({ x: -1.15 + rnd() * 2.3, len: .08 + rnd() * .28, w: .012 + rnd() * .016, del: rnd() * 1.5 });
+function greaseShape() { g.beginPath(); let p = PX(-1.2, 0); g.moveTo(...p); [[1.2, 0], [.85, .75], [-.85, .75]].forEach(q => g.lineTo(...PX(...q))); g.closePath(); g.rect(...PX(-1.25, 0), 2.5 / 2.5 * 1024, .12 / 1.25 * 1024); }
+const TILT = .35;
+function drawGrease(t, wx) {
+  g.clearRect(0, 0, 1024, 1024);
+  const dirt = 1 - .4 * prog(t, 4, 1), foam = outCubic(prog(t, 3.4, .7)), s = 1024 / 2.5;
+  g.save(); greaseShape(); g.clip();
+  g.fillStyle = `rgba(110,64,10,${.55 * dirt})`; g.fillRect(0, 0, 1024, 1024);
+  BL.forEach((b, i) => {
+    const [x, y] = PX(b.x, b.y), rr = b.r * s * (1 + .06 * Math.sin(t * 7 + i) * foam);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rr);
+    gr.addColorStop(0, `rgba(78,42,4,${.95 * dirt})`); gr.addColorStop(.6, `rgba(118,70,10,${.7 * dirt})`); gr.addColorStop(1, 'rgba(150,95,20,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill();
+    g.fillStyle = `rgba(255,226,170,${.55 * dirt})`; g.beginPath(); g.ellipse(x - rr * .3, y - rr * .35, rr * .16, rr * .08, -.5, 0, 6.283); g.fill();
+  });
+  g.restore();
+  DR.forEach(d => {
+    const L = d.len * outCubic(prog(t, d.del, 4)) * s, [x, y] = PX(d.x, -.115);
+    g.strokeStyle = `rgba(96,52,6,${.95 * dirt})`; g.lineWidth = d.w * s; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x, y + L); g.stroke();
+    g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(x, y + L, d.w * s * .85, 0, 6.283); g.fill();
+  });
+  if (foam > 0) BL.forEach((b, i) => {
+    for (let j = 0; j < 3; j++) {
+      const ph = (t * 1.6 + b.d * 3 + j * .33) % 1, [x, y] = PX(b.x, b.y), br = (5 + b.r * s * .22) * (.4 + ph);
+      g.globalAlpha = foam * (1 - ph) * .95; g.fillStyle = 'rgba(255,244,228,.5)'; g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 2.5;
+      g.beginPath(); g.arc(x + Math.cos(i * 2.1 + j * 2) * b.r * s * .5, y + Math.sin(i * 1.7 + j * 2) * b.r * s * .4 - ph * 14, br, 0, 6.283); g.fill(); g.stroke();
+    }
+    g.globalAlpha = 1;
+  });
+  if (wx > -1.9) { // ce que la raclette a déjà nettoyé
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 1; g.fillStyle = '#000'; g.beginPath();
+    g.moveTo(...PX(-3, .8)); g.lineTo(...PX(wx, .8)); g.lineTo(...PX(wx - TILT, -.45)); g.lineTo(...PX(-3, -.45)); g.closePath(); g.fill(); g.restore();
+  }
+  greaseTex.needsUpdate = true;
+}
+
+// raclette dorée en 3D
+const blade = new THREE.Group();
+const bar = new THREE.Mesh(new THREE.BoxGeometry(.07, 1.5, .07), new THREE.MeshStandardMaterial({ color: '#D9B25A', metalness: 1, roughness: .18 }));
+const rubber = new THREE.Mesh(new THREE.BoxGeometry(.03, 1.5, .05), new THREE.MeshStandardMaterial({ color: '#111', roughness: .6 }));
+rubber.position.set(.045, 0, -.02);
+const handle = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .7, 16), new THREE.MeshStandardMaterial({ color: '#0b0b0b', roughness: .4 }));
+handle.rotation.x = Math.PI / 2; handle.position.set(-.02, 0, .38);
+blade.add(bar, rubber, handle); blade.rotation.z = Math.atan(TILT / 1.25); scene.add(blade);
+
+// lumière qui glisse sur l'inox propre
+const glint = new THREE.PointLight('#ffffff', 0, 3, 1.4); scene.add(glint);
+const key = new THREE.DirectionalLight('#fff4e0', 1.6); key.position.set(2, 4, 6); scene.add(key);
+const rim = new THREE.DirectionalLight('#ffb060', 0); rim.position.set(-4, 2, -3); scene.add(rim);
+scene.add(new THREE.HemisphereLight('#ffe9cf', '#1a0f08', .35));
+
+// bouteille BENET Dégraissant 750 ml : corps tourné, étiquette réelle, pulvérisateur
+const bottle = new THREE.Group(); scene.add(bottle);
+const prof = [[0, 0], [.112, 0], [.124, .015], [.13, .1], [.118, .2], [.122, .28], [.132, .35], [.124, .42], [.08, .5], [.048, .54], [.048, .58]].map(([r, y]) => new THREE.Vector2(r, y));
+const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), new THREE.MeshPhysicalMaterial({ color: '#ff4800', roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, transparent: true, opacity: .95, emissive: '#7a2000', emissiveIntensity: .45 }));
+bottle.add(body);
+const labelTex = await new THREE.TextureLoader().loadAsync('tex/label.jpg'); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8;
+const label = new THREE.Mesh(new THREE.CylinderGeometry(.1335, .1335, .31, 64, 1, true, -1.2, 2.4), new THREE.MeshStandardMaterial({ map: labelTex, roughness: .35, metalness: 0 }));
+label.position.y = .205; bottle.add(label);
+const white = new THREE.MeshStandardMaterial({ color: '#f4f4f2', roughness: .35 });
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(.056, .056, .06, 32), white); cap.position.y = .61; bottle.add(cap);
+const head = new THREE.Mesh(new THREE.BoxGeometry(.075, .07, .22), white); head.position.set(0, .67, .05); bottle.add(head);
+const nozzle = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .04), white); nozzle.position.set(0, .67, .17); bottle.add(nozzle);
+const trigger = new THREE.Mesh(new THREE.BoxGeometry(.04, .16, .03), white); trigger.position.set(0, .58, .12); trigger.rotation.x = -.35; bottle.add(trigger);
+const tube = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .52, 8), new THREE.MeshBasicMaterial({ color: '#ffd0b0', transparent: true, opacity: .5 })); tube.position.y = .32; bottle.add(tube);
+
+// brume
+const NM = 420, mistGeo = new THREE.BufferGeometry(), mistPos = new Float32Array(NM * 3), MI = [];
+for (let i = 0; i < NM; i++) MI.push({ a: (rnd() - .5) * .5, b: (rnd() - .5) * .35, sp: 1.6 + rnd() * 1.6, d: rnd() * .3 });
+mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
+const dot = canvasTex(64, 64, (c) => { const r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); });
+const mistMat = new THREE.PointsMaterial({ size: .045, map: dot, transparent: true, depthWrite: false, color: '#ffe0c0', opacity: .9 });
+const mist = new THREE.Points(mistGeo, mistMat); scene.add(mist);
+
+// ---------- caméra et produit selon le temps ----------
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const lerpV = (a, b, p) => a.clone().lerp(b, p);
+function placeAt(px, py, dist) { // point de l'écran → position 3D à une distance donnée de la caméra
+  const v = v3(px / W * 2 - 1, -(py / H) * 2 + 1, .5).unproject(camera).sub(camera.position).normalize();
+  return camera.position.clone().add(v.multiplyScalar(dist));
+}
+function toScreen(p) { const v = p.clone().project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
+let bottleScreen = [800, 900];
+function setScene(t) {
+  const studio = t >= 7.95;
+  kitchen.visible = !studio; grease.visible = !studio;
+  if (!studio) {
+    // 0–3 s : plongée vers la hotte ; 3–6 s : on s'approche ; 6–7,9 s : on tourne autour de l'inox propre
+    const p1 = inOut(prog(t, 0, 3)), p2 = inOut(prog(t, 3, 3)), p3 = inOut(prog(t, 6, 1.9));
+    let pos = lerpV(v3(.9, 1.3, 10.5), v3(0, .22, 7.4), p1).lerp(v3(-.12, .14, 6.8), p2);
+    const ang = -.38 * p3; const r = pos.z; pos = v3(pos.x * (1 - p3) + Math.sin(ang) * r * p3, pos.y, pos.z * (1 - p3) + Math.cos(ang) * r * p3);
+    camera.position.copy(pos); camera.lookAt(0, -.08, 0); camera.updateMatrixWorld();
+    // la bouteille sur le plan de travail, à droite ; elle entre à 1 s
+    const e = outBack(prog(t, .9, .45));
+    bottle.scale.setScalar(1.7);
+    bottle.position.set(.95 + 2.5 * (1 - e), -1.2, .75);
+    bottle.rotation.set(0, -.65 + (1 - e) * 2.5, 0);
+    // geste de pulvérisation à 3 s
+    const sq = prog(t, 2.9, .15) * (1 - prog(t, 3.5, .2));
+    trigger.rotation.x = -.35 + .3 * sq;
+    bottle.rotation.z = .08 * sq;
+  } else {
+    camera.position.set(0, 0, 5); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+    const s3 = t < 11.9;
+    const target = s3 ? [810, 1215] : [770, 985]; // pied de la bouteille à l'écran
+    const sc = s3 ? 1.65 : 1.2;
+    const k = s3 ? outBack(prog(t, 7.95, .4)) : outBack(prog(t, 11.9, .4));
+    const p = placeAt(target[0], target[1], 5);
+    bottle.scale.setScalar(sc * (.7 + .3 * k));
+    bottle.position.copy(p); bottle.position.y += Math.sin(t * 2.2) * .03;
+    bottle.rotation.set(.05, -.15 + Math.sin(t * 1.3) * .35 + (1 - k) * 3, Math.sin(t * 1.7) * .03);
+    trigger.rotation.x = -.35;
+  }
+  const top = bottle.localToWorld(v3(0, .35, 0)); bottleScreen = toScreen(top);
+  key.intensity = studio ? 2.4 : 1.6; rim.intensity = studio ? 3 : 0;
+  scene.environmentIntensity = studio ? 1 : .7;
+  renderer.setClearColor(0x000000, 0);
+}
+function setWipe(t) {
+  const w = wipeEase(prog(t, 5, 1)), wx = -1.8 + 3.9 * w;
+  blade.visible = t > 4.95 && t < 6.1;
+  blade.position.set(wx - TILT / 2 + .02, .175, .99 + .02 * Math.sin(w * Math.PI));
+  drawGrease(t, t < 5 ? -2 : wx);
+  const gp = prog(t, 5.9, 2);
+  glint.intensity = t > 5.9 && t < 7.95 ? 9 * Math.sin(gp * Math.PI) : 0;
+  glint.position.set(-1.4 + 2.8 * gp, .35, 1.25);
+}
+function setMist(t) {
+  const ms = prog(t, 3.0, .9);
+  mist.visible = ms > 0 && ms < 1;
+  if (!mist.visible) return;
+  const n = bottle.localToWorld(v3(0, .67, .2)), dir = v3(-1, .55, .1).normalize();
+  for (let i = 0; i < NM; i++) {
+    const m = MI[i], q = cl((ms - m.d) / (1 - m.d), 0, 1), d = m.sp * outCubic(q);
+    mistPos[i * 3] = n.x + (dir.x + m.b) * d; mistPos[i * 3 + 1] = n.y + (dir.y + m.a) * d; mistPos[i * 3 + 2] = n.z + (dir.z + m.b * .5) * d;
+  }
+  mistGeo.attributes.position.needsUpdate = true;
+  mistMat.opacity = .9 * (1 - ms);
+}
+
+// ---------- calques 2D ----------
+const fx = $('fx').getContext('2d'), fx2 = $('fx2').getContext('2d');
+const P = []; for (let k = 0; k < 90; k++) P.push({ x: rnd() * 1080, y: rnd() * 1920, r: .8 + rnd() * 2.6, v: 30 + rnd() * 90, ph: rnd() * 6.28, f: 1 + rnd() * 3 });
+const B = []; for (let k = 0; k < 46; k++) B.push({ a: rnd() * 6.283, sp: 120 + rnd() * 320, r: 3 + rnd() * 6 });
+function star(c, x, y, s, a) { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? s * .22 : s, an = i * Math.PI / 4; c.lineTo(Math.sin(an) * rr, -Math.cos(an) * rr); } c.closePath(); c.fill(); c.restore(); }
+const RINGS = [[6.0, 540, 900, 560], [7.0, 360, 1325, 300], [8.15, 300, 700, 220], [12.15, 210, 1095, 210], [12.3, 540, 1095, 210], [12.45, 870, 1095, 210], [12.9, 530, 880, 240]];
+const SP = [[-.55, .45, 6.0], [.4, .3, 6.2], [.8, .1, 6.45], [-.2, .62, 6.65], [-.9, .05, 6.9], [.15, -.06, 7.15]];
+function draw2d(t) {
+  fx.clearRect(0, 0, W, H); fx2.clearRect(0, 0, W, H);
+  const ra = Math.max(prog(t, 8, .4) * (1 - prog(t, 11.8, .15)), prog(t, 12.1, .4));
+  if (ra > 0) {
+    fx.save(); fx.translate(bottleScreen[0], bottleScreen[1]); fx.rotate(t * .3);
+    const gr = fx.createRadialGradient(0, 0, 60, 0, 0, 1000); gr.addColorStop(0, `rgba(255,170,40,${.42 * ra})`); gr.addColorStop(1, 'rgba(255,170,40,0)'); fx.fillStyle = gr;
+    for (let i = 0; i < 16; i++) { fx.beginPath(); fx.moveTo(0, 0); fx.arc(0, 0, 1000, i * Math.PI / 8, i * Math.PI / 8 + .13); fx.closePath(); fx.fill(); }
+    fx.restore();
+  }
+  P.forEach((p, i) => { const y = ((p.y - p.v * t) % 1920 + 1920) % 1920; fx.fillStyle = `rgba(255,${170 + (i % 5) * 15},60,${.25 + .55 * (.5 + .5 * Math.sin(p.ph + t * p.f))})`; fx.beginPath(); fx.arc(p.x, y, p.r, 0, 6.283); fx.fill(); });
+  // étincelles sur l'inox propre, placées sur la façade 3D
+  fx2.fillStyle = '#fff';
+  if (t < 7.9) SP.forEach(s => {
+    const sp = prog(t, s[2], .9); if (sp <= 0 || sp >= 1) return;
+    const [x, y] = toScreen(v3(s[0], s[1], .93)); const sc = sp < .4 ? sp / .4 * 1.15 : 1.15 - (sp - .4) / .6 * .55;
+    fx2.globalAlpha = sp < .4 ? sp / .4 : 1 - (sp - .4) / .6; fx2.shadowColor = '#fff'; fx2.shadowBlur = 24;
+    star(fx2, x, y, 62 * sc, sp * .8); fx2.globalAlpha = 1; fx2.shadowBlur = 0;
+  });
+  RINGS.forEach(k => { const q = prog(t, k[0], .5); if (q <= 0 || q >= 1) return; fx2.strokeStyle = `rgba(254,223,16,${1 - q})`; fx2.lineWidth = 12 * (1 - q) + 2; fx2.beginPath(); fx2.arc(k[1], k[2], 40 + k[3] * outCubic(q), 0, 6.283); fx2.stroke(); });
+  const bp = prog(t, 7, .8);
+  if (bp > 0 && bp < 1) B.forEach((b, i) => { const d = b.sp * outCubic(bp); fx2.fillStyle = `rgba(254,${190 + (i % 3) * 25},60,${1 - bp})`; star(fx2, 360 + Math.cos(b.a) * d, 1325 + Math.sin(b.a) * d + 160 * bp * bp, b.r * 2.4 * (1 - bp * .5), bp * 3); });
+}
+const HITS = [[0.02, 18], [1.0, 10], [6.0, 16], [7.0, 14], [8.15, 10], [12.15, 8], [12.3, 8], [12.45, 8], [12.9, 14]];
+function cam2d(t) {
+  let dx = 0, dy = 0;
+  HITS.forEach(h => { const e = t - h[0]; if (e < 0 || e > .3) return; const a = h[1] * Math.exp(-e * 14); dx += a * Math.sin(e * 90); dy += a * Math.cos(e * 70); });
+  const z = 1 + .06 * (1 - outCubic(prog(t, 0, .4))) + (t >= 8 ? .05 * (1 - outCubic(prog(t, 8, .35))) : 0) + (t >= 12 ? .05 * (1 - outCubic(prog(t, 12, .35))) : 0);
+  $('cam').style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${z.toFixed(4)})`;
+  $('flash').style.opacity = Math.max(t >= 6 ? .45 * (1 - prog(t, 6, .28)) : 0, t >= 7 ? .3 * (1 - prog(t, 7, .2)) : 0);
+}
+const TT = [[0, 7.9, 'Hotte grasse ?', 'Chrono lancé !'], [7.9, 11.9, 'BENET', 'Action choc !'], [11.9, 99, 'Décolle', 'la graisse !']];
+function setTitle(el, txt) { if (el.textContent === txt) return; el.textContent = txt; el.style.transform = 'none'; for (let fs = 118; fs > 60; fs -= 2) { el.style.fontSize = fs + 'px'; if (el.scrollWidth <= el.clientWidth) break; } }
+const fmt = s => { const m = Math.floor(s / 60), r = Math.floor(s - m * 60), c = Math.floor((s % 1) * 100); return `${m < 10 ? '0' : ''}${m}:${r < 10 ? '0' : ''}${r}<span style="font-size:56px;opacity:.85">.${c < 10 ? '0' : ''}${c}</span>`; };
+
+function draw(t) {
+  t = cl(t, 0, DUR);
+  setScene(t); setWipe(t); setMist(t);
+  renderer.render(scene, camera);
+  draw2d(t); cam2d(t);
+  $('shade').style.opacity = t < 7.95 ? 1 : 0;
+  for (const [a, b, l1, l2] of TT) if (t >= a && t < b) { setTitle($('t1'), l1); setTitle($('t2'), l2); show($('t1'), slam(t, a + (a ? .02 : 0), b)); show($('t2'), slam(t, a + .12, b)); }
+  show($('c1'), slam(t, 3, 7.9)); show($('c2'), slam(t, 4, 7.9)); show($('c3'), slam(t, 5, 7.9));
+  const hot = t < 4 ? 'c1' : t < 5 ? 'c2' : 'c3';
+  ['c1', 'c2', 'c3'].forEach(c => { $(c).style.background = (c === hot && t >= 3) ? 'rgba(254,223,16,.35)' : 'rgba(0,0,0,.55)'; });
+  show($('pAv'), slam(t, .3, 5.6)); show($('pAp'), slam(t, 5.8, 7.9)); show($('mq'), slam(t, .3, 7.9));
+  show($('chrono'), slam(t, 1, 7.95));
+  const run = prog(t, 3, 4); $('cval').innerHTML = fmt(CHRONO * run);
+  const stop = prog(t, 7, .35);
+  $('chrono').style.boxShadow = `0 0 0 ${4 + 10 * (stop > 0 && stop < 1 ? Math.sin(stop * Math.PI) : 0)}px #0498FB,0 18px 40px rgba(0,0,0,.6)`;
+  $('cval').style.color = stop > 0 ? '#fff' : '#FEDF10';
+  [['b1', 8.15, 640], ['b2', 9.35, 820], ['b3', 10.55, 1000]].forEach(([id, a, top]) => {
+    const v = slam(t, a, 11.9), el = $(id); el.style.top = top + 'px'; el.style.visibility = v.on ? 'visible' : 'hidden'; el.style.opacity = v.o;
+    el.style.transform = `translateX(${-80 * (1 - outBack(prog(t, a, .25)))}px) translateY(${-v.y}px)`;
+  });
+  show($('logo'), slam(t, 12, 99));
+  [['g1', 12.15], ['g2', 12.3], ['g3', 12.45]].forEach(([id, a]) => { show($(id), slam(t, a, 99)); $(id).querySelector('.o').style.setProperty('--k', (112 * outCubic(prog(t, a + .3, .3))) + '%'); });
+  const mc = prog(t, 12.9, .3);
+  $('mac').style.visibility = t >= 12.9 ? 'visible' : 'hidden'; $('mac').style.opacity = cl(mc * 2, 0, 1);
+  $('mac').style.transform = `rotate(${-15 + 25 * (1 - outCubic(mc))}deg) scale(${2.2 - 1.2 * outBack(mc)})`;
+  show($('valid'), slam(t, 12.8, 99)); show($('band'), slam(t, 13, 99));
+}
+window.seek = t => { draw(t); return Promise.resolve(); };
+window.DURATION = DUR;
+await document.fonts.ready;
+await Promise.all(['900 40px Archivo', '800 40px Archivo', '600 20px Inter'].map(f => document.fonts.load(f)));
+await $('logo').decode().catch(() => {});
+renderer.compile(scene, camera);
+window.__ready();
+if (!Q.has('render')) {
+  const fit = () => { stage.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; };
+  fit(); addEventListener('resize', fit);
+  const t0 = performance.now();
+  const loop = () => { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+  loop();
+} else draw(0);
+</script>
+</body>
+</html>
