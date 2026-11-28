@@ -30,6 +30,7 @@ d'entretien (WooCommerce) et formation pour devenir fabricant. Plus un blog SEO.
 - Boutique (`woocommerce.php`, `md_shop_hero()` dans `functions.php`, fin de `main.css`) : en-tête de marque avec catégories, cartes Ajouter + WhatsApp, prix « 2 500 FCFA » (`pre_option_woocommerce_currency_pos`), fiche produit et blocs Panier/Commande stylés. L'icône panier de l'en-tête est `.nav-r .cart` : ne jamais styler `.cart` seul (c'est aussi le formulaire d'achat WooCommerce). Même piège : `.feat` (image d'article) et `.lp .offer.feat` (offre Formation).
 - Référencement (`functions.php`) : description par défaut de l'accueil via le filtre `aioseo_description` (seulement si vide dans All in One SEO) et fiche `LocalBusiness` en JSON-LD, construites à partir de `md_opt()`.
 - `assets/img/` — images (générées sur Higgsfield, sans personnes ; photos produits réelles).
+- `brand.md`, `MOTION.md` — identité et règles de mouvement pour les vidéos et animations (skill `brand-intake`) ; les **ASK ME** restent à confirmer par le client. `.claude/skills/` — 15 skills motion graphics (`charlie947/motion-graphics-skills`, versions dans `skills-lock.json`, mise à jour : `npx skills update -p -y`). Ces fichiers partent aussi sur le serveur au déploiement, sans effet sur le site.
 
 ## Identité
 - Couleurs : bleu nuit `#0A1428`, noir `#07080B`, or `#D9B25A`, papier `#F5F6F8`, WhatsApp `#1FAF5A`.
@@ -53,3 +54,16 @@ WordPress + plugin SQLite (`WordPress/sqlite-database-integration`), lien symbol
   WooCommerce via la release GitHub (`github.com/woocommerce/woocommerce/releases/download/<version>/woocommerce.zip`),
   WP-CLI via sa release GitHub (`--allow-root`). Le plugin SQLite est dans `packages/plugin-sqlite-database-integration`
   du dépôt ; remplacer son lien `wp-includes/database` par une copie de `packages/mysql-on-sqlite/src`.
+
+## Motion graphics
+Règle de la skill `brand-intake`, à garder mot pour mot :
+
+Before designing, generating or animating anything, read MOTION.md in full.
+
+Every colour, font, timing and motion value comes from that file.
+
+The file sets the look, not the ambition. When I say go all out, go all out.
+
+If something I ask for is not covered there, ask me rather than choosing for yourself.
+
+When you have finished, check your own frames against MOTION.md, fix what fails, and only then show me.
