@@ -268,11 +268,11 @@ const trigger = new THREE.Mesh(new THREE.BoxGeometry(.04, .16, .03), white); tri
 const tube = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .52, 8), new THREE.MeshBasicMaterial({ color: '#ffd0b0', transparent: true, opacity: .5 })); tube.position.y = .32; bottle.add(tube);
 
 // brume
-const NM = 420, mistGeo = new THREE.BufferGeometry(), mistPos = new Float32Array(NM * 3), MI = [];
-for (let i = 0; i < NM; i++) MI.push({ a: (rnd() - .5) * .5, b: (rnd() - .5) * .35, sp: 1.6 + rnd() * 1.6, d: rnd() * .3 });
+const NM = 1200, mistGeo = new THREE.BufferGeometry(), mistPos = new Float32Array(NM * 3), MI = [];
+for (let i = 0; i < NM; i++) MI.push({ a: (rnd() - .5) * .5, b: (rnd() - .5) * .35, sp: .8 + rnd() * 1.1, d: rnd() * .3 });
 mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
 const dot = canvasTex(64, 64, (c) => { const r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); });
-const mistMat = new THREE.PointsMaterial({ size: .045, map: dot, transparent: true, depthWrite: false, color: '#ffe0c0', opacity: .9 });
+const mistMat = new THREE.PointsMaterial({ size: .11, map: dot, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: "#fff1e2", opacity: .9 });
 const mist = new THREE.Points(mistGeo, mistMat); scene.add(mist);
 
 // ---------- caméra et produit selon le temps ----------
@@ -284,7 +284,24 @@ function placeAt(px, py, dist) { // point de l'écran → position 3D à une dis
 }
 function toScreen(p) { const v = p.clone().project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 let bottleScreen = [800, 900];
-function setScene(t) {
+// Poses de la bouteille dans la cuisine.
+const REST = { pos: v3(.95, -1.2, .75), rx: 0, ry: -.65, rz: 0 };
+const AIM = { pos: v3(.72, -.55, 1.6), rx: -.38, ry: -1.3, rz: .06 };
+const PUMPS = [3.0, 3.33, 3.66];
+const bump = (t, a) => { const e = t - a; return e < 0 || e > .26 ? 0 : Math.sin(e / .26 * Math.PI); };
+function mixPose(a, b, p) { return { pos: lerpV(a.pos, b.pos, p), rx: a.rx + (b.rx - a.rx) * p, ry: a.ry + (b.ry - a.ry) * p, rz: a.rz + (b.rz - a.rz) * p }; }
+function kitchenPose(t) {
+  let q;
+  if (t < 2.55) { const e = outBack(prog(t, .9, .45)); q = { pos: REST.pos.clone().add(v3(2.5 * (1 - e), 0, 0)), rx: 0, ry: REST.ry + (1 - e) * 2.5, rz: 0 }; }
+  else if (t < 2.95) { const p = inOut(prog(t, 2.55, .4)); q = mixPose(REST, AIM, p); q.pos.y += Math.sin(p * Math.PI) * .25; }
+  else if (t < 3.95) q = mixPose(AIM, AIM, 0);
+  else { const p = prog(t, 3.95, .5); q = mixPose(AIM, REST, inOut(p)); q.pos.y += Math.sin(p * Math.PI) * .3; }
+  const sq = PUMPS.reduce((m, a) => Math.max(m, bump(t, a)), 0);
+  q.pos.z -= .04 * sq; q.rx += .05 * sq; // petit recul à chaque pression
+  q.sq = sq; return q;
+}
+let setScene;
+setScene = function (t) {
   const studio = t >= 7.95;
   kitchen.visible = !studio; grease.visible = !studio;
   if (!studio) {
@@ -293,15 +310,13 @@ function setScene(t) {
     let pos = lerpV(v3(.9, 1.3, 10.5), v3(0, .22, 7.4), p1).lerp(v3(-.12, .14, 6.8), p2);
     const ang = -.38 * p3; const r = pos.z; pos = v3(pos.x * (1 - p3) + Math.sin(ang) * r * p3, pos.y, pos.z * (1 - p3) + Math.cos(ang) * r * p3);
     camera.position.copy(pos); camera.lookAt(0, -.08, 0); camera.updateMatrixWorld();
-    // la bouteille sur le plan de travail, à droite ; elle entre à 1 s
-    const e = outBack(prog(t, .9, .45));
+    // la bouteille : entre sur le plan de travail à 1 s, sort vers la hotte, pulvérise trois fois, revient
+    const k = kitchenPose(t);
     bottle.scale.setScalar(1.7);
-    bottle.position.set(.95 + 2.5 * (1 - e), -1.2, .75);
-    bottle.rotation.set(0, -.65 + (1 - e) * 2.5, 0);
-    // geste de pulvérisation à 3 s
-    const sq = prog(t, 2.9, .15) * (1 - prog(t, 3.5, .2));
-    trigger.rotation.x = -.35 + .3 * sq;
-    bottle.rotation.z = .08 * sq;
+    bottle.rotation.order = 'YXZ';
+    bottle.position.copy(k.pos);
+    bottle.rotation.set(k.rx, k.ry, k.rz);
+    trigger.rotation.x = -.35 + .32 * k.sq;
   } else {
     camera.position.set(0, 0, 5); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
     const s3 = t < 11.9;
@@ -318,7 +333,7 @@ function setScene(t) {
   key.intensity = studio ? 2.4 : 1.6; rim.intensity = studio ? 3 : 0;
   scene.environmentIntensity = studio ? 1 : .7;
   renderer.setClearColor(0x000000, 0);
-}
+};
 function setWipe(t) {
   const w = wipeEase(prog(t, 5, 1)), wx = -1.8 + 3.9 * w;
   blade.visible = t > 4.95 && t < 6.1;
@@ -329,16 +344,22 @@ function setWipe(t) {
   glint.position.set(-1.4 + 2.8 * gp, .35, 1.25);
 }
 function setMist(t) {
-  const ms = prog(t, 3.0, .9);
-  mist.visible = ms > 0 && ms < 1;
+  mist.visible = t > 2.98 && t < 4.6;
   if (!mist.visible) return;
-  const n = bottle.localToWorld(v3(0, .67, .2)), dir = v3(-1, .55, .1).normalize();
+  const tmp = new THREE.Object3D(); tmp.rotation.order = 'YXZ';
+  tmp.position.copy(AIM.pos); tmp.rotation.set(AIM.rx, AIM.ry, AIM.rz); tmp.scale.setScalar(1.7); tmp.updateMatrixWorld();
+  const n = tmp.localToWorld(v3(0, .67, .21)), dir = v3(0, .3, .93).sub(n).normalize();
+  const side = v3().crossVectors(dir, v3(0, 1, 0)).normalize(), up = v3().crossVectors(side, dir).normalize();
   for (let i = 0; i < NM; i++) {
-    const m = MI[i], q = cl((ms - m.d) / (1 - m.d), 0, 1), d = m.sp * outCubic(q);
-    mistPos[i * 3] = n.x + (dir.x + m.b) * d; mistPos[i * 3 + 1] = n.y + (dir.y + m.a) * d; mistPos[i * 3 + 2] = n.z + (dir.z + m.b * .5) * d;
+    const m = MI[i], born = PUMPS[i % 3] + .02 + m.d * .12, q = prog(t, born, .75), j = i * 3;
+    if (q <= 0 || q >= 1) { mistPos[j] = mistPos[j + 1] = mistPos[j + 2] = 999; continue; }
+    const d = m.sp * outCubic(q), spread = .08 + .45 * q;
+    mistPos[j] = n.x + (dir.x + side.x * m.b * spread * 2 + up.x * m.a * spread) * d;
+    mistPos[j + 1] = n.y + (dir.y + side.y * m.b * spread * 2 + up.y * m.a * spread) * d - .15 * q * q;
+    mistPos[j + 2] = n.z + (dir.z + side.z * m.b * spread * 2 + up.z * m.a * spread) * d;
   }
   mistGeo.attributes.position.needsUpdate = true;
-  mistMat.opacity = .9 * (1 - ms);
+  mistMat.opacity = .85;
 }
 
 // ---------- calques 2D ----------
