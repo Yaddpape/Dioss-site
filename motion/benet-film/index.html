@@ -223,7 +223,8 @@ const cards = BEN.map(([a, b], i) => {
     rr(c, 8, 8, w - 16, h - 16, 48); c.fillStyle = g; c.fill(); c.lineWidth = 8; c.strokeStyle = '#F6B712'; c.stroke();
     c.save(); c.translate(160, h / 2); c.fillStyle = '#FEDF10'; c.beginPath(); c.arc(0, 0, 98, 0, 6.283); c.fill();
     c.strokeStyle = '#00163F'; c.lineWidth = 11; c.lineCap = c.lineJoin = 'round'; c.scale(1.35, 1.35); ICON[i](c); c.restore();
-    c.fillStyle = '#fff'; c.font = '900 82px Archivo'; c.fillText(a, 300, 145); c.fillStyle = '#FEDF10'; c.fillText(b, 300, 240);
+    let fs = 82; c.font = `900 ${fs}px Archivo`; while (Math.max(c.measureText(a).width, c.measureText(b).width) > 680 && fs > 40) { fs -= 2; c.font = `900 ${fs}px Archivo`; }
+    c.fillStyle = '#fff'; c.fillText(a, 300, 145); c.fillStyle = '#FEDF10'; c.fillText(b, 300, 240);
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.8, .25), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); studio.add(m); return m;
 });
