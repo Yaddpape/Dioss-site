@@ -41,8 +41,12 @@ const server = http.createServer((req, res) => {
   const dur = await page.evaluate(() => window.DURATION);
   const frames = Math.round(dur * FPS);
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+  // Bande-son : motion/<scène>/score.js si elle existe, sinon une piste muette (exigée par TikTok et Reels).
+  const scoreJs = path.join(root, 'motion', scene, 'score.js');
+  let audio = ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
+  if (fs.existsSync(scoreJs)) { const wav = path.resolve(out).replace(/\.mp4$/, '') + '.wav'; require(scoreJs)(wav, dur); audio = ['-i', wav]; }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
+    ...audio,
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-shortest',
     '-c:v', 'libx264', '-profile:v', 'high', '-crf', '18', '-pix_fmt', 'yuv420p',
     '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
