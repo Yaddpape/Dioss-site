@@ -35,7 +35,7 @@ canvas.full{position:absolute;inset:0;width:1080px;height:1920px}
 #t2{top:322px;background:linear-gradient(180deg,#FDF35F 0%,var(--gold1) 35%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #8a4a05) drop-shadow(0 12px 18px rgba(0,0,0,.7))}
 #mq{left:70px;top:1440px;font:800 24px/1 Archivo,sans-serif;letter-spacing:.08em;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.6);color:var(--yellow)}
 #valid{top:1236px;left:0;right:0;text-align:center;font:600 30px/1 Inter,sans-serif;color:#fff;text-shadow:0 2px 8px #000}
-#band{left:60px;top:1276px;width:900px;height:150px;border-radius:40px;background:var(--navy);box-shadow:0 0 0 4px var(--star),0 0 50px rgba(4,152,251,.45);display:flex;align-items:center;gap:26px;padding:0 34px;box-sizing:border-box}
+#band{left:60px;top:1276px;width:900px;height:150px;border-radius:40px;background:var(--navy);box-shadow:0 0 0 4px var(--star),0 0 50px rgba(4,152,251,.45);display:flex;align-items:center;justify-content:center;gap:26px;padding:0 34px;box-sizing:border-box}
 #band .ph1{width:96px;height:96px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;flex:none}
 #band .l1{font:800 44px/1.1 Archivo,sans-serif}#band .l1 em{font-style:normal;color:var(--yellow)}
 #band .l2{font:900 58px/1.1 Archivo,sans-serif}#band .l2 small{font:600 28px Inter,sans-serif;opacity:.9}
@@ -152,7 +152,7 @@ const sprGeo = new THREE.ExtrudeGeometry(sprShape, { depth: .062, bevelEnabled: 
 sprGeo.translate(0, 0, -.031); bottle.add(new THREE.Mesh(sprGeo, white));
 const collar = new THREE.Mesh(new THREE.CylinderGeometry(.0445, .0445, .056, 40), white); collar.position.y = (YB - 124) * K; bottle.add(collar);
 for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.0447, .0012, 6, 40), white); r.rotation.x = Math.PI / 2; r.position.y = (YB - 104 - i * 8) * K; bottle.add(r); }
-const NOZZLE = v3(.098, (YB - 38) * K, 0); // bec, d'après la photo : il pointe vers +x
+const NOZZLE = v3(-.127, .734, 0); // bec carré au-dessus de la gâchette (photo) : il pointe vers −x
 const trigger = new THREE.Object3D(); // la gâchette fait partie du pulvérisateur moulé
 // reflet sur le sol du studio
 const mirror = bottle.clone(); mirror.scale.y = -1; scene.add(mirror);
@@ -327,11 +327,11 @@ function setScene(t) {
     rays.position.set(0, .45, -1.6); rays.lookAt(camera.position); rays.rotation.z = t * .25; rays.material.opacity = .35 * up;
   } else if (s === 3) {
     // gros plan sur le bec ; la brume part au ralenti puis la caméra entre dedans
-    bottle.position.set(0, 0, 0); bottle.scale.setScalar(1); bottle.rotation.set(0, -.12, 0); bottle.updateMatrixWorld();
+    bottle.position.set(0, 0, 0); bottle.scale.setScalar(1); bottle.rotation.set(0, .12, 0); bottle.updateMatrixWorld();
     const pull = prog(t, 4.15, .12) * (1 - prog(t, 4.7, .3)); trigger.rotation.x = -.35 + .35 * pull;
-    const n = bottle.localToWorld(NOZZLE.clone().add(v3(.008, 0, 0))), dir = v3(1, .06, 0).applyQuaternion(bottle.quaternion).normalize();
+    const n = bottle.localToWorld(NOZZLE.clone().add(v3(-.006, 0, 0))), dir = v3(-1, .06, 0).applyQuaternion(bottle.quaternion).normalize();
     const dive = inOut(prog(t, 4.95, .85));
-    look(n.clone().add(v3(-.6 + 2.0 * dive, .14 - .1 * dive, 1.35 - 1.1 * dive)), n.clone().add(v3(.1 + 2.1 * dive, -.03, 0)));
+    look(n.clone().add(v3(.6 - 2.0 * dive, .14 - .1 * dive, 1.35 - 1.1 * dive)), n.clone().add(v3(-.1 - 2.1 * dive, -.03, 0)));
     const warp = x => x < .5 ? x * .45 : .225 + (x - .5) * 1.55; // ralenti puis accélération
     const age = warp(prog(t, 4.2, 1.6));
     mist.visible = t > 4.2; const side = v3(0, 0, 1), upv = v3(0, 1, 0);
