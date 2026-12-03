@@ -52,7 +52,7 @@ canvas.full{position:absolute;inset:0;width:1080px;height:1920px}
   <div id="t1" class="abs title"></div>
   <div id="t2" class="abs title"></div>
   <div id="mq" class="abs">ILLUSTRATION 3D</div>
-  <div id="valid" class="abs">Offre valable du 15 octobre au 31 décembre 2026</div>
+  <div id="valid" class="abs">Offre 500 ml et 750 ml valable jusqu'au 31 décembre 2026</div>
   <div id="band" class="abs">
     <div class="ph1"><svg width="54" height="54" viewBox="0 0 24 24" fill="#00163F"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
     <div><div class="l1">Commandez dès <em>maintenant</em> !</div><div class="l2">77 252 66 52 <small>– Dakar et banlieue</small></div></div>
@@ -124,17 +124,36 @@ const dot = canvasTex(64, 64, c => { const r = c.createRadialGradient(32, 32, 0,
 
 // ================= la bouteille BENET 750 ml =================
 const bottle = new THREE.Group(); bottle.rotation.order = 'YXZ'; scene.add(bottle);
-const prof = [[0, 0], [.112, 0], [.124, .015], [.13, .1], [.118, .2], [.122, .28], [.132, .35], [.124, .42], [.08, .5], [.048, .54], [.048, .58]].map(([r, y]) => new THREE.Vector2(r, y));
-const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#ff7a00', roughness: .06, clearcoat: 1, clearcoatRoughness: .04, transparent: true, opacity: .95, emissive: '#ff5500', emissiveIntensity: .14 });
-bottle.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 72), bodyMat));
-const labelTex = await new THREE.TextureLoader().loadAsync('tex/label.jpg'); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8;
-const label = new THREE.Mesh(new THREE.CylinderGeometry(.1335, .1335, .31, 72, 1, true, -1.2, 2.4), new THREE.MeshStandardMaterial({ map: labelTex, roughness: .3 }));
-label.position.y = .205; bottle.add(label);
-const white = new THREE.MeshStandardMaterial({ color: '#f6f6f4', roughness: .3 });
-const cap = new THREE.Mesh(new THREE.CylinderGeometry(.056, .056, .06, 32), white); cap.position.y = .61; bottle.add(cap);
-const headG = new THREE.BoxGeometry(.075, .07, .22); const head = new THREE.Mesh(headG, white); head.position.set(0, .67, .05); bottle.add(head);
-const nozzle = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .04), white); nozzle.position.set(0, .67, .17); bottle.add(nozzle);
-const trigger = new THREE.Mesh(new THREE.BoxGeometry(.04, .16, .03), white); trigger.position.set(0, .58, .12); bottle.add(trigger);
+// Modèle tiré de la photo du flacon (face, dos, profil) : silhouette mesurée sur la vue de face,
+// profondeur sur la vue de côté, et les photos de face et de dos projetées sur le corps.
+const SP = await (await fetch('tex/sprayer.json')).json(), K = SP.K, YB = 674;
+const ROWS = [[674, 0], [674, 118], [668, 122], [660, 124], [640, 124.5], [620, 127.5], [600, 130], [580, 132], [560, 133], [540, 134], [520, 133.5], [500, 133], [480, 131.5], [460, 130], [440, 127.5], [420, 125], [400, 121], [380, 116.5], [360, 111.5], [340, 105.5], [320, 99.5], [300, 97.5], [280, 101.5], [260, 108], [240, 103], [220, 88.5], [200, 70.5], [180, 47.5], [160, 34.5], [148, 34]];
+const prof = ROWS.map(([y, h]) => new THREE.Vector2(h * K, (YB - y) * K));
+const DEPTH = [[674, .47], [640, .47], [540, .43], [400, .45], [300, .53], [260, .5], [200, .6], [180, 1], [100, 1]];
+function depthAt(py) { for (let i = 0; i < DEPTH.length - 1; i++) { const [y0, f0] = DEPTH[i], [y1, f1] = DEPTH[i + 1]; if (py <= y0 && py >= y1) return f0 + (f1 - f0) * (y0 - py) / (y0 - y1); } return 1; }
+async function photoTex(f) { const t = await new THREE.TextureLoader().loadAsync(f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const texFront = await photoTex('tex/front.png'), texBack = await photoTex('tex/back.png');
+function half(front) {
+  const g = new THREE.LatheGeometry(prof, 48, front ? -Math.PI / 2 : Math.PI / 2, Math.PI);
+  const P = g.attributes.position, UV = g.attributes.uv;
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), py = YB - y / K;
+    P.setZ(i, P.getZ(i) * depthAt(py));
+    UV.setXY(i, ((front ? x : -x) / K + 150) / 300, 1 - (py - 100) / 575);
+  }
+  g.computeVertexNormals();
+  const map = front ? texFront : texBack;
+  return new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: '#000000', map, transparent: true, roughness: .2, clearcoat: .8, clearcoatRoughness: .08, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .92 })); // la photo telle quelle + reflets du vernis
+}
+bottle.add(half(true), half(false));
+const white = new THREE.MeshStandardMaterial({ color: '#f4f4f2', roughness: .32 });
+const sprShape = new THREE.Shape(SP.poly.map(([x, y]) => new THREE.Vector2(x, y)));
+const sprGeo = new THREE.ExtrudeGeometry(sprShape, { depth: .062, bevelEnabled: true, bevelThickness: .006, bevelSize: .004, bevelSegments: 3, curveSegments: 4 });
+sprGeo.translate(0, 0, -.031); bottle.add(new THREE.Mesh(sprGeo, white));
+const collar = new THREE.Mesh(new THREE.CylinderGeometry(.0445, .0445, .056, 40), white); collar.position.y = (YB - 124) * K; bottle.add(collar);
+for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.0447, .0012, 6, 40), white); r.rotation.x = Math.PI / 2; r.position.y = (YB - 104 - i * 8) * K; bottle.add(r); }
+const NOZZLE = v3(.098, (YB - 38) * K, 0); // bec, d'après la photo : il pointe vers +x
+const trigger = new THREE.Object3D(); // la gâchette fait partie du pulvérisateur moulé
 // reflet sur le sol du studio
 const mirror = bottle.clone(); mirror.scale.y = -1; scene.add(mirror);
 mirror.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .22; } });
@@ -228,7 +247,7 @@ const cards = BEN.map(([a, b], i) => {
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.8, .25), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); studio.add(m); return m;
 });
-const PRICES = [['500 ml', '5 000 F CFA', '3 000 F'], ['750 ml', '7 500 F CFA', '5 000 F'], ['5 L', '20 000 F CFA', '14 500 F']];
+const PRICES = [['500 ml', '5 000 F CFA', '3 000 F'], ['750 ml', '7 500 F CFA', '5 000 F'], ['5 L', '', '24 000 F']]; // le 5 L n'est pas en promotion
 const priceCards = PRICES.map(p => {
   const tex = canvasTex(600, 380, () => {});
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.39, .247), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); m.userData = { p, tex, k: -1 }; studio.add(m); return m;
@@ -238,9 +257,12 @@ function drawPrice(m, k) {
   const { c, x } = m.userData.tex.userData, [size, old, now] = m.userData.p; x.clearRect(0, 0, 600, 380);
   rr(x, 6, 6, 588, 368, 40); const g = x.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, '#FFE94A'); g.addColorStop(1, '#F7CD12'); x.fillStyle = g; x.fill();
   x.textAlign = 'center'; x.fillStyle = '#111'; x.font = '900 74px Archivo'; x.fillText(size, 300, 100);
-  x.fillStyle = '#6b5a2a'; x.font = '800 58px Archivo'; x.fillText(old, 300, 180);
-  const ow = x.measureText(old).width; x.strokeStyle = '#F50715'; x.lineWidth = 9; x.beginPath(); x.moveTo(300 - ow / 2 - 8, 172); x.lineTo(300 - ow / 2 - 8 + (ow + 16) * k, 158); x.stroke();
-  x.fillStyle = '#6E0201'; x.font = '900 118px Archivo'; x.fillText(now, 300, 318);
+  if (old) {
+    x.fillStyle = '#6b5a2a'; x.font = '800 58px Archivo'; x.fillText(old, 300, 180);
+    const ow = x.measureText(old).width; x.strokeStyle = '#F50715'; x.lineWidth = 9; x.beginPath(); x.moveTo(300 - ow / 2 - 8, 172); x.lineTo(300 - ow / 2 - 8 + (ow + 16) * k, 158); x.stroke();
+  }
+  x.fillStyle = '#6E0201'; let fs = 118; x.font = `900 ${fs}px Archivo`; while (x.measureText(now).width > 540) { fs -= 4; x.font = `900 ${fs}px Archivo`; }
+  x.fillText(now, 300, old ? 318 : 280);
   m.userData.tex.needsUpdate = true;
 }
 const logoTex = await new THREE.TextureLoader().loadAsync('../../examples/logo.png'); logoTex.colorSpace = THREE.SRGBColorSpace;
@@ -305,9 +327,9 @@ function setScene(t) {
     rays.position.set(0, .45, -1.6); rays.lookAt(camera.position); rays.rotation.z = t * .25; rays.material.opacity = .35 * up;
   } else if (s === 3) {
     // gros plan sur le bec ; la brume part au ralenti puis la caméra entre dedans
-    bottle.position.set(0, 0, 0); bottle.scale.setScalar(1); bottle.rotation.set(0, Math.PI / 2 - .15, 0);
+    bottle.position.set(0, 0, 0); bottle.scale.setScalar(1); bottle.rotation.set(0, -.12, 0); bottle.updateMatrixWorld();
     const pull = prog(t, 4.15, .12) * (1 - prog(t, 4.7, .3)); trigger.rotation.x = -.35 + .35 * pull;
-    const n = bottle.localToWorld(v3(0, .67, .19)), dir = v3(1, .06, .12).normalize();
+    const n = bottle.localToWorld(NOZZLE.clone().add(v3(.008, 0, 0))), dir = v3(1, .06, 0).applyQuaternion(bottle.quaternion).normalize();
     const dive = inOut(prog(t, 4.95, .85));
     look(n.clone().add(v3(-.6 + 2.0 * dive, .14 - .1 * dive, 1.35 - 1.1 * dive)), n.clone().add(v3(.1 + 2.1 * dive, -.03, 0)));
     const warp = x => x < .5 ? x * .45 : .225 + (x - .5) * 1.55; // ralenti puis accélération

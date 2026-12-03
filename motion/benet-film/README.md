@@ -11,7 +11,9 @@ Film vertical 1080 × 1920, 30 i/s, avec bande-son, pour TikTok et Reels. Constr
 | 5 | 8,2 – 12 s | Trois cartes 3D arrivent du fond, une par seconde, à côté de la bouteille qui flotte. | BENET / LE DÉCOLLEUR PRO |
 | 6 | 12 – 15 s | Logo, bouteille, trois étiquettes de prix qui basculent en place, macaron « PRIX DÉCOUVERTE », date de l'offre, bandeau de commande. | DÉCOLLE / LA GRAISSE COLLÉE ! |
 
-Les étapes viennent du mode d'emploi de l'étiquette, les bénéfices et les prix de l'affiche BENET en cours (offre du 15 octobre au 31 décembre 2026). Pas de chrono : sans vrai temps mesuré, il n'y a aucune durée affichée. L'avant/après est dessiné : « ILLUSTRATION 3D » reste à l'écran pendant les plans 1 à 4.
+Les étapes viennent du mode d'emploi de l'étiquette, les bénéfices de l'affiche BENET. Prix : 500 ml 3 000 F (au lieu de 5 000) et 750 ml 5 000 F (au lieu de 7 500), offre valable jusqu'au 31 décembre 2026 ; le 5 L n'est pas en promotion : 24 000 F, affiché sans prix barré (précisé par le client le 3 décembre 2026).
+
+Le flacon 750 ml est construit à partir de la photo du client (`tex/front.png`, `tex/back.png`, `tex/sprayer.json`) : silhouette mesurée sur la vue de face, profondeur sur la vue de côté, pulvérisateur extrudé depuis son contour, photos de face et de dos projetées sur le corps. Pas de chrono : sans vrai temps mesuré, il n'y a aucune durée affichée. L'avant/après est dessiné : « ILLUSTRATION 3D » reste à l'écran pendant les plans 1 à 4.
 
 ## Bande-son
 
