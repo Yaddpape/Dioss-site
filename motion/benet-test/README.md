@@ -17,7 +17,7 @@ Le style suit MOTION.md : look C Promo produit (titres, étapes, prix, bandeau) 
 | 29,7 – 41,5 s | prix, commande, numéro | « DÉCOLLE / LA GRAISSE COLLÉE ! » Le mur propre reste en fond (pastille APRÈS), l'avant en vignette. Prix de l'affiche en cours, bandeau de commande, « Commandez sur WhatsApp ». Le numéro s'allume pendant que la voix le dit. |
 | 41,5 – 44,9 s | | Logo, « LE PATRON / DE LA PROPRETÉ ! ». Le prix et le bandeau restent jusqu'à la fin. |
 
-Prix : ceux de l'affiche BENET (500 ml à 3 000 F CFA au lieu de 5 000, offre du 15 octobre au 31 décembre 2026). Après le 31 décembre 2026, mettre à jour `#g1`, `#mac` et `#valid` dans `index.html` avant de republier.
+Prix : ceux de l'affiche BENET (500 ml à 3 000 F CFA au lieu de 5 000, offre du 15 octobre au 31 décembre 2026). Le client a confirmé le 3 décembre 2026 que la promo continue : la voix dit « 5 000 francs », le prix habituel, que l'écran affiche barré. Après le 31 décembre 2026, mettre à jour `#g1`, `#mac` et `#valid` dans `index.html` avant de republier.
 
 ## Médias (non versionnés)
 
