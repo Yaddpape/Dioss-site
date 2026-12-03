@@ -1,5 +1,7 @@
-// Bande-son du test BENET : la voix posée sur la vidéo, intacte, plus une musique et des bruitages écrits en code
+// Bande-son du test BENET : la voix posée sur la vidéo, plus une musique et des bruitages écrits en code
 // (aucun son téléchargé), calés sur index.html. La musique baisse d'elle-même quand la voix parle.
+// La voix est coupée une seule fois, dans son silence à 25,58 s : 4,13 s sans voix y sont insérées pour
+// « le moment où ça devient net » (accéléré, puis avant/après). Rien n'est retiré de la voix.
 // node motion/benet-test/score.js sortie.wav [durée]  — ou appelée par motion/render.js.
 // Voix : media/voix.wav (extraite du rush, voir README.md), ou le chemin donné dans BENET_TEST_VOIX.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -15,7 +17,10 @@ function writeWav(file, L, R, gain) {
 function bank(N) { return { L: new Float32Array(N), R: new Float32Array(N) }; }
 const peak = b => { let p = 1e-6; for (let i = 0; i < b.L.length; i++) p = Math.max(p, Math.abs(b.L[i]), Math.abs(b.R[i])); return p; };
 
-module.exports = function score(out, dur = 40.77) {
+// Mêmes valeurs que dans index.html.
+const SPLIT = 25.58, TL = 40 / 30, WIPE0 = .55, NET = WIPE0 + .8, INS = TL + 2.8, O = SPLIT + INS;
+
+module.exports = function score(out, dur = 40.77 + INS) {
   const N = Math.round(SR * dur), mus = bank(N), sfx = bank(N);
   let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
   const S = t => Math.round(t * SR);
@@ -33,15 +38,16 @@ module.exports = function score(out, dur = 40.77) {
   function thud(b, t0, g = 1) { let ph = 0, lo = 0; for (let k = 0; k < S(.35); k++) { const t = k / SR, f = 70 + 90 * Math.exp(-t * 40); ph += 2 * Math.PI * f / SR; lo += .2 * (rnd() - lo); add(b, S(t0) + k, (Math.sin(ph) * .9 + lo * 1.5 * Math.exp(-t * 30)) * Math.exp(-t * 11) * g); } }
   function squeegee(b, t0, d) { let lo = 0, ph = 0; for (let k = 0; k < S(d); k++) { const p = k / S(d), t = k / SR; lo += .08 * (rnd() - lo); const f = 700 + 500 * p + 25 * Math.sin(t * 2 * Math.PI * 31); ph += 2 * Math.PI * f / SR; add(b, S(t0) + k, (lo * 1.4 + Math.sin(ph) * .06 * Math.sin(Math.PI * p)) * Math.sin(Math.PI * p) * .7, -.6 + 1.2 * p); } }
   function shimmer(b, t0, g = 1) { [2093, 2637, 3136, 4186, 5274].forEach((f, j) => { for (let k = 0; k < S(1.6); k++) { const t = k / SR; add(b, S(t0 + j * .045) + k, Math.sin(2 * Math.PI * f * t) * Math.exp(-t * (3 + j)) * .07 * g, j % 2 ? .5 : -.5); } }); }
+  function riser(b, t0, d, g = 1) { let lo = 0, hb = 0, ph = 0; for (let k = 0; k < S(d); k++) { const p = k / S(d), t = k / SR, a = .015 + .3 * p * p; lo += a * (rnd() - lo); hb += .25 * (lo - hb); ph += 2 * Math.PI * (180 + 700 * p * p) / SR; add(b, S(t0) + k, ((lo - hb) * 2.2 + Math.sin(ph) * .12) * Math.pow(p, 1.6) * Math.min(1, (d - t) / .04) * g, .4 * Math.sin(t * 5)); } }
   function pad(b, t0, d, g = 1) { [110, 130.8, 164.8, 220, 261.6].forEach((f, j) => { let lo = 0; for (let k = 0; k < S(d); k++) { const t = k / SR, saw = ((t * f) % 1) * 2 - 1; lo += .03 * (saw - lo); add(b, S(t0) + k, lo * .1 * g * Math.min(1, t / .4) * Math.min(1, (d - t) / 1.2), j % 2 ? .4 : -.4); } }); }
 
-  // ---- la musique : groove à 104 BPM en la mineur, de 0 à 37,4 s, puis accord final ----
-  const BEAT = 60 / 104, END = 37.4;
+  // ---- la musique : groove à 104 BPM en la mineur jusqu'au logo, puis accord final ----
+  const BEAT = 60 / 104, END = 37.4 + INS;
   const prog4 = [55, 55, 65.41, 73.42]; // la, la, do, ré — une mesure chacun
   const mel = [440, 523.25, 587.33, 659.25, 587.33, 523.25, 440, 392];
   for (let n = 0, t = 0; t < END - .05; n++, t = n * BEAT / 2) { // croches
     const beat = n / 2, bar = Math.floor(beat / 4), inBar = beat % 4;
-    const g = t < 24.8 ? .85 : 1; // l'offre pousse un peu plus
+    const g = t < SPLIT ? .85 : 1; // le moment net et l'offre poussent un peu plus
     if (n % 2 === 0) { if (inBar === 0 || inBar === 2) kick(mus, t, g); if (inBar === 1 || inBar === 3) rim(mus, t, .9 * g); }
     shaker(mus, t, n % 2 ? .7 : 1);
     if (n % 2 === 0 && (inBar === 0 || inBar === 1.5 || inBar === 3)) bass(mus, t, prog4[bar % 4], BEAT * .9, .9);
@@ -57,13 +63,19 @@ module.exports = function score(out, dur = 40.77) {
   [3.0, 5.5, 17.8].forEach(t => { whoosh(sfx, t - .12, .22, .5, -1); tick(sfx, t + .05, 1); }); // étapes
   [8.0, 9.6, 11.2].forEach(t => { whoosh(sfx, t - .1, .25, .5, -1); tick(sfx, t + .2, .9); });  // bénéfices
   thud(sfx, 20.35, 1.2); boom(sfx, 20.35, .5);                       // tampon « SANS TRUCAGE »
-  whoosh(sfx, 24.5, .35, 1, 1); boom(sfx, 24.8, .9);               // passage à l'offre
-  squeegee(sfx, 25.4, 1.0); shimmer(sfx, 26.4, 1);                  // raclette, puis l'inox qui brille
-  tick(sfx, 26.95, 1); tick(sfx, 27.35, 1.1); thud(sfx, 27.6, .8);  // prix
-  thud(sfx, 28.05, .7); tick(sfx, 28.35, .7);                       // macaron, validité
-  whoosh(sfx, 28.9, .25, .6, -1); tick(sfx, 29.1, 1);               // bandeau
-  whoosh(sfx, 30.45, .25, .6, 1); tick(sfx, 30.65, 1);              // WhatsApp
-  boom(sfx, 37.4, .9); shimmer(sfx, 37.7, 1.1);                     // logo
+  // le moment où ça devient net
+  whoosh(sfx, SPLIT - .12, .3, 1, 1); boom(sfx, SPLIT, .8); tick(sfx, SPLIT + .12, 1); // accéléré ×5
+  riser(sfx, SPLIT + .05, TL + NET - .1, .9);                        // la graisse part, ça monte jusqu'au propre
+  thud(sfx, SPLIT + TL, .9); [.05, .15, .25].forEach(d => tick(sfx, SPLIT + TL + d + .15, .8)); // AVANT, les taches entourées
+  squeegee(sfx, SPLIT + TL + WIPE0, .8);                                // la raclette révèle l'après
+  boom(sfx, SPLIT + TL + NET, .6); shimmer(sfx, SPLIT + TL + NET - .15, 1.4); tick(sfx, SPLIT + TL + NET + .05, 1.1); // c'est net, APRÈS
+  // l'offre, sur le mur propre
+  whoosh(sfx, O - .15, .3, .9, 1); boom(sfx, O, .7);
+  tick(sfx, O + 1.37, 1); tick(sfx, O + 1.77, 1.1); thud(sfx, O + 2.02, .8); // prix
+  thud(sfx, O + 2.47, .7); tick(sfx, O + 2.77, .7);                  // macaron, validité
+  whoosh(sfx, O + 3.32, .25, .6, -1); tick(sfx, O + 3.52, 1);        // bandeau
+  whoosh(sfx, O + 4.87, .25, .6, 1); tick(sfx, O + 5.07, 1);         // WhatsApp
+  boom(sfx, END, .9); shimmer(sfx, END + .3, 1.1);                   // logo
 
   // ---- mixage : la voix d'abord, la musique s'efface sous elle ----
   const tmp = path.resolve(out).replace(/\.wav$/, '');
@@ -71,12 +83,18 @@ module.exports = function score(out, dur = 40.77) {
   writeWav(tmp + '.bruitages.wav', sfx.L, sfx.R, .9 / peak(sfx));
   const voix = process.env.BENET_TEST_VOIX || path.join(__dirname, 'media', 'voix.wav');
   if (!fs.existsSync(voix)) throw new Error('Voix introuvable : ' + voix + ' (voir README.md)');
+  const F = '0.015', fmt = 'aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo';
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', voix, '-i', tmp + '.musique.wav', '-i', tmp + '.bruitages.wav', '-filter_complex',
-    '[0:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:' + dur + ',apad=whole_dur=' + dur + ',asplit=2[v][sc];' +
+    // la voix : jusqu'à SPLIT, INS secondes de silence, puis la suite (fondus de 15 ms à la coupe)
+    '[0:a]aresample=48000,' + fmt + ',asplit=2[va][vb];' +
+    '[va]atrim=0:' + SPLIT + ',afade=t=out:st=' + (SPLIT - .015).toFixed(3) + ':d=' + F + '[v1];' +
+    '[vb]atrim=start=' + SPLIT + ',asetpts=PTS-STARTPTS,afade=t=in:d=' + F + '[v2];' +
+    'aevalsrc=0|0:s=48000:d=' + INS.toFixed(4) + ',' + fmt + '[v0];' +
+    '[v1][v0][v2]concat=n=3:v=0:a=1,atrim=0:' + dur.toFixed(4) + ',apad=whole_dur=' + dur.toFixed(4) + ',asplit=2[v][sc];' +
     '[1:a]volume=3.0[m];[m][sc]sidechaincompress=threshold=0.06:ratio=2.5:attack=25:release=450:makeup=1[md];' +
     '[2:a]volume=0.45[s];' +
     '[v][md][s]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]',
     '-map', '[out]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', out]);
   if (!process.env.GARDER) { fs.unlinkSync(tmp + '.musique.wav'); fs.unlinkSync(tmp + '.bruitages.wav'); }
 };
-if (require.main === module) module.exports(process.argv[2] || 'score.wav', +(process.argv[3] || 40.77));
+if (require.main === module) module.exports(process.argv[2] || 'score.wav', +(process.argv[3] || 40.77 + INS));

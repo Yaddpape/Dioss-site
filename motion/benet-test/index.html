@@ -5,14 +5,18 @@
 <title>BENET, le test</title>
 <!--
   Monsieur DIOSS — BENET Dégraissant, montage du vrai test (MOTION.md, look C Promo produit + look B Terrain).
-  40,77 s, 1080 × 1920, 30 i/s, calé sur la voix posée sur la vidéo. Une seule horloge : window.seek(secondes).
+  44,9 s, 1080 × 1920, 30 i/s, calé sur la voix posée sur la vidéo. Une seule horloge : window.seek(secondes).
   Ouvrir normalement : lecture en boucle. Avec ?render : l'export pilote seek().
 
+  Déroulé : le rush tel quel jusqu'à 25,58 s (silence de la voix), puis « le moment où ça devient net »
+  (4,13 s, sans voix) : accéléré ×5 stabilisé de l'essuyage, puis l'avant au même cadrage, la raclette, et l'après
+  tenu à l'écran. Pendant l'offre, le mur propre reste en fond (l'avant en vignette), jusqu'au logo.
+
   Médias (non versionnés, dossier media/, voir README.md) :
-    media/frames/0001.jpg …  toutes les images du rush à 30 i/s
-    media/avant.jpg          image du rush à 0,5 s (la surface grasse)
-    media/apres.jpg          image du rush à 26,4 s (la même surface, essuyée)
-    media/voix.wav           la voix (mixée par score.js)
+    media/frames/0001.jpg …          toutes les images du rush à 30 i/s
+    media/net/accelere/0001.jpg …    l'essuyage à partir de 18 s, stabilisé sur la coulure, ×5 (les 40 premières servent)
+    media/net/avant.jpg, apres.jpg   le rush à 1,0 s et à 30,5 s, même cadrage
+    media/voix.wav                   la voix (mixée par score.js)
 -->
 <style>
 @font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
@@ -25,9 +29,10 @@ html,body{margin:0;background:#000;overflow:hidden}
 .abs{position:absolute}
 canvas{position:absolute;inset:0}
 #cam{position:absolute;inset:0;transform-origin:50% 45%}
-#offer{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,#3a1704 0%,#160802 55%,#060302 100%)}
+#brand{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,#3a1704 0%,#160802 55%,#060302 100%)}
 #shadeT{left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.6) 380px,rgba(0,0,0,0) 760px)}
 #shadeB{left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.75) 0,rgba(0,0,0,.45) 420px,rgba(0,0,0,0) 900px)}
+#panel{left:0;right:0;top:900px;bottom:0;background:linear-gradient(180deg,rgba(8,4,2,0) 0,rgba(8,4,2,.9) 110px,rgba(8,4,2,.94) 100%)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .title{left:60px;right:60px;text-align:center;font:900 118px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 #t1{top:190px;color:#fff;text-shadow:0 4px 0 #b9b9b9,0 8px 0 #7a7a7a,0 14px 24px rgba(0,0,0,.8)}
@@ -47,16 +52,16 @@ canvas{position:absolute;inset:0}
 #prodl small{display:block;font:700 30px/1.3 Inter,sans-serif;text-transform:none;color:var(--yellow)}
 #stamp{left:150px;top:840px;width:780px;padding:30px 0;text-align:center;border:10px solid var(--yellow);border-radius:28px;background:rgba(0,22,63,.9);box-shadow:0 20px 50px rgba(0,0,0,.6)}
 #stamp div{font:900 118px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--yellow)}
-#card{left:100px;top:460px;width:880px;height:500px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 5px var(--gold2),0 30px 60px rgba(0,0,0,.6)}
-.panel{position:absolute;inset:0;background-size:cover}
-#avant{background-image:url(media/avant.jpg);background-size:130% auto;background-position:0% 22%}
-#apres{background-image:url(media/apres.jpg);background-size:130% auto;background-position:0% 22%}
-#blade{position:absolute;inset:0;background:linear-gradient(90deg,#7a5a12,#D9B25A 30%,#FFF3CF 52%,#F0CD7A 68%,#111 80%,#000)}
-#gleam{position:absolute;inset:0;background:rgba(255,246,220,.28);mix-blend-mode:screen}
-.pill{position:absolute;top:24px;font:900 40px/1 Archivo,sans-serif;padding:16px 30px;border-radius:999px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.4)}
-#pAv{left:24px;background:var(--navy)}#pAp{right:24px;background:var(--green)}
-#real{left:0;right:0;top:978px;text-align:center;font:700 30px/1 Inter,sans-serif;color:#fff}
-#real b{color:var(--yellow)}
+.pill{font:900 44px/1 Archivo,sans-serif;padding:18px 32px;border-radius:999px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.45);white-space:nowrap}
+#acc{left:0;right:0;margin:0 auto;width:max-content;top:480px;background:var(--navy);box-shadow:0 0 0 4px var(--yellow),0 6px 16px rgba(0,0,0,.45)}
+#pAv{left:60px;top:480px;background:var(--navy)}
+#pAp{right:60px;top:480px;background:var(--green)}
+#pAp2{left:60px;top:470px;background:var(--green)}
+#same{left:0;right:0;top:1470px;text-align:center;font:700 34px/1.3 Inter,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#same b{color:var(--yellow)}
+#pip{left:740px;top:470px;width:270px;height:480px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px var(--gold2),0 18px 40px rgba(0,0,0,.6);background:#000}
+#pip img{width:100%;height:100%;object-fit:cover}
+#pip span{position:absolute;left:12px;top:12px;font:900 30px/1 Archivo,sans-serif;padding:10px 18px;border-radius:999px;background:var(--navy);color:#fff}
 #logo{left:315px;top:470px;width:450px}
 .tag{top:1030px;width:430px;height:196px;border-radius:22px;background:var(--yellow);color:#111;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .tag .s{font:900 40px/1 Archivo,sans-serif;margin-top:20px}
@@ -77,13 +82,10 @@ canvas{position:absolute;inset:0}
 <body>
 <div id="stage">
  <div id="cam">
-  <!-- 1. le vrai test : les images du rush -->
-  <div id="test" class="abs" style="inset:0">
-   <canvas id="vid" width="1080" height="1920"></canvas>
-   <div id="shadeT" class="abs"></div><div id="shadeB" class="abs"></div>
-  </div>
-  <!-- 2. l'offre : univers BENET, brun-noir à étincelles dorées -->
-  <div id="offer"><canvas id="fx" width="1080" height="1920"></canvas></div>
+  <div id="brand"><canvas id="fx" width="1080" height="1920"></canvas></div>
+  <!-- les images du rush, l'accéléré et l'avant/après : une seule toile -->
+  <canvas id="vid" width="1080" height="1920"></canvas>
+  <div id="shadeT" class="abs"></div><div id="shadeB" class="abs"></div><div id="panel" class="abs"></div>
 
   <div id="t1" class="abs title"></div>
   <div id="t2" class="abs title"></div>
@@ -98,15 +100,15 @@ canvas{position:absolute;inset:0}
   <div id="prodl" class="abs">BENET<small>Dégraissant graisses incrustées</small></div>
   <div id="stamp" class="abs"><div>Sans trucage</div></div>
 
-  <div id="card" class="abs">
-    <div id="avant" class="panel"></div>
-    <div id="apres" class="panel"></div>
-    <div id="gleam"></div><div id="blade"></div>
-    <div id="pAv" class="pill">AVANT</div><div id="pAp" class="pill">APRÈS</div>
-  </div>
-  <div id="real" class="abs">Images réelles de <b>ce test</b></div>
+  <!-- le moment où ça devient net -->
+  <div id="acc" class="abs pill">ACCÉLÉRÉ ×5</div>
+  <div id="pAv" class="abs pill">AVANT</div><div id="pAp" class="abs pill">APRÈS</div><div id="pAp2" class="abs pill">APRÈS</div>
+  <div id="same" class="abs">Images réelles du test, <b>au même endroit</b></div>
+
+  <!-- l'offre -->
+  <div id="pip" class="abs"><img alt=""><span>AVANT</span></div>
   <img id="logo" class="abs" src="../../examples/logo.png" alt="Monsieur DIOSS">
-  <div id="wa" class="abs"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>Commandez sur WhatsApp</div>
+  <div id="wa" class="abs"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.200 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>Commandez sur WhatsApp</div>
   <div id="g1" class="abs tag"><div class="s">500 ml</div><div class="o">5 000 F CFA</div><div class="n">3 000 F CFA</div></div>
   <svg id="mac" class="abs" viewBox="0 0 200 200"><polygon fill="#F50715" stroke="#fff" stroke-width="5" points="100,4 118,30 150,18 154,52 188,58 172,88 196,112 164,126 170,160 136,158 122,190 100,166 78,190 64,158 30,160 36,126 4,112 28,88 12,58 46,52 50,18 82,30"/><text x="100" y="92" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="34" fill="#fff" textLength="88" lengthAdjust="spacingAndGlyphs">PRIX</text><text x="100" y="128" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#fff" textLength="128" lengthAdjust="spacingAndGlyphs">DÉCOUVERTE</text></svg>
   <div id="valid" class="abs">Offre valable jusqu'au 31 décembre 2026</div>
@@ -123,14 +125,20 @@ canvas{position:absolute;inset:0}
   'use strict';
   var Q = new URLSearchParams(location.search);
   var MEDIA = (Q.get('media') || 'media').replace(/\/$/, '');
-  var FRAMES = 1223, FPS_SRC = 30;     // le rush : 40,77 s à 30 i/s
-  var DUR = FRAMES / FPS_SRC;
-  var CUT = 24.8;                      // fin du vrai test, début de l'offre
+  // ---- le temps ----
+  var FPS = 30, RUSH = 1223;           // le rush : 40,77 s à 30 i/s
+  var SPLIT = 25.58;                   // silence de la voix, juste avant « BENET… 500 ml » : on insère ici
+  var TLN = 40, TL = TLN / FPS;        // l'accéléré ×5 (18 → 24,6 s du rush : la graisse part)
+  var COMP = 2.8, INS = TL + COMP;     // puis l'avant, la raclette, l'après tenu
+  var WIPE0 = .55, WIPE = .8, NET = WIPE0 + WIPE; // dans l'avant/après : on montre les taches, la raclette passe, c'est net
+  var O = SPLIT + INS;                 // le rush reprend, avec l'offre
+  var ENDC = 37.4 + INS;               // la voix a fini : logo
+  var DUR = RUSH / FPS + INS;
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), vid = $('vid'), vctx = vid.getContext('2d');
   var fx = $('fx'), ctx = fx.getContext('2d'), fx2 = $('fx2'), ctx2 = fx2.getContext('2d');
+  $('pip').querySelector('img').src = MEDIA + '/net/avant.jpg';
 
-  // ---- maths du temps ----
   var cl = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
   var prog = function (t, a, d) { return cl((t - a) / d, 0, 1); };
   var outCubic = function (p) { return 1 - Math.pow(1 - p, 3); };
@@ -149,8 +157,7 @@ canvas{position:absolute;inset:0}
     };
   }
   var wipeEase = bez(.62, 0, .28, 1); // le coup de raclette du site
-  // Entrée « tampon » (0,25 s, léger dépassement) et sortie franche (0,15 s).
-  function slam(t, a, b) {
+  function slam(t, a, b) { // entrée « tampon » 0,25 s avec léger dépassement, sortie franche 0,15 s
     var i = prog(t, a, .25), o = prog(t, b - .15, .15);
     return { on: t >= a && t < b, s: .6 + .4 * outBack(i), o: Math.min(outCubic(i) * 1.4, 1) * (1 - o), y: 40 * o };
   }
@@ -167,23 +174,33 @@ canvas{position:absolute;inset:0}
     c.closePath(); c.fill(); c.restore();
   }
 
-  // ---- les images du rush, une par instant (aucune accélération, aucune coupe avant CUT) ----
-  var cache = {};
-  function frameSrc(i) { var s = String(i); while (s.length < 4) s = '0' + s; return MEDIA + '/frames/' + s + '.jpg'; }
-  function loadFrame(i) {
-    if (cache[i]) return cache[i];
-    var im = new Image(); im.src = frameSrc(i);
-    cache[i] = im.decode().then(function () { return im; }, function () { return null; });
-    var keys = Object.keys(cache); if (keys.length > 40) delete cache[keys[0]];
-    return cache[i];
+  // ---- les images : chargées à la demande, gardées en petit cache ----
+  var cache = {}, order = [];
+  function img(src) {
+    if (cache[src]) return cache[src];
+    var im = new Image(); im.src = src;
+    cache[src] = im.decode().then(function () { return im; }, function () { return null; });
+    order.push(src); if (order.length > 48) delete cache[order.shift()];
+    return cache[src];
   }
-  function frameAt(t) { return cl(Math.floor(t * FPS_SRC + 1e-6), 0, FRAMES - 1) + 1; }
+  function pad4(i) { var s = String(i); while (s.length < 4) s = '0' + s; return s; }
+  // Quelle image du rush (ou de l'accéléré) à l'instant t de la vidéo ?
+  function source(t) {
+    if (t < SPLIT) return { kind: 'rush', r: t };
+    if (t < SPLIT + TL) return { kind: 'acc', i: cl(Math.floor((t - SPLIT) * FPS + 1e-6), 0, TLN - 1) + 1 };
+    if (t < O) return { kind: 'comp' };
+    return { kind: 'offer' };
+  }
+  function srcOf(s) {
+    if (s.kind === 'rush') return MEDIA + '/frames/' + pad4(cl(Math.floor(s.r * FPS + 1e-6), 0, RUSH - 1) + 1) + '.jpg';
+    if (s.kind === 'acc') return MEDIA + '/net/accelere/' + pad4(s.i) + '.jpg';
+    return null;
+  }
 
   // Coups de zoom aux temps forts de la voix, poussée lente pendant « laisse agir ».
   var PUNCH = [[0, .14], [2.5, .08], [7.4, .07], [17.8, .08], [20.3, .06]];
-  var HITS = [[0.02, 16], [2.5, 10], [7.4, 8], [17.8, 10], [20.35, 18], [CUT, 16], [26.4, 8], [27.6, 10], [29.0, 8], [37.4, 14]];
   function zoomAt(t) {
-    var z = 1;
+    var z;
     if (t < 2.5) z = 1 + .05 * prog(t, 0, 2.5);
     else if (t < 7.4) z = 1.02 + .02 * prog(t, 2.5, 4.9);
     else if (t < 17.8) z = 1.04 + .16 * inOut(prog(t, 7.4, 10.4));
@@ -191,30 +208,64 @@ canvas{position:absolute;inset:0}
     PUNCH.forEach(function (p) { if (t >= p[0]) z += p[1] * (1 - outCubic(prog(t, p[0], .35))); });
     return z;
   }
-  function drawVideo(t, im) {
-    vctx.fillStyle = '#000'; vctx.fillRect(0, 0, 1080, 1920);
-    if (!im) return;
-    var z = zoomAt(t), cx = 540, cy = 760; // la graisse est dans le haut de l'image
-    vctx.save(); vctx.translate(cx, cy); vctx.scale(z, z); vctx.translate(-cx, -cy);
+  function drawImg(im, z, cx, cy, dy) {
+    vctx.save(); vctx.translate(cx, cy + (dy || 0)); vctx.scale(z, z); vctx.translate(-cx, -cy);
     vctx.drawImage(im, 0, 0, 1080, 1920); vctx.restore();
   }
+  var AV = null, AP = null; // avant / après au même cadrage
+  // La raclette : une lame dorée inclinée traverse l'image et révèle l'après.
+  function compZ(u) { return 1.02 + .02 * prog(u, TL, NET) + .05 * outCubic(prog(u, TL + NET, COMP - NET)); } // poussée lente sur le propre
+  function drawComp(u) {
+    var z = compZ(u);
+    if (AV) drawImg(AV, z, 600, 1040);
+    var w = wipeEase(prog(u, TL + WIPE0, WIPE)), tilt = 0.16 * 1080, x = -tilt + (1080 + 2 * tilt) * w;
+    if (AP && w > 0) {
+      vctx.save(); vctx.beginPath(); vctx.moveTo(-10, 0); vctx.lineTo(x, 0); vctx.lineTo(x - tilt, 1920); vctx.lineTo(-10, 1920); vctx.closePath(); vctx.clip();
+      drawImg(AP, z, 600, 1040); vctx.restore();
+    }
+    if (w > 0 && w < 1) {
+      vctx.save(); // reflet clair derrière la lame, puis la lame or métal
+      vctx.beginPath(); vctx.moveTo(x - 130, 0); vctx.lineTo(x, 0); vctx.lineTo(x - tilt, 1920); vctx.lineTo(x - tilt - 130, 1920); vctx.closePath();
+      vctx.fillStyle = 'rgba(255,246,220,.28)'; vctx.fill();
+      var g = vctx.createLinearGradient(x - 26, 0, x + 6, 0);
+      g.addColorStop(0, '#7a5a12'); g.addColorStop(.3, '#D9B25A'); g.addColorStop(.52, '#FFF3CF'); g.addColorStop(.68, '#F0CD7A'); g.addColorStop(.8, '#111'); g.addColorStop(1, '#000');
+      vctx.beginPath(); vctx.moveTo(x - 26, 0); vctx.lineTo(x + 6, 0); vctx.lineTo(x + 6 - tilt, 1920); vctx.lineTo(x - 26 - tilt, 1920); vctx.closePath();
+      vctx.fillStyle = g; vctx.fill(); vctx.restore();
+    }
+  }
+  function drawVideo(t, im) {
+    var s = source(t);
+    vctx.clearRect(0, 0, 1080, 1920);
+    if (t >= ENDC) return;
+    if (s.kind === 'comp') return drawComp(t - SPLIT);
+    // l'offre : le mur propre en fond, remonté pour que l'endroit nettoyé tienne au-dessus des prix
+    if (s.kind === 'offer') { if (AP) drawImg(AP, 1.1 - .08 * outCubic(prog(t, O, ENDC - O)), 600, 1040, -320); return; }
+    if (!im) return;
+    if (s.kind === 'acc') return drawImg(im, 1.0 + .03 * prog(t, SPLIT, TL), 540, 960);
+    drawImg(im, zoomAt(t), 540, 760); // la graisse est dans le haut de l'image
+  }
 
+  var HITS = [[0.02, 16], [2.5, 10], [7.4, 8], [17.8, 10], [20.35, 18], [SPLIT, 16], [SPLIT + TL, 12], [SPLIT + TL + NET, 10], [O, 14], [O + 5.32, 10], [ENDC, 14]];
   function camera(t) {
     var dx = 0, dy = 0;
     HITS.forEach(function (h) { var e = t - h[0]; if (e < 0 || e > .3) return; var a = h[1] * Math.exp(-e * 14); dx += a * Math.sin(e * 90); dy += a * Math.cos(e * 70); });
-    var z = 1 + (t >= CUT ? .06 * (1 - outCubic(prog(t, CUT, .35))) : 0) + (t >= 37.4 ? .04 * (1 - outCubic(prog(t, 37.4, .35))) : 0);
+    var z = 1 + (t >= ENDC ? .04 * (1 - outCubic(prog(t, ENDC, .35))) : 0);
     $('cam').style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + z.toFixed(4) + ')';
-    var f = Math.max(t >= CUT ? .55 * (1 - prog(t, CUT, .3)) : 0, t >= 26.4 ? .3 * (1 - prog(t, 26.4, .22)) : 0, t >= 20.35 && t < 21 ? .25 * (1 - prog(t, 20.35, .2)) : 0);
+    var f = Math.max(t >= SPLIT ? .5 * (1 - prog(t, SPLIT, .3)) : 0, t >= SPLIT + TL ? .35 * (1 - prog(t, SPLIT + TL, .22)) : 0,
+      t >= SPLIT + TL + NET && t < O ? .35 * (1 - prog(t, SPLIT + TL + NET, .25)) : 0, t >= O ? .3 * (1 - prog(t, O, .25)) : 0,
+      t >= 20.35 && t < 21 ? .25 * (1 - prog(t, 20.35, .2)) : 0);
     $('flash').style.opacity = f;
   }
 
-  // ---- effets : rayons et particules dorées de l'offre, étincelles sur le propre ----
+  // ---- effets : cercle doré sur la coulure, étincelles sur le propre, rayons du logo ----
+  var CLEAN = [[780, 1000, 0, 125], [560, 1180, .25, 135], [450, 822, .5, 80]]; // les trois taches de avant.jpg : x, y, décalage, rayon
+  var SHINE = [[430, 560, 0], [600, 800, .3], [300, 760, .6]];                                 // le même mur pendant l'offre
   function drawFx(t) {
     ctx.clearRect(0, 0, 1080, 1920); ctx2.clearRect(0, 0, 1080, 1920);
     var i;
-    if (t >= CUT) {
-      var ra = prog(t, CUT, .5);
-      ctx.save(); ctx.translate(540, 800); ctx.rotate(t * .25);
+    if (t >= ENDC) {
+      var ra = prog(t, ENDC, .5);
+      ctx.save(); ctx.translate(540, 700); ctx.rotate(t * .25);
       var g = ctx.createRadialGradient(0, 0, 60, 0, 0, 1050);
       g.addColorStop(0, 'rgba(255,170,40,' + (.36 * ra) + ')'); g.addColorStop(1, 'rgba(255,170,40,0)');
       ctx.fillStyle = g;
@@ -226,47 +277,71 @@ canvas{position:absolute;inset:0}
         ctx.beginPath(); ctx.arc(p.x, y, p.r, 0, 6.283); ctx.fill();
       }
     }
-    // étincelles sur la surface essuyée, juste après la raclette, puis autour du logo
-    var S = [[640, 600, 26.4], [380, 720, 26.6], [820, 760, 26.8], [260, 560, 27.0], [560, 860, 27.25],
-             [300, 560, 37.7], [790, 600, 37.95], [250, 960, 38.2], [830, 990, 38.45]];
+    // cercle doré : « regardez la graisse », au début de l'accéléré
+    var u = t - SPLIT;
+    if (u >= 0 && u < .8) {
+      var q = prog(u, 0, .35), fade = 1 - prog(u, .6, .2), pulse = 1 + .05 * Math.sin(u * 14);
+      ctx2.strokeStyle = 'rgba(254,223,16,' + fade + ')'; ctx2.lineWidth = 12; ctx2.setLineDash([]);
+      ctx2.beginPath(); ctx2.arc(620, 1040, 300 * pulse, -Math.PI / 2, -Math.PI / 2 + 6.283 * outCubic(q)); ctx2.stroke();
+    }
+    // étincelles là où la graisse était, juste après la raclette
     ctx2.fillStyle = '#fff';
-    for (i = 0; i < S.length; i++) {
-      var sp = prog(t, S[i][2], .9); if (sp <= 0 || sp >= 1) continue;
-      if (S[i][2] < 37 && t > 37.3) continue;
+    // cercles sur les taches de l'avant ; ils restent quand la raclette passe : dedans, c'est propre
+    var uc = t - SPLIT - TL;
+    if (uc >= 0 && t < O) {
+      var zc = compZ(uc + TL);
+      for (i = 0; i < CLEAN.length; i++) {
+        var rq = prog(uc, .05 + i * .1, .3), rf = 1 - prog(uc, NET + .8, .3); if (rq <= 0 || rf <= 0) continue;
+        var cx = 600 + (CLEAN[i][0] - 600) * zc, cy = 1040 + (CLEAN[i][1] - 1040) * zc;
+        ctx2.save(); ctx2.globalAlpha = rf; ctx2.strokeStyle = '#FEDF10'; ctx2.lineWidth = 9; ctx2.shadowColor = 'rgba(0,0,0,.6)'; ctx2.shadowBlur = 10;
+        ctx2.beginPath(); ctx2.arc(cx, cy, CLEAN[i][3] * zc * (1.25 - .25 * outBack(rq)), -Math.PI / 2, -Math.PI / 2 + 6.283 * outCubic(rq)); ctx2.stroke(); ctx2.restore();
+      }
+    }
+    ctx2.fillStyle = '#fff';
+    var base = SPLIT + TL + NET - .15, lst = CLEAN;
+    if (t >= O) { base = t < O + 4 ? O + .3 : t < O + 8 ? O + 5.4 : O + 8.6; lst = SHINE; } // le propre brille encore pendant l'offre
+    for (i = 0; i < lst.length; i++) {
+      var sp = prog(t, base + lst[i][2] * .5, .9); if (sp <= 0 || sp >= 1 || t >= ENDC) continue;
       var sc = sp < .4 ? sp / .4 * 1.15 : 1.15 - (sp - .4) / .6 * .55;
       ctx2.globalAlpha = sp < .4 ? sp / .4 : 1 - (sp - .4) / .6;
       ctx2.shadowColor = 'rgba(255,255,255,.9)'; ctx2.shadowBlur = 24;
-      star(ctx2, S[i][0], S[i][1], 60 * sc, sp * .8); ctx2.globalAlpha = 1; ctx2.shadowBlur = 0;
+      var zs = t < O ? compZ(t - SPLIT) : 1, sx = t < O ? 600 + (lst[i][0] - 600) * zs : lst[i][0], sy = t < O ? 1040 + (lst[i][1] - 1040) * zs : lst[i][1];
+      star(ctx2, sx, sy, 70 * sc, sp * .8); ctx2.globalAlpha = 1; ctx2.shadowBlur = 0;
     }
-    // ondes de choc : [début, x, y, rayon final]
-    [[20.35, 540, 960, 520], [27.6, 540, 1130, 260], [37.4, 540, 700, 420]].forEach(function (k) {
-      var q = prog(t, k[0], .5); if (q <= 0 || q >= 1) return;
-      ctx2.strokeStyle = 'rgba(254,223,16,' + (1 - q) + ')'; ctx2.lineWidth = 12 * (1 - q) + 2;
-      ctx2.beginPath(); ctx2.arc(k[1], k[2], 40 + k[3] * outCubic(q), 0, 6.283); ctx2.stroke();
+    var S2 = [[300, 560, ENDC + .3], [790, 600, ENDC + .55], [250, 960, ENDC + .8], [830, 990, ENDC + 1.05]];
+    for (i = 0; i < S2.length; i++) {
+      var s2 = prog(t, S2[i][2], .9); if (s2 <= 0 || s2 >= 1) continue;
+      ctx2.globalAlpha = s2 < .4 ? s2 / .4 : 1 - (s2 - .4) / .6; ctx2.shadowColor = 'rgba(255,255,255,.9)'; ctx2.shadowBlur = 24;
+      star(ctx2, S2[i][0], S2[i][1], 60 * (s2 < .4 ? s2 / .4 * 1.15 : 1.15 - (s2 - .4) / .6 * .55), s2 * .8); ctx2.globalAlpha = 1; ctx2.shadowBlur = 0;
+    }
+    [[20.35, 540, 960, 520], [O + 1.45, 540, 1130, 260], [ENDC, 540, 700, 420]].forEach(function (k) {
+      var q2 = prog(t, k[0], .5); if (q2 <= 0 || q2 >= 1) return;
+      ctx2.strokeStyle = 'rgba(254,223,16,' + (1 - q2) + ')'; ctx2.lineWidth = 12 * (1 - q2) + 2;
+      ctx2.beginPath(); ctx2.arc(k[1], k[2], 40 + k[3] * outCubic(q2), 0, 6.283); ctx2.stroke();
     });
   }
 
   // ---- titres, calés sur la voix ----
-  var TT = [[0, 2.45, 'Graisse', 'incrustée ?'], [2.5, 7.3, 'Test en direct', 'avec BENET !'], [CUT, 37.35, 'Décolle', 'la graisse collée !'], [37.35, 99, 'Le patron', 'de la propreté !']];
-  // Un titre ne déborde jamais : la taille baisse jusqu'à tenir dans 960 px.
-  function setTitle(el, txt) {
+  var TT = [[0, 2.45, 'Graisse', 'incrustée ?'], [2.5, 7.3, 'Test en direct', 'avec BENET !'],
+            [SPLIT, SPLIT + TL + NET, 'Regardez', 'la graisse partir !'], [SPLIT + TL + NET, O, 'Et voilà,', 'c\'est net !'],
+            [O, ENDC, 'Décolle', 'la graisse collée !'], [ENDC, 99, 'Le patron', 'de la propreté !']];
+  function setTitle(el, txt) { // un titre ne déborde jamais : la taille baisse jusqu'à tenir dans 960 px
     if (el.textContent === txt) return;
     el.textContent = txt; el.style.transform = 'none';
     for (var fs = 118; fs > 60; fs -= 2) { el.style.fontSize = fs + 'px'; if (el.scrollWidth <= el.clientWidth) break; }
   }
   // Mode d'emploi de l'étiquette, posé sur ce que l'on voit : pulvérisation, pose, essuyage.
-  var STEPS = [[3.0, 5.5, '1', 'Pulvérise'], [5.5, 17.75, '2', 'Laisse agir'], [17.8, CUT, '3', 'Essuie']];
+  var STEPS = [[3.0, 5.5, '1', 'Pulvérise'], [5.5, 17.75, '2', 'Laisse agir'], [17.8, SPLIT, '3', 'Essuie']];
 
   function draw(t, im) {
     t = cl(t, 0, DUR);
-    var inTest = t < CUT;
-    $('test').style.visibility = inTest ? 'visible' : 'hidden';
-    $('offer').style.visibility = inTest ? 'hidden' : 'visible';
-    if (inTest) drawVideo(t, im);
-    drawFx(t); camera(t);
-    // voiles : plus sombres quand du texte est posé sur la vidéo
-    $('shadeT').style.opacity = t < 7.3 ? 1 : .75;
-    // titres
+    var inIns = t >= SPLIT && t < O, inOffer = t >= O && t < ENDC, inEnd = t >= ENDC;
+    $('brand').style.visibility = inEnd ? 'visible' : 'hidden';
+    drawVideo(t, im); drawFx(t); camera(t);
+    $('shadeB').style.opacity = t < SPLIT || inIns ? 1 : 0;
+    $('shadeT').style.opacity = inEnd ? 0 : (t < 7.3 || inIns || inOffer ? 1 : .75);
+    $('panel').style.visibility = inOffer ? 'visible' : 'hidden';
+    $('panel').style.opacity = prog(t, O, .3);
     var any = false;
     for (var i = 0; i < TT.length; i++) if (t >= TT[i][0] && t < TT[i][1]) {
       any = true;
@@ -274,79 +349,63 @@ canvas{position:absolute;inset:0}
       setTitle($('t1'), TT[i][2]); setTitle($('t2'), TT[i][3]); show($('t1'), v1); show($('t2'), v2);
     }
     if (!any) { $('t1').style.visibility = $('t2').style.visibility = 'hidden'; }
-    // pastille « VRAI TEST », pendant tout le test
-    show($('badge'), slam(t, .4, CUT));
-    // étape en cours
+    // pendant le test
+    show($('badge'), slam(t, .4, SPLIT));
     var st = null; STEPS.forEach(function (s) { if (t >= s[0] && t < s[1]) st = s; });
     if (st) { $('stepn').textContent = st[2]; $('stept').textContent = st[3]; show($('step'), slam(t, st[0], st[1])); $('step').style.top = (t < 7.3 ? 520 : 230) + 'px'; }
     else $('step').style.visibility = 'hidden';
-    // bénéfices de l'affiche, en rafale pendant la pose
     [['b1', 8.0, 720], ['b2', 9.6, 880], ['b3', 11.2, 1040]].forEach(function (b) {
       var v = slam(t, b[1], 14.0), el = $(b[0]); el.style.top = b[2] + 'px';
       el.style.visibility = v.on ? 'visible' : 'hidden'; el.style.opacity = v.o;
       el.style.transform = 'translateX(' + (-80 * (1 - outBack(prog(t, b[1], .25)))) + 'px) translateY(' + (-v.y) + 'px)';
     });
-    // le produit, visible dès 0,6 s et pendant tout le test
-    show($('prod'), slam(t, .6, CUT), 'rotate(-3deg)'); show($('prodl'), slam(t, .75, CUT));
-    // « SANS TRUCAGE » posé comme un tampon quand la voix le dit
-    var sv = slam(t, 20.35, CUT); show($('stamp'), sv, 'rotate(' + (-7 + 14 * (1 - outCubic(prog(t, 20.35, .3)))) + 'deg)');
+    show($('prod'), slam(t, .6, SPLIT), 'rotate(-3deg)'); show($('prodl'), slam(t, .75, SPLIT));
+    show($('stamp'), slam(t, 20.35, 22.4)); // puis on voit le vrai essuyage
     $('stamp').style.transform = 'rotate(-7deg) scale(' + (t < 20.6 ? 1.8 - .8 * outBack(prog(t, 20.35, .25)) : 1) + ')';
-
-    // ---- l'offre : avant / après réels, raclette dorée ----
-    var cin = prog(t, CUT, .3), cout = prog(t, 37.2, .2);
-    $('card').style.visibility = (t >= CUT && t < 37.45) ? 'visible' : 'hidden';
-    $('card').style.opacity = outCubic(cin) * (1 - cout);
-    $('card').style.transform = 'scale(' + (.85 + .15 * outBack(cin) - .15 * cout) + ')';
-    $('avant').style.transform = 'scale(' + (1.04 + .04 * prog(t, CUT, 1.6)) + ')';
-    $('apres').style.transform = 'scale(' + (1.12 - .08 * outCubic(prog(t, 25.4, 3)) + .03 * prog(t, 28.4, 9)) + ')';
-    var w = wipeEase(prog(t, 25.4, 1.0)), wx = -25 + 170 * w, tilt = 16;
-    var poly = function (x1, x2) { return 'polygon(' + x1 + '% 0,' + x2 + '% 0,' + (x2 - tilt) + '% 100%,' + (x1 - tilt) + '% 100%)'; };
-    $('apres').style.clipPath = poly(-60, wx);
-    $('blade').style.clipPath = poly(wx - 1.5, wx + .4);
-    $('gleam').style.clipPath = poly(wx - 12, wx);
-    $('blade').style.visibility = $('gleam').style.visibility = (t > 25.4 && t < 26.45) ? 'visible' : 'hidden';
-    $('pAv').style.opacity = 1 - prog(t, 26.2, .15);
-    $('pAp').style.opacity = prog(t, 26.25, .2);
-    $('pAp').style.transform = 'scale(' + (.6 + .4 * outBack(prog(t, 26.25, .25))) + ')';
-    show($('real'), slam(t, 25.0, 37.35));
-    // prix de l'affiche en cours, quand la voix parle du prix
-    var gv = slam(t, 26.9, 99); show($('g1'), gv);
-    $('g1').querySelector('.o').style.setProperty('--k', (112 * outCubic(prog(t, 27.3, .3))) + '%');
-    $('g1').querySelector('.n').style.transform = 'scale(' + (t < 27.6 ? 0 : .6 + .4 * outBack(prog(t, 27.6, .25))) + ')';
-    var mc = prog(t, 28.0, .3);
-    $('mac').style.visibility = t >= 28.0 ? 'visible' : 'hidden';
+    // le moment où ça devient net
+    show($('acc'), slam(t, SPLIT + .1, SPLIT + TL));
+    show($('pAv'), slam(t, SPLIT + TL + .05, SPLIT + TL + NET));
+    show($('pAp'), slam(t, SPLIT + TL + NET, O));
+    show($('pAp2'), slam(t, O + .15, ENDC));
+    show($('same'), slam(t, SPLIT + .2, O));
+    // l'offre, sur la suite du vrai essuyage
+    show($('pip'), slam(t, O + .3, ENDC), 'rotate(2deg)');
+    var gv = slam(t, O + 1.32, 99); show($('g1'), gv);
+    $('g1').querySelector('.o').style.setProperty('--k', (112 * outCubic(prog(t, O + 1.72, .3))) + '%');
+    $('g1').querySelector('.n').style.transform = 'scale(' + (t < O + 2.02 ? 0 : .6 + .4 * outBack(prog(t, O + 2.02, .25))) + ')';
+    var mc = prog(t, O + 2.42, .3);
+    $('mac').style.visibility = t >= O + 2.42 ? 'visible' : 'hidden';
     $('mac').style.opacity = cl(mc * 2, 0, 1);
     $('mac').style.transform = 'rotate(' + (-12 + 25 * (1 - outCubic(mc))) + 'deg) scale(' + (2.2 - 1.2 * outBack(mc)) + ')';
-    show($('valid'), slam(t, 28.3, 99));
-    // commande : bandeau à 29 s, WhatsApp quand la voix le dit, numéro qui s'allume pendant qu'elle le dit
-    show($('band'), slam(t, 29.0, 99));
-    $('band').querySelector('.ph1').style.transform = 'rotate(' + (t > 29.3 ? 14 * Math.sin((t - 29.3) * 18) * Math.max(0, 1 - (t - 29.3) * 1.2) : 0) + 'deg)';
-    var nb = t > 32.7 && t < 36.2 ? Math.sin(prog(t, 32.7, 3.5) * Math.PI) : 0;
+    show($('valid'), slam(t, O + 2.72, 99));
+    show($('band'), slam(t, O + 3.42, 99));
+    var tb = O + 3.72;
+    $('band').querySelector('.ph1').style.transform = 'rotate(' + (t > tb ? 14 * Math.sin((t - tb) * 18) * Math.max(0, 1 - (t - tb) * 1.2) : 0) + 'deg)';
+    var nb = t > O + 7.12 && t < O + 10.62 ? Math.sin(prog(t, O + 7.12, 3.5) * Math.PI) : 0; // la voix dit le numéro
     $('num').style.color = nb > .05 ? '#FEDF10' : '#fff';
     $('num').style.textShadow = '0 0 ' + (24 * nb) + 'px rgba(254,223,16,' + (.8 * nb) + ')';
     $('band').style.boxShadow = '0 0 0 ' + (4 + 6 * nb) + 'px #0498FB';
-    show($('wa'), slam(t, 30.55, 99));
-    // fin : le logo, la commande reste à l'écran
-    show($('logo'), slam(t, 37.4, 99));
+    show($('wa'), slam(t, O + 4.97, 99));
+    show($('logo'), slam(t, ENDC, 99));
   }
 
   var lastIm = null;
   window.seek = function (t) {
     t = cl(t, 0, DUR);
-    if (t >= CUT) { draw(t, null); return Promise.resolve(); }
-    var i = frameAt(t), nxt = i + 1;
-    if (nxt <= FRAMES) loadFrame(nxt); // préchargement
-    return loadFrame(i).then(function (im) { if (im) lastIm = im; draw(t, im || lastIm); });
+    var s = source(t), src = srcOf(s);
+    if (!src || t >= ENDC) { draw(t, null); return Promise.resolve(); }
+    var nx = srcOf(source(t + 1 / FPS)); if (nx) img(nx); // préchargement
+    return img(src).then(function (im) { if (im) lastIm = im; draw(t, im || lastIm); });
   };
   window.DURATION = DUR;
-  function fit() { var s = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = 'scale(' + s + ')'; }
-  function preload(src) { var im = new Image(); im.src = src; return im.decode().catch(function () {}); }
+  function fit() { var sc = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = 'scale(' + sc + ')'; }
   window.ready = document.fonts.ready.then(function () {
     return Promise.all(['900 40px Archivo', '800 40px Archivo', '600 20px Inter', '700 20px Inter'].map(function (f) { return document.fonts.load(f); }));
   }).then(function () {
-    return Promise.all([preload(MEDIA + '/avant.jpg'), preload(MEDIA + '/apres.jpg'), preload('../../examples/logo.png'), preload('../../examples/packshot-benet-degraissant-cuisine.jpg'), loadFrame(1)]);
+    return Promise.all([img(MEDIA + '/net/avant.jpg').then(function (i) { AV = i; }), img(MEDIA + '/net/apres.jpg').then(function (i) { AP = i; }),
+      img('../../examples/logo.png'), img('../../examples/packshot-benet-degraissant-cuisine.jpg'), img(MEDIA + '/frames/0001.jpg')]);
   });
-  if (Q.has('render')) { window.ready.then(function () { return window.seek(Q.has('t') ? +Q.get('t') : 0); }); return; }
+  if (Q.has('render')) { window.ready.then(function () { return window.seek(0); }); return; }
   fit(); addEventListener('resize', fit);
   window.ready.then(function () {
     var t0 = performance.now(), busy = false;
