@@ -89,6 +89,7 @@ module.exports = function score(out, dur = 20) {
   [392, 493.9, 587.3, 784, 987.8].forEach((f, j) => marimba(T.fin + .05 + j * .09, f, 1.1, j % 2 ? .4 : -.4));
   pad(T.fin, dur - T.fin, [98, 196, 246.9, 293.7, 392], 1.2);
   shimmer(T.fin + .3, 1); pop(T.fin + .25, 560);
+  pop(T.fin + .7, 470, 1.2); kick(T.fin + .7, .6); // macaron « Rejoins l'équipe ! »
 
   // ---- mixage : musique normalisée, baissée sous la voix ----
   let peak = 0; for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));

@@ -34,7 +34,7 @@ canvas{position:absolute;inset:0}
 
 /* Plan 2 : le poste */
 #role{left:100px;top:505px;width:880px;height:124px;white-space:nowrap;border-radius:22px;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font:900 76px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;box-shadow:0 0 0 6px var(--navy),0 18px 30px rgba(0,8,30,.55);visibility:hidden}
-#pin{left:330px;top:662px;width:420px;height:104px;border-radius:999px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:18px;font:900 64px/1 Archivo,sans-serif;box-shadow:0 0 0 5px #fff,0 14px 26px rgba(0,8,30,.5);visibility:hidden}
+#pin{left:0;right:0;margin:0 auto;width:fit-content;padding:0 44px;box-sizing:border-box;white-space:nowrap;top:662px;height:104px;border-radius:999px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:18px;font:900 64px/1 Archivo,sans-serif;box-shadow:0 0 0 5px #fff,0 14px 26px rgba(0,8,30,.5);visibility:hidden}
 #pin svg{width:58px;height:58px;flex:none}
 .who{left:545px;width:420px;height:136px;padding:0 26px;box-sizing:border-box;white-space:nowrap;border-radius:30px;background:var(--navy);box-shadow:0 0 0 5px var(--yellow),0 18px 30px rgba(0,8,30,.55);display:flex;align-items:center;justify-content:center;gap:18px;font:900 68px/1 Archivo,sans-serif;text-transform:uppercase;visibility:hidden}
 .who svg{width:66px;height:66px;flex:none}
@@ -45,6 +45,7 @@ canvas{position:absolute;inset:0}
 .ph{position:absolute;inset:0;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
 .cap{position:absolute;left:26px;bottom:26px;max-width:770px;padding:16px 26px;border-radius:16px;background:#fff;color:var(--navy);font:900 46px/1.05 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.005em;box-shadow:0 0 0 4px var(--gold2),0 10px 22px rgba(0,0,0,.4)}
+#ill{position:absolute;right:22px;top:24px;padding:8px 12px;border-radius:8px;background:rgba(0,10,30,.6);color:#fff;font:800 19px/1 Archivo,sans-serif;letter-spacing:.08em}
 .num{position:absolute;left:26px;top:26px;width:76px;height:76px;border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font:900 46px/1 Archivo,sans-serif;box-shadow:0 0 0 4px var(--navy)}
 #blade{position:absolute;inset:0;background:linear-gradient(90deg,#7A5A12,#D9B25A 30%,#FFF3CF 52%,#F0CD7A 68%,#111 80%,#000);visibility:hidden}
 #gleam{position:absolute;inset:0;background:rgba(255,246,220,.28);mix-blend-mode:screen;visibility:hidden}
@@ -63,23 +64,27 @@ canvas{position:absolute;inset:0}
 #wa .top{position:absolute;left:0;right:0;top:34px;display:flex;align-items:center;justify-content:center;gap:24px;font:900 66px/1 Archivo,sans-serif}
 #wa .dot{width:104px;height:104px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;flex:none}
 #wa .dot svg{width:66px;height:66px}
-#wa .nb{position:absolute;left:0;right:0;top:174px;display:flex;justify-content:center;gap:30px;font:900 124px/1 Archivo,sans-serif;color:var(--yellow);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#wa .nb{position:absolute;left:34px;right:34px;top:174px;display:flex;align-items:baseline;justify-content:center;gap:.22em;white-space:nowrap;font:900 124px/1 Archivo,sans-serif;color:var(--yellow);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #wa .nb span{display:inline-block}
+#wa .nb .cc,#band .cc{font-size:.56em;color:#fff;letter-spacing:0}
 #obj{left:90px;top:910px;width:860px;height:160px;border-radius:28px;background:#fff;color:var(--navy);box-shadow:0 0 0 5px var(--gold2),0 20px 40px rgba(0,8,30,.55);visibility:hidden}
 #obj .lab{position:absolute;left:34px;top:-26px;padding:12px 22px;border-radius:999px;background:var(--navy);color:var(--yellow);font:900 32px/1 Archivo,sans-serif;letter-spacing:.06em;box-shadow:0 0 0 4px var(--gold2)}
 #obj .txt{position:absolute;left:30px;right:30px;top:56px;text-align:center;font:900 50px/1.08 Archivo,sans-serif;letter-spacing:-.01em;white-space:nowrap}
 #obj .txt small{display:block;font:700 32px/1.3 Inter,sans-serif;color:#33405c;margin-top:12px}
 
 /* Mascotte et logo : un seul objet qui change de place */
+#mac{left:84px;top:590px;width:228px;height:228px;border-radius:50%;background:var(--red);box-shadow:0 0 0 7px #fff,0 0 0 11px var(--navy),0 18px 30px rgba(0,8,30,.55);display:flex;align-items:center;justify-content:center;text-align:center;font:900 italic 40px/1.02 Archivo,sans-serif;color:#fff;visibility:hidden;z-index:3}
 #logo{left:0;top:0;width:600px;transform-origin:50% 50%;visibility:hidden;filter:drop-shadow(0 22px 30px rgba(0,8,30,.55))}
 
 /* Bandeau de fin : reste à l'écran jusqu'à la fin */
-#band{left:60px;top:1150px;width:900px;height:200px;border-radius:44px;background:var(--navy);box-shadow:0 0 0 5px var(--star),0 20px 40px rgba(0,8,30,.55);display:flex;align-items:center;gap:28px;padding:0 36px;box-sizing:border-box;visibility:hidden}
+#band{left:60px;top:1140px;width:900px;height:228px;border-radius:44px;background:var(--navy);box-shadow:0 0 0 5px var(--star),0 20px 40px rgba(0,8,30,.55);display:flex;align-items:center;gap:28px;padding:0 36px;box-sizing:border-box;visibility:hidden}
 #band .dot{width:122px;height:122px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;flex:none}
 #band .dot svg{width:76px;height:76px}
-#band .l1{font:800 46px/1.1 Archivo,sans-serif}
+#band .txt{flex:1;min-width:0}
+#band .l1{font:800 42px/1.1 Archivo,sans-serif}
+#band .l3{font:700 30px/1.3 Inter,sans-serif;color:#C3CBD9}
 #band .l1 em{font-style:normal;color:var(--yellow)}
-#band .l2{font:900 76px/1.05 Archivo,sans-serif;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+#band .l2{font:900 74px/1.08 Archivo,sans-serif;color:#fff;letter-spacing:-.01em;white-space:nowrap}
 #band .l2 small{font:700 32px Inter,sans-serif;opacity:.92;letter-spacing:0}
 </style>
 </head>
@@ -100,15 +105,16 @@ canvas{position:absolute;inset:0}
   <div id="t2" class="abs title"></div>
 
   <div id="role" class="abs">Agents de nettoyage</div>
-  <div id="pin" class="abs"><svg><use href="#i-pin"/></svg>Dakar</div>
+  <div id="pin" class="abs"><svg><use href="#i-pin"/></svg>Dakar, Sénégal</div>
   <div id="hm" class="abs who" style="top:826px"><svg><use href="#i-m"/></svg>Hommes</div>
   <div id="amp" class="abs">&amp;</div>
   <div id="fm" class="abs who" style="top:1062px"><svg><use href="#i-f"/></svg>Femmes</div>
 
   <div id="card" class="abs">
-    <div id="p1" class="ph"><img src="../../assets/img/salon.jpg" alt=""><div class="cap">Maisons &amp; appartements</div><div class="num">1</div></div>
-    <div id="p2" class="ph"><img src="../../assets/img/bureaux.jpg" alt=""><div class="cap">Bureaux &amp; locaux pros</div><div class="num">2</div></div>
-    <div id="p3" class="ph"><img src="../../assets/img/carreaux.jpg" alt=""><div class="cap">Sols · vitres · sanitaires</div><div class="num">3</div></div>
+    <div id="p1" class="ph"><img src="img/agente-maison.jpg" alt="" style="object-position:38% 50%"><div class="cap">Maisons &amp; appartements</div><div class="num">1</div></div>
+    <div id="p2" class="ph"><img src="img/agent-bureaux.jpg" alt="" style="object-position:62% 50%"><div class="cap">Bureaux &amp; locaux pros</div><div class="num">2</div></div>
+    <div id="p3" class="ph"><img src="img/agents-vitres-sanitaires.jpg" alt="" style="object-position:75% 50%"><div class="cap">Sols · vitres · sanitaires</div><div class="num">3</div></div>
+    <div id="ill">IMAGES D'ILLUSTRATION</div>
     <div id="gleam"></div><div id="blade"></div>
   </div>
   <div id="safe" class="abs"><svg><use href="#i-shield"/></svg>Consignes de qualité et de sécurité</div>
@@ -121,14 +127,15 @@ canvas{position:absolute;inset:0}
 
   <div id="wa" class="abs">
     <div class="top"><div class="dot"><svg><use href="#i-wa"/></svg></div>Sur WhatsApp</div>
-    <div class="nb"><span id="n1">77</span><span id="n2">252</span><span id="n3">66</span><span id="n4">52</span></div>
+    <div class="nb"><span class="cc">+221</span><span id="n1">77</span><span id="n2">252</span><span id="n3">66</span><span id="n4">52</span></div>
   </div>
   <div id="obj" class="abs"><div class="lab">OBJET</div><div class="txt">Candidature – Agent de nettoyage</div></div>
 
   <img id="logo" class="abs" src="../../examples/logo.png" alt="Monsieur DIOSS">
+  <div id="mac" class="abs">Rejoins<br>l'équipe !</div>
   <div id="band" class="abs">
     <div class="dot"><svg><use href="#i-wa"/></svg></div>
-    <div><div class="l1">Candidature sur <em>WhatsApp</em></div><div class="l2">77 252 66 52 <small>– Dakar</small></div></div>
+    <div class="txt"><div class="l1">Candidature sur <em>WhatsApp</em></div><div class="l2"><span class="cc">+221</span> 77 252 66 52</div><div class="l3">Postes à Dakar, Sénégal</div></div>
   </div>
   <canvas id="fx" width="1080" height="1920"></canvas>
  </div>
@@ -146,9 +153,9 @@ canvas{position:absolute;inset:0}
     dakar: 2.55, hommes: 3.35, femmes: 3.9,
     missions: 4.8,              // « Maisons, appartements, bureaux : sols, vitres, sanitaires. »
     m2: 5.95, m3: 7.05, safe: 7.85,
-    profil: 8.6,                // « Vous êtes sérieux, ponctuel et honnête ? Vous aimez le travail bien fait ? »
+    profil: 8.6,                // « Tu es sérieux, ponctuel et honnête ? Tu aimes le travail bien fait ? »
     rows: [8.75, 9.4, 10.05, 10.7, 11.35],
-    cand: 12.8,                 // « Envoyez votre candidature par WhatsApp au 77 252 66 52. »
+    cand: 12.8,                 // « Envoie ta candidature par WhatsApp au 77 252 66 52. »
     wa: 13.3, num: 14.75, obj: 15.9,
     fin: 17.35                  // « La propreté, notre engagement ! »
   };
@@ -336,9 +343,9 @@ canvas{position:absolute;inset:0}
 
   // ---- titres par plan ----
   var TT = [[0, T.missions, 'Monsieur Dioss', 'recrute !', T.titre, T.recrute, 112, 156],
-            [T.missions, T.profil, 'Vos', 'missions', T.missions + .02, T.missions + .14, 112, 156],
+            [T.missions, T.profil, 'Tes', 'missions', T.missions + .02, T.missions + .14, 112, 156],
             [T.profil, T.cand, 'Profil', 'recherché', T.profil + .02, T.profil + .14, 112, 156],
-            [T.cand, T.fin, 'Envoyez votre', 'candidature !', T.cand + .02, T.cand + .16, 112, 156],
+            [T.cand, T.fin, 'Envoie ta', 'candidature !', T.cand + .02, T.cand + .16, 112, 156],
             [T.fin, 99, 'La propreté,', 'notre engagement !', T.fin + .02, T.fin + .16, 92, 156]];
   // Un titre ne déborde jamais : la taille baisse jusqu'à tenir dans la largeur.
   function setTitle(el, txt, base) {
@@ -407,6 +414,7 @@ canvas{position:absolute;inset:0}
     }
     // bandeau de fin, jusqu'à la dernière image
     show($('band'), slam(t, T.fin + .25, 99));
+    show($('mac'), slam(t, T.fin + .7, 99), 'rotate(-12deg)');
   }
 
   // Une ligne ne passe jamais à la ligne : la taille baisse jusqu'à tenir.
@@ -416,6 +424,8 @@ canvas{position:absolute;inset:0}
     $('hm').style.fontSize = $('fm').style.fontSize = Math.min(parseFloat($('hm').style.fontSize), parseFloat($('fm').style.fontSize)) + 'px';
     for (var j = 1; j <= 5; j++) fitLine($('r' + j), 48, 30);
     fitLine(document.querySelector('#obj .txt'), 50, 30);
+    fitLine(document.querySelector('#wa .nb'), 124, 60);
+    fitLine(document.querySelector('#band .l2'), 74, 40);
   }
 
   window.DURATION = DUR;
