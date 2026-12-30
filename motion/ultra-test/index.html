@@ -5,16 +5,16 @@
 <title>Monsieur DIOSS ULTRA, le test</title>
 <!--
   Monsieur DIOSS ULTRA — Nettoyant Carreaux et WC, spot monté sur le vrai test du client
-  (MOTION.md, look C Promo produit + look B Terrain). 30,5 s, 1080 × 1920, 30 i/s.
+  (MOTION.md, look C Promo produit + look B Terrain). 29,3 s, 1080 × 1920, 30 i/s.
   Une seule horloge : window.seek(secondes). Ouvrir normalement : lecture en boucle. Avec ?render : l'export pilote seek().
 
-  Déroulé : l'accroche sur le vrai calcaire, le testeur en tenue verte, le mode d'emploi en 4 étapes tel qu'on le
+  Déroulé : l'accroche sur le vrai calcaire, le produit sur le fond ULTRA, le mode d'emploi en 4 étapes tel qu'on le
   voit faire (verser, tremper, frotter, essuyer), l'avant/après au même cadrage avec la raclette, les précautions
-  de l'étiquette, puis l'offre (prix des affiches) et le bouton « J'ACHÈTE ».
+  de l'étiquette sur le mur propre, puis l'offre (prix des affiches) et le bouton « J'ACHÈTE ».
+  Le testeur n'apparaît pas (choix du client) : seulement ses mains gantées, cadrages vérifiés image par image.
 
   Médias (non versionnés, dossier media/, voir README.md) :
     media/frames/0001.jpg …     toutes les images du rush à 30 i/s (720 × 1280)
-    media/tenue/0001.jpg …      le plan du testeur (rush 0,4 → 3,4 s) en tenue verte ; à défaut, le rush brut
     media/net/avant.jpg, apres.jpg   le mur à 26,3 s et à 88–92 s, recalés au même cadrage (1080 × 1920)
     media/produit.png           le packshot du client détouré (1 L et 5 L, hibiscus)
 -->
@@ -110,7 +110,7 @@ canvas{position:absolute;inset:0}
     <div class="r"><div id="stepn">1</div><div id="stept"></div></div>
     <div id="dots"><i></i><i></i><i></i><i></i></div>
   </div>
-  <div id="acc" class="abs pill">ACCÉLÉRÉ ×3</div>
+  <div id="acc" class="abs pill">ACCÉLÉRÉ ×2</div>
 
   <!-- avant / après -->
   <div id="pAv" class="abs pill">AVANT</div><div id="pAp" class="abs pill">APRÈS</div>
@@ -149,19 +149,17 @@ canvas{position:absolute;inset:0}
   var MEDIA = (Q.get('media') || 'media').replace(/\/$/, '');
   var FPS = 30, RUSH = 2801;
   // ---- le temps (secondes de la vidéo) ----
-  var PR = 1.5, S1 = 4.5, S2 = 6.1, S3 = 7.3, S3B = 9.1, S4 = 10.1, PF = 11.6, SEC = 16.0, OF = 18.8, EN = 27.6, DUR = 30.5;
+  var PR = 1.2, S1 = 2.6, S2 = 4.2, S3 = 5.4, S3B = 6.8, S4 = 8.0, PF = 9.4, SEC = 14.3, OF = 17.5, EN = 26.3, DUR = 29.3;
   var WIPE0 = 1.1, WIPE = .8, NET = PF + WIPE0 + WIPE;   // l'avant est montré, la raclette passe, c'est net
   // Plans du rush : début, fin, dossier, seconde du rush, vitesse, zoom de départ et d'arrivée, point fixe du zoom.
   var SHOTS = [
     [0, PR, 'frames', 21.95, 1, 1.16, 1.26, 800, 700],   // le calcaire au-dessus du seau
-    [PR, S1, 'tenue', 0.4, 1, 1.0, 1.06, 540, 640],      // le testeur ouvre le bidon de 5 L (« C'est parti ! »)
     [S1, S2, 'frames', 17.4, 1, 1.8, 1.86, 630, 1920],   // 1. il verse ULTRA dans le seau
     [S2, S3, 'frames', 49.6, 1, 1.05, 1.1, 540, 1150],   // 2. il trempe l'éponge
-    [S3, S3B, 'frames', 27.9, 1, 1.1, 1.16, 540, 900],   // 3. il frotte les traces
-    [S3B, S4, 'frames', 42.4, 3, 1.1, 1.1, 540, 1000],   //    … accéléré ×3
-    [S4, PF, 'frames', 76.6, 1, 1.3, 1.36, 1080, 1500],  // 4. il essuie au chiffon
-    [SEC, OF, 'frames', 64.0, 1, 1.05, 1.1, 540, 960]    // précautions, sur le mur propre
-  ];
+    [S3, S3B, 'frames', 28.0, 1, 1.15, 1.2, 700, 1000],  // 3. il frotte les traces
+    [S3B, S4, 'frames', 51.0, 2, 1.12, 1.12, 700, 1100], //    … accéléré ×2
+    [S4, PF, 'frames', 77.0, 1, 1.3, 1.36, 1080, 1500]   // 4. il essuie au chiffon
+  ];   // entre PR et S1 : le produit sur le fond ULTRA ; de SEC à OF : les précautions sur l'image réelle du mur propre
   var STEPS = [[S1, S2, '1', 'Versez <b>ULTRA</b><br>dans un seau'], [S2, S3, '2', 'Trempez<br>l\'éponge'],
                [S3, S4, '3', 'Frottez<br>les traces'], [S4, PF, '4', 'Essuyez avec<br>un chiffon']];
   var TT = [[0, PR, 'Calcaire', 'incrusté ?'], [PR, S1, 'Test en direct', 'avec ULTRA !'],
@@ -242,11 +240,9 @@ canvas{position:absolute;inset:0}
   function pad4(i) { var s = String(i); while (s.length < 4) s = '0' + s; return s; }
   function shotAt(t) { for (var i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i][0] && t < SHOTS[i][1]) return SHOTS[i]; return null; }
   function frameOf(sh, t) {
-    if (sh[2] === 'tenue') return { src: MEDIA + '/tenue/' + pad4(cl(Math.floor((t - sh[0]) * FPS + 1e-6), 0, 89) + 1) + '.jpg',
-      alt: MEDIA + '/frames/' + pad4(cl(Math.floor((sh[3] + (t - sh[0])) * FPS + 1e-6), 0, RUSH - 1) + 1) + '.jpg' };
     return { src: MEDIA + '/frames/' + pad4(cl(Math.floor((sh[3] + (t - sh[0]) * sh[4]) * FPS + 1e-6), 0, RUSH - 1) + 1) + '.jpg' };
   }
-  function load(f) { return img(f.src).then(function (im) { return im || (f.alt ? img(f.alt) : null); }); }
+  function load(f) { return img(f.src); }
 
   function drawImg(im, z, ax, ay) {
     vctx.save(); vctx.translate(ax, ay); vctx.scale(z, z); vctx.translate(-ax, -ay);
@@ -277,7 +273,9 @@ canvas{position:absolute;inset:0}
   }
   function drawVideo(t, im) {
     vctx.clearRect(0, 0, 1080, 1920);
+    if (t >= PR && t < S1) return;                  // le produit, sur le fond ULTRA
     if (t >= PF && t < SEC) return drawComp(t);
+    if (t >= SEC && t < OF) { if (AP) drawImg(AP, 1.14 + .06 * prog(t, SEC, OF - SEC) + punch(t), 540, 760); return; }
     var sh = shotAt(t); if (!sh || !im) return;
     var p = (t - sh[0]) / (sh[1] - sh[0]);
     drawImg(im, sh[5] + (sh[6] - sh[5]) * p + punch(t), sh[7], sh[8]);
@@ -289,7 +287,7 @@ canvas{position:absolute;inset:0}
     HITS.forEach(function (h) { var e = t - h[0]; if (e < 0 || e > .3) return; var a = h[1] * Math.exp(-e * 14); dx += a * Math.sin(e * 90); dy += a * Math.cos(e * 70); });
     $('cam').style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
     var f = 0;
-    [[PR, .35], [PF, .35], [NET, .35], [OF, .45], [EN, .3]].forEach(function (k) { if (t >= k[0]) f = Math.max(f, k[1] * (1 - prog(t, k[0], .25))); });
+    [[PR, .4], [S1, .25], [PF, .35], [NET, .35], [OF, .45], [EN, .3]].forEach(function (k) { if (t >= k[0]) f = Math.max(f, k[1] * (1 - prog(t, k[0], .25))); });
     $('flash').style.opacity = f;
   }
 
@@ -300,8 +298,9 @@ canvas{position:absolute;inset:0}
   function drawFx(t) {
     ctx.clearRect(0, 0, 1080, 1920); ctx2.clearRect(0, 0, 1080, 1920);
     var i;
-    if (t >= OF) { // fond ULTRA : rayons qui tournent, halo derrière le produit, hibiscus qui tombent
-      var ra = prog(t, OF, .5);
+    var base = t >= PR && t < S1 ? PR : t >= OF ? OF : -1;
+    if (base >= 0) { // fond ULTRA : rayons qui tournent, halo derrière le produit, hibiscus qui tombent
+      var ra = prog(t, base, base === PR ? .25 : .5);
       ctx.save(); ctx.translate(540, 840); ctx.rotate(t * .22);
       var g = ctx.createRadialGradient(0, 0, 60, 0, 0, 1150);
       g.addColorStop(0, 'rgba(255,214,120,' + (.42 * ra) + ')'); g.addColorStop(1, 'rgba(255,214,120,0)');
@@ -312,7 +311,7 @@ canvas{position:absolute;inset:0}
       h.addColorStop(0, 'rgba(255,245,220,' + (.75 * ra) + ')'); h.addColorStop(.45, 'rgba(255,190,120,' + (.3 * ra) + ')'); h.addColorStop(1, 'rgba(255,120,80,0)');
       ctx.fillStyle = h; ctx.fillRect(0, 0, 1080, 1920);
       for (i = 0; i < PET.length; i++) {
-        var p = PET[i], y = ((p.y + p.v * (t - OF)) % 2100 + 2100) % 2100 - 90, x = p.x + 40 * Math.sin(p.sw + t * .8);
+        var p = PET[i], y = ((p.y + p.v * (t - base)) % 2100 + 2100) % 2100 - 90, x = p.x + 40 * Math.sin(p.sw + t * .8);
         hibiscus(ctx, x, y, p.s, p.r + p.w * t, p.a * ra);
       }
     }
@@ -343,7 +342,7 @@ canvas{position:absolute;inset:0}
       }
     }
     // étincelles sur le produit et autour du logo
-    var S3s = [[330, 640, OF + .5], [760, 560, OF + .8], [880, 900, OF + 1.1], [300, 560, EN + .3], [800, 600, EN + .55], [250, 960, EN + .8], [840, 990, EN + 1.05]];
+    var S3s = [[300, 620, PR + .2], [800, 660, PR + .45], [330, 640, OF + .5], [760, 560, OF + .8], [880, 900, OF + 1.1], [300, 560, EN + .3], [800, 600, EN + .55], [250, 960, EN + .8], [840, 990, EN + 1.05]];
     ctx2.fillStyle = '#fff';
     for (i = 0; i < S3s.length; i++) {
       var s3 = prog(t, S3s[i][2], .9); if (s3 <= 0 || s3 >= 1) continue;
@@ -351,7 +350,7 @@ canvas{position:absolute;inset:0}
       star(ctx2, S3s[i][0], S3s[i][1], 56 * (s3 < .4 ? s3 / .4 * 1.15 : 1.15 - (s3 - .4) / .6 * .55), s3 * .8); ctx2.globalAlpha = 1; ctx2.shadowBlur = 0;
     }
     // ondes : APRÈS, l'offre, chaque appui sur « J'ACHÈTE »
-    [[NET, 540, 1000, 520, 12], [OF, 540, 840, 460, 12], [TAP1, 480, 1487, 300, 10], [TAP2, 480, 1487, 300, 10], [TAP3, 480, 1487, 300, 10]].forEach(function (k) {
+    [[PR, 540, 840, 460, 12], [NET, 540, 1000, 520, 12], [OF, 540, 840, 460, 12], [TAP1, 480, 1487, 300, 10], [TAP2, 480, 1487, 300, 10], [TAP3, 480, 1487, 300, 10]].forEach(function (k) {
       var q2 = prog(t, k[0], .5); if (q2 <= 0 || q2 >= 1) return;
       ctx2.strokeStyle = 'rgba(254,223,16,' + (1 - q2) + ')'; ctx2.lineWidth = k[4] * (1 - q2) + 2;
       ctx2.beginPath(); ctx2.arc(k[1], k[2], 40 + k[3] * outCubic(q2), 0, 6.283); ctx2.stroke();
@@ -366,12 +365,12 @@ canvas{position:absolute;inset:0}
   var lastStep = '';
   function draw(t, im) {
     t = cl(t, 0, DUR);
-    var inTest = t < PF, inProof = t >= PF && t < SEC, inSec = t >= SEC && t < OF, inOffer = t >= OF;
-    $('brand').style.visibility = inOffer ? 'visible' : 'hidden';
+    var inIntro = t >= PR && t < S1, inSec = t >= SEC && t < OF, inOffer = t >= OF, red = inIntro || inOffer;
+    $('brand').style.visibility = red ? 'visible' : 'hidden';
     drawVideo(t, im); drawFx(t); camera(t);
     $('dim').style.opacity = inSec ? .55 : 0;
-    $('shadeT').style.opacity = inOffer ? 0 : 1;
-    $('shadeB').style.opacity = inOffer ? 0 : 1;
+    $('shadeT').style.opacity = red ? 0 : 1;
+    $('shadeB').style.opacity = red ? 0 : 1;
     var any = false;
     for (var i = 0; i < TT.length; i++) if (t >= TT[i][0] && t < TT[i][1]) {
       any = true;
@@ -381,13 +380,14 @@ canvas{position:absolute;inset:0}
     if (!any) $('t1').style.visibility = $('t2').style.visibility = 'hidden';
     show($('tag'), slam(t, OF + .3, EN));
     // pendant le test
-    show($('badge'), slam(t, .5, PF));
-    show($('prod'), slam(t, .6, PF), 'rotate(-4deg)'); show($('prodl'), slam(t, .75, PF));
+    $('badge').style.left = inIntro ? (540 - $('badge').offsetWidth / 2) + 'px' : '330px';   // sous le produit, puis près de la vignette
+    show($('badge'), t < S1 ? slam(t, PR + .25, S1) : slam(t, S1, PF));
+    show($('prod'), slam(t, S1 + .05, PF), 'rotate(-4deg)'); show($('prodl'), slam(t, S1 + .15, PF));
     var st = null; STEPS.forEach(function (s) { if (t >= s[0] && t < s[1]) st = s; });
     if (st) {
       if (lastStep !== st[2]) { $('stepn').textContent = st[2]; $('stept').innerHTML = st[3]; $('stepk').textContent = 'Étape ' + st[2] + '/4';
         [].forEach.call($('dots').children, function (d, j) { d.className = j < +st[2] ? 'on' : ''; }); lastStep = st[2]; }
-      var vs = slam(t, st[0], PF), vn = slam(t, st[0], st[1] + (st[2] === '4' ? 0 : .2));
+      var vs = slam(t, S1, PF);   // la carte entre une fois à l'étape 1 et reste ; seul son contenu change
       show($('step'), { on: vs.on, o: vs.o, s: st[2] === '1' ? vs.s : 1, y: vs.y });
       $('stepn').style.transform = 'scale(' + (.5 + .5 * outBack(prog(t, st[0], .25))) + ') rotate(' + (-90 * (1 - outCubic(prog(t, st[0], .25)))) + 'deg)';
       $('stept').style.transform = 'translateX(' + (60 * (1 - outBack(prog(t, st[0] + .05, .25)))) + 'px)'; $('stept').style.opacity = outCubic(prog(t, st[0] + .05, .2));
@@ -400,9 +400,10 @@ canvas{position:absolute;inset:0}
     [['c1', SEC + .35, 600], ['c2', SEC + .65, 750], ['c3', SEC + .95, 900], ['c4', SEC + 1.25, 1050]].forEach(function (b) { $(b[0]).style.top = b[2] + 'px'; slide($(b[0]), t, b[1], OF, -90); });
     show($('lire'), slam(t, SEC + 1.6, OF));
     // l'offre
-    var hz = 1 + .05 * prog(t, OF, EN - OF), hv = slam(t, OF + .05, EN);
+    var ha = inIntro ? PR + .03 : OF + .05, hb = inIntro ? S1 : EN;   // le produit : à l'entrée, puis dans l'offre
+    var hz = 1 + .05 * prog(t, ha, hb - ha), hv = slam(t, ha, hb);
     $('hero').style.visibility = hv.on ? 'visible' : 'hidden'; $('hero').style.opacity = hv.o;
-    $('hero').style.transform = 'translateY(' + (60 * (1 - outBack(prog(t, OF + .05, .3)))) + 'px) scale(' + (hz * (.7 + .3 * outBack(prog(t, OF + .05, .3)))) + ')';
+    $('hero').style.transform = 'translateY(' + (60 * (1 - outBack(prog(t, ha, .3)))) + 'px) scale(' + (hz * (.7 + .3 * outBack(prog(t, ha, .3)))) + ')';
     [['u1', OF + .9, 560, 60, -90], ['u2', OF + 1.15, 700, 640, 90], ['u3', OF + 1.4, 840, 60, -90], ['u4', OF + 1.65, 980, 560, 90]].forEach(function (u) {
       var el = $(u[0]); el.style.top = u[2] + 'px'; el.style.left = u[3] + 'px'; slide(el, t, u[1], OF + 3.6, u[4]);
     });

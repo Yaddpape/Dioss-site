@@ -1,6 +1,5 @@
 // Bande-son du spot ULTRA : musique et bruitages écrits en code (aucun son téléchargé), calés sur index.html,
-// plus de vrais sons du rush : « C'est parti ! » du testeur, le versement, l'éponge, le frottage, le chiffon.
-// La musique baisse d'elle-même quand le testeur parle.
+// plus les vrais sons du rush sous chaque étape : le versement, l'éponge, le frottage (accéléré avec l'image), le chiffon.
 // node motion/ultra-test/score.js sortie.wav [durée]  — ou appelée par motion/render.js.
 // Son du rush : media/voix.wav (extrait du rush, voir README.md), ou le chemin donné dans ULTRA_TEST_SON.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -17,12 +16,11 @@ function bank(N) { return { L: new Float32Array(N), R: new Float32Array(N) }; }
 const peak = b => { let p = 1e-6; for (let i = 0; i < b.L.length; i++) p = Math.max(p, Math.abs(b.L[i]), Math.abs(b.R[i])); return p; };
 
 // Mêmes valeurs que dans index.html.
-const PR = 1.5, S1 = 4.5, S2 = 6.1, S3 = 7.3, S3B = 9.1, S4 = 10.1, PF = 11.6, SEC = 16.0, OF = 18.8, EN = 27.6, DUR = 30.5;
+const PR = 1.2, S1 = 2.6, S2 = 4.2, S3 = 5.4, S3B = 6.8, S4 = 8.0, PF = 9.4, SEC = 14.3, OF = 17.5, EN = 26.3, DUR = 29.3;
 const WIPE0 = 1.1, WIPE = .8, NET = PF + WIPE0 + WIPE;
 const TAP1 = OF + 5.3, TAP2 = OF + 7.6, TAP3 = EN + 1.3;
-// Vrais sons du rush : [début dans la vidéo, fin, seconde du rush, volume]
-const VOIX = [PR, S1, 0.4, 7.0];                       // « C'est parti ! » (pris bas sur le téléphone : remonté)
-const AMB = [[S1, S2, 17.4, 1.1], [S2, S3, 49.6, 1.2], [S3, S3B, 27.9, 1.0], [S4, PF, 76.6, .45]];
+// Vrais sons du rush : [début dans la vidéo, fin, seconde du rush, volume, vitesse]
+const AMB = [[S1, S2, 17.4, 1.1, 1], [S2, S3, 49.6, 1.2, 1], [S3, S3B, 28.0, 1.0, 1], [S3B, S4, 51.0, .8, 2], [S4, PF, 77.0, .45, 1]];
 
 module.exports = function score(out, dur = DUR) {
   const N = Math.round(SR * dur), mus = bank(N), sfx = bank(N);
@@ -48,13 +46,13 @@ module.exports = function score(out, dur = DUR) {
   function click(b, t0, g = 1) { for (let k = 0; k < S(.05); k++) { const t = k / SR; add(b, S(t0) + k, (Math.sin(2 * Math.PI * 2600 * t) * .5 + rnd() * .3) * Math.exp(-t * 120) * g); } thud(b, t0 + .01, .5 * g); }
   function pad(b, t0, d, fs, g = 1) { fs.forEach((f, j) => { let lo = 0; for (let k = 0; k < S(d); k++) { const t = k / SR, saw = ((t * f) % 1) * 2 - 1; lo += .03 * (saw - lo); add(b, S(t0) + k, lo * .1 * g * Math.min(1, t / .4) * Math.min(1, (d - t) / 1.2), j % 2 ? .4 : -.4); } }); }
 
-  // ---- la musique : groove à 116 BPM en ré mineur ; il se coupe avant la raclette et repart sur le propre ----
+  // ---- la musique : groove à 116 BPM en ré mineur, lancé sur le produit ; il se coupe avant la raclette et repart sur le propre ----
   const BEAT = 60 / 116;
   const roots = [73.42, 58.27, 87.31, 65.41];                 // ré, si bémol, fa, do
   const chords = [[293.7, 349.2, 440], [233.1, 293.7, 349.2], [349.2, 440, 523.3], [261.6, 329.6, 392]];
   const mel = [587.3, 698.5, 659.3, 587.3, 523.3, 587.3, 440, 523.3];
   const quiet = t => (t >= PF + WIPE0 - .5 && t < NET) || t >= EN + .05; // le silence qui prépare « c'est net »
-  for (let n = 0, t = PR; t < EN; n++, t = PR + n * BEAT / 2) {     // croches, à partir du testeur
+  for (let n = 0, t = PR; t < EN; n++, t = PR + n * BEAT / 2) {     // croches, à partir du produit
     if (quiet(t)) continue;
     const beat = n / 2, bar = Math.floor(beat / 4), inBar = beat % 4, hot = t >= OF ? 1.1 : 1;
     if (n % 2 === 0) { if (inBar === 0 || inBar === 2) kick(mus, t, hot); if (inBar === 1 || inBar === 3) clap(mus, t, .8 * hot); }
@@ -69,7 +67,7 @@ module.exports = function score(out, dur = DUR) {
 
   // ---- bruitages, calés sur les images ----
   boom(sfx, 0, .8); whoosh(sfx, 0, .3, .7); tick(sfx, .3, .9);            // accroche, le calcaire entouré
-  whoosh(sfx, PR - .15, .3, .9, 1); thud(sfx, PR, .7);                     // le testeur
+  whoosh(sfx, PR - .15, .3, 1, 1); boom(sfx, PR, .85); thud(sfx, PR, .7); shimmer(sfx, PR + .15, 1.1); // le produit
   [S1, S2, S3, S4].forEach(t => { whoosh(sfx, t - .12, .22, .55, -1); tick(sfx, t + .05, 1); }); // étapes
   whoosh(sfx, S3B - .05, .18, .7, 1); tick(sfx, S3B + .05, .8);           // accéléré
   whoosh(sfx, PF - .15, .3, .9, 1); thud(sfx, PF, .8);                     // avant / après
@@ -94,18 +92,17 @@ module.exports = function score(out, dur = DUR) {
   const son = process.env.ULTRA_TEST_SON || path.join(__dirname, 'media', 'voix.wav');
   if (!fs.existsSync(son)) throw new Error('Son du rush introuvable : ' + son + ' (voir README.md)');
   const fmt = 'aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo';
-  // chaque morceau du rush : découpé, fondu de 20 ms, puis posé à sa place dans la vidéo
-  const piece = (lab, [a, b, r, g]) => '[' + lab + ']atrim=' + r.toFixed(3) + ':' + (r + b - a).toFixed(3) + ',asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=' +
-    (b - a - .02).toFixed(3) + ':d=0.02,volume=' + g + ',adelay=' + Math.round(a * 1000) + '|' + Math.round(a * 1000) + ',apad=whole_dur=' + dur.toFixed(3);
+  // chaque morceau du rush : découpé (à sa vitesse), fondu de 20 ms, puis posé à sa place dans la vidéo
+  const piece = (lab, [a, b, r, g, sp]) => '[' + lab + ']atrim=' + r.toFixed(3) + ':' + (r + (b - a) * sp).toFixed(3) + ',asetpts=PTS-STARTPTS' +
+    (sp !== 1 ? ',atempo=' + sp : '') + ',afade=t=in:d=0.02,afade=t=out:st=' + (b - a - .02).toFixed(3) + ':d=0.02,volume=' + g +
+    ',adelay=' + Math.round(a * 1000) + '|' + Math.round(a * 1000) + ',apad=whole_dur=' + dur.toFixed(3);
   const labs = AMB.map((_, i) => 'a' + i);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', son, '-i', tmp + '.musique.wav', '-i', tmp + '.bruitages.wav', '-filter_complex',
-    '[0:a]aresample=48000,' + fmt + ',asplit=' + (AMB.length + 1) + '[v]' + labs.map(l => '[' + l + ']').join('') + ';' +
-    piece('v', VOIX) + ',highpass=f=110,acompressor=threshold=0.1:ratio=3:attack=5:release=120,asplit=2[vx][sc];' +
+    '[0:a]aresample=48000,' + fmt + ',asplit=' + AMB.length + labs.map(l => '[' + l + ']').join('') + ';' +
     AMB.map((p, i) => piece(labs[i], p) + '[b' + i + ']').join(';') + ';' +
     AMB.map((_, i) => '[b' + i + ']').join('') + 'amix=inputs=' + AMB.length + ':duration=first:normalize=0[amb];' +
-    '[1:a]volume=1.1[m];[m][sc]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400:makeup=1[md];' +
-    '[2:a]volume=0.55[s];' +
-    '[vx][amb][md][s]amix=inputs=4:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]',
+    '[1:a]volume=1.1[m];[2:a]volume=0.55[s];' +
+    '[amb][m][s]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]',
     '-map', '[out]', '-t', dur.toFixed(3), '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', out]);
   if (!process.env.GARDER) { fs.unlinkSync(tmp + '.musique.wav'); fs.unlinkSync(tmp + '.bruitages.wav'); }
 };
