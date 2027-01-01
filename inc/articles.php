@@ -2,6 +2,7 @@
 /**
  * Articles du blog (importés en BROUILLON par inc/setup.php, jamais en double : repérés par slug).
  * Décembre 2026 : 8 articles ajoutés à la suite des 8 premiers.
+ * Janvier 2027 : 8 nouveaux articles ajoutés à la fin.
  * Jetons remplacés à l'import : {{SHOP}} {{DEVIS}} {{FORMATION}} {{NETTOYAGE}} {{CARREAUX}} {{NDOMBO}} {{CONTACT}}
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -749,6 +750,491 @@ array(
 <h2>La sécurité, c\'est aussi la qualité</h2>
 <p>Un atelier sûr est un atelier organisé : dosages notés, lots tracés, contrôles avant conditionnement. C\'est la même rigueur qui donne des produits réguliers et des clients fidèles. Chez Monsieur Dioss, la sécurité fait partie de chaque étape de fabrication.</p>
 <p>Notre formation transmet des formulations professionnelles avec leurs protocoles de fabrication, les règles de sécurité, le contrôle qualité et le calcul des coûts. <a href="{{FORMATION}}">Découvrir la formation</a>.</p>
+'),
+
+array(
+'slug' => 'poussiere-harmattan-garder-maison-propre',
+'title' => 'Poussière et harmattan : garder la maison propre pendant la saison sèche',
+'cat' => 'entretien-maison',
+'img' => 'salon.jpg',
+'excerpt' => 'De novembre à mars, l\'harmattan dépose une fine poussière partout. Les bons gestes pour la limiter, nettoyer sans la faire voler et protéger la maison.',
+'content' => '
+<p>Entre novembre et mars, l\'harmattan souffle sur l\'Afrique de l\'Ouest. Ce vent sec, venu du Sahara, transporte une poussière très fine. À Dakar, elle voile le ciel, se glisse sous les portes et recouvre les meubles quelques heures après le ménage. On ne peut pas l\'arrêter. On peut en revanche s\'organiser pour qu\'elle ne s\'installe pas.</p>
+<h2>Pourquoi cette poussière est si difficile</h2>
+<p>La poussière de l\'harmattan est beaucoup plus fine que la poussière ordinaire. Elle passe par les moindres jours autour des fenêtres et reste longtemps en suspension. Si on la chasse avec un balai ou un chiffon sec, elle s\'envole et retombe un peu plus loin. Le secret tient en une phrase : <strong>on capture la poussière, on ne la déplace pas.</strong></p>
+<h2>1. Limiter l\'entrée de la poussière</h2>
+<ul>
+<li><strong>Fermez les fenêtres aux heures de vent fort,</strong> en général en journée, et aérez tôt le matin ou le soir quand l\'air est plus calme.</li>
+<li><strong>Bouchez les jours</strong> sous les portes avec un boudin de porte ou un simple tissu roulé.</li>
+<li><strong>Posez un paillasson</strong> à l\'extérieur et un autre à l\'intérieur de chaque entrée. Une grande partie du sable arrive sous les chaussures.</li>
+<li><strong>Laissez les chaussures à l\'entrée</strong> pendant cette période : c\'est le geste le plus simple et le plus efficace.</li>
+<li><strong>Couvrez ce qui ne sert pas</strong> : appareils, linge propre, matelas d\'appoint, objets décoratifs.</li>
+</ul>
+<h2>2. Nettoyer dans le bon ordre</h2>
+<p>La poussière tombe. Commencez donc toujours <strong>par le haut et finissez par le sol</strong>, sinon vous salirez ce que vous venez de nettoyer.</p>
+<ol>
+<li><strong>Le haut :</strong> ventilateurs, dessus des armoires, encadrements de portes, rideaux.</li>
+<li><strong>Les surfaces :</strong> meubles, tables, étagères, appareils électroniques.</li>
+<li><strong>Les vitres et les rebords de fenêtres,</strong> où la poussière s\'accumule en couche.</li>
+<li><strong>Le sol,</strong> en dernier.</li>
+</ol>
+<h2>3. Les bons outils</h2>
+<h3>Un chiffon légèrement humide plutôt qu\'un plumeau</h3>
+<p>Le plumeau et le chiffon sec font voler la poussière. Un chiffon microfibre à peine humide l\'attrape et la garde. Rincez-le souvent dans une bassine d\'eau propre et essorez-le bien : il doit être humide, pas mouillé, surtout sur le bois.</p>
+<h3>Serpillière plutôt que balai</h3>
+<p>Sur le carrelage, un balayage rapide fait lever la poussière fine. Préférez un passage de serpillière humide, ou balayez doucement puis lavez aussitôt. Changez l\'eau du seau dès qu\'elle est trouble : une eau sale redépose un voile gris sur les carreaux. Un nettoyant anti-traces comme notre <a href="{{CARREAUX}}">Nettoyant Carreaux Multi-Surfaces</a> évite les traces blanches une fois le sol sec.</p>
+<h3>Les tissus</h3>
+<p>Rideaux, coussins et housses retiennent beaucoup de poussière. Secouez-les dehors, loin des fenêtres ouvertes, et lavez les rideaux plus souvent pendant la saison sèche.</p>
+<div class="note"><strong>Astuce :</strong> après avoir lavé les vitres, un dernier passage avec un chiffon sec et propre évite les traces laissées par la poussière qui se redépose sur la vitre encore humide.</div>
+<h2>4. Les endroits qu\'on oublie</h2>
+<ul>
+<li><strong>Les ventilateurs et les climatiseurs :</strong> leurs pales et leurs filtres se chargent vite et soufflent ensuite la poussière dans la pièce. Nettoyez-les plus souvent pendant l\'harmattan, appareil éteint et débranché.</li>
+<li><strong>Les rails de fenêtres et de portes coulissantes :</strong> le sable s\'y accumule et abîme les roulettes. Aspirez ou brossez, puis essuyez avec un chiffon humide.</li>
+<li><strong>Les interrupteurs, télécommandes et poignées,</strong> touchés avec des mains poussiéreuses.</li>
+<li><strong>L\'arrière des appareils</strong> (télévision, réfrigérateur), où la poussière s\'entasse à l\'abri des regards.</li>
+</ul>
+<h2>5. Un rythme réaliste</h2>
+<table>
+<thead><tr><th>Fréquence</th><th>À faire</th></tr></thead>
+<tbody>
+<tr><td>Chaque jour</td><td>Sol des pièces de passage à la serpillière, surfaces les plus utilisées (table, plan de travail)</td></tr>
+<tr><td>2 à 3 fois par semaine</td><td>Meubles, rebords de fenêtres, appareils électroniques</td></tr>
+<tr><td>Chaque semaine</td><td>Ventilateurs, vitres, secouage des tapis et coussins</td></tr>
+<tr><td>Chaque mois pendant la saison</td><td>Rideaux, rails de fenêtres, dessus des armoires, filtres de climatiseur selon la notice</td></tr>
+</tbody>
+</table>
+<h2>Le linge et la vaisselle propres</h2>
+<p>Pendant l\'harmattan, le linge étendu dehors aux heures de vent se recouvre de poussière avant même d\'être sec. Étendez-le tôt le matin, ou à l\'intérieur dans une pièce aérée, et rentrez-le dès qu\'il est sec. Rangez aussi la vaisselle propre dans des placards fermés plutôt que sur un égouttoir, et couvrez les plats et l\'eau de boisson.</p>
+<h2>Santé : protégez-vous aussi</h2>
+<p>La poussière irrite le nez, la gorge et les yeux. Lors d\'un gros dépoussiérage, aérez aux heures calmes et portez un masque si vous êtes sensible. Les personnes asthmatiques ou allergiques doivent suivre les conseils de leur médecin pendant cette période.</p>
+<h2>Une maison nette malgré le vent</h2>
+<p>Pendant la saison sèche, la régularité compte plus que la force. Quelques minutes chaque jour valent mieux qu\'un grand ménage épuisant le week-end. Vous trouverez nos nettoyants fabriqués au Sénégal dans la <a href="{{SHOP}}">boutique Monsieur Dioss</a>. Et pour une remise à neuf complète de votre maison ou de vos bureaux, nos équipes interviennent à Dakar : <a href="{{DEVIS}}">demandez un devis sur WhatsApp</a>.</p>
+'),
+
+array(
+'slug' => 'nettoyer-joints-carrelage-noircis',
+'title' => 'Joints de carrelage noircis : comment les blanchir sans les abîmer',
+'cat' => 'entretien-maison',
+'img' => 'carreaux.jpg',
+'excerpt' => 'Crasse, graisse ou moisissure : identifiez ce qui noircit vos joints, puis appliquez la bonne méthode pour les retrouver clairs, sans mélange dangereux.',
+'content' => '
+<p>Un carrelage propre avec des joints noirs paraît toujours sale. Dans la douche, la cuisine ou les pièces de passage, les joints sont poreux : ils absorbent la saleté que les carreaux, eux, laissent glisser. Bonne nouvelle : dans la plupart des cas, ils se nettoient très bien, à condition de choisir la bonne méthode.</p>
+<h2>D\'abord, identifiez la cause</h2>
+<p>Un joint foncé n\'est pas toujours sale pour la même raison. Le traitement dépend de la cause.</p>
+<table>
+<thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Traitement</th></tr></thead>
+<tbody>
+<tr><td>Joints gris uniformes dans les pièces de passage</td><td>Crasse et eau sale de lavage</td><td>Nettoyant + brossage</td></tr>
+<tr><td>Joints bruns et collants dans la cuisine</td><td>Graisse de cuisson</td><td>Dégraissant + brossage</td></tr>
+<tr><td>Points noirs ou verdâtres dans la douche, près du sol ou des coins</td><td>Moisissure liée à l\'humidité</td><td>Produit anti-moisissure ou Javel diluée</td></tr>
+<tr><td>Dépôt blanchâtre, rugueux</td><td>Calcaire</td><td>Détartrant</td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>Sécurité : ne mélangez jamais l\'eau de Javel avec un détartrant, du vinaigre ou tout autre produit acide.</strong> Le mélange dégage un gaz toxique. Si vous devez traiter la moisissure et le calcaire, faites-le à des jours différents, en rinçant abondamment entre les deux. Portez des gants et ouvrez les fenêtres.</div>
+<h2>Le matériel</h2>
+<ul>
+<li>Une brosse à joints, ou une vieille brosse à dents à poils durs.</li>
+<li>Des gants de ménage.</li>
+<li>Un seau d\'eau propre et une éponge ou une serpillière.</li>
+<li>Le produit adapté à la cause identifiée.</li>
+</ul>
+<h2>Méthode 1 : joints simplement encrassés</h2>
+<ol>
+<li><strong>Balayez ou aspirez</strong> pour retirer le sable et les poussières.</li>
+<li><strong>Appliquez un nettoyant carreaux</strong> directement sur les joints, pur ou peu dilué selon l\'étiquette.</li>
+<li><strong>Laissez agir</strong> quelques minutes pour que la saleté se détache.</li>
+<li><strong>Brossez</strong> dans le sens du joint, par petites zones.</li>
+<li><strong>Rincez à l\'eau claire</strong> et essuyez. Si vous ne rincez pas, la saleté dissoute se redépose dans le joint en séchant.</li>
+</ol>
+<p>Notre <a href="{{CARREAUX}}">Nettoyant Carreaux Multi-Surfaces Monsieur Dioss</a> dégraisse et ne laisse pas de traces : il convient aussi bien aux carreaux qu\'aux joints du quotidien.</p>
+<h2>Méthode 2 : la pâte au bicarbonate</h2>
+<p>Pour les joints tachés, une pâte épaisse de bicarbonate de soude et d\'un peu d\'eau agit comme un abrasif doux. Étalez-la sur le joint, laissez poser, brossez puis rincez. Elle ne blanchit pas une moisissure, mais elle fait partir beaucoup de taches de surface.</p>
+<h2>Méthode 3 : joints moisis dans la douche</h2>
+<p>Les taches noires qui reviennent dans la douche sont des moisissures. Elles poussent dans les zones humides et mal aérées.</p>
+<ol>
+<li><strong>Aérez la salle de bain</strong> et mettez des gants.</li>
+<li><strong>Appliquez un produit anti-moisissure,</strong> ou de l\'eau de Javel diluée en respectant la dilution indiquée sur l\'étiquette. N\'utilisez <strong>aucun autre produit</strong> en même temps.</li>
+<li><strong>Laissez agir</strong> le temps indiqué, sans frotter d\'abord.</li>
+<li><strong>Brossez légèrement,</strong> puis <strong>rincez abondamment</strong> à l\'eau claire.</li>
+<li><strong>Séchez</strong> et laissez la porte ou la fenêtre ouverte.</li>
+</ol>
+<div class="note"><strong>Surfaces fragiles :</strong> testez toujours un produit sur une petite zone cachée. Les produits acides (détartrants, vinaigre) peuvent ternir le marbre, le granit poli et certaines pierres naturelles, et abîmer les joints anciens.</div>
+<h2>Cas particulier : les joints de la cuisine</h2>
+<p>Derrière la cuisinière et autour de l\'évier, les joints brunissent à cause de la graisse de cuisson, qui retient ensuite la poussière. Un nettoyant multi-surfaces suffit pour l\'entretien courant. Si la graisse est cuite et collante, appliquez un dégraissant, laissez agir quelques minutes, brossez puis rincez soigneusement. Travaillez cuisinière éteinte et froide, et protégez les aliments et la vaisselle à proximité des projections.</p>
+<h2>Les erreurs à éviter</h2>
+<ul>
+<li><strong>La paille de fer ou une brosse métallique</strong> : elles creusent le joint, qui devient encore plus poreux et se salit plus vite.</li>
+<li><strong>Mélanger plusieurs produits</strong> « pour que ce soit plus fort » : c\'est dangereux et inutile.</li>
+<li><strong>Laver le sol avec une eau sale</strong> : c\'est la première cause des joints gris. Changez l\'eau du seau dès qu\'elle se trouble.</li>
+<li><strong>Laisser l\'eau stagner</strong> dans la douche après usage.</li>
+</ul>
+<h2>Garder des joints clairs plus longtemps</h2>
+<ul>
+<li>Après la douche, passez une raclette sur les murs carrelés et laissez la pièce aérer.</li>
+<li>Lavez la cuisine régulièrement, avant que la graisse ne s\'incruste.</li>
+<li>Une fois les joints propres et bien secs, un produit hydrofuge pour joints (vendu en quincaillerie) limite l\'absorption des taches. Suivez la notice du fabricant.</li>
+</ul>
+<h2>Et si rien ne marche ?</h2>
+<p>Un joint qui s\'effrite, qui reste noir en profondeur après plusieurs traitements ou qui laisse passer l\'eau doit être gratté et refait. C\'est un travail de carreleur. Avant d\'en arriver là, un nettoyage professionnel permet souvent de sauver le carrelage : nos équipes interviennent à Dakar pour les salles de bain, cuisines et sols, avec photos avant / après. <a href="{{DEVIS}}">Demandez un devis sur WhatsApp</a>.</p>
+'),
+
+array(
+'slug' => 'nettoyer-climatiseur-ventilateur-soi-meme',
+'title' => 'Nettoyer son climatiseur et son ventilateur soi-même : le guide pas à pas',
+'cat' => 'entretien-maison',
+'img' => 'bureaux.jpg',
+'excerpt' => 'Filtres encrassés, air qui sent le renfermé, appareil bruyant : comment nettoyer un climatiseur split et un ventilateur en toute sécurité, et quand appeler un technicien.',
+'content' => '
+<p>À Dakar, le climatiseur et le ventilateur tournent une bonne partie de l\'année. Avec la poussière, surtout pendant l\'harmattan, leurs filtres et leurs pales s\'encrassent vite. Un appareil sale souffle moins fort, fait plus de bruit, consomme davantage et renvoie de la poussière dans la pièce. Une partie de l\'entretien se fait très bien soi-même.</p>
+<div class="warn"><strong>Sécurité avant tout :</strong> éteignez l\'appareil et <strong>débranchez-le</strong> (ou coupez son disjoncteur) avant de le nettoyer. Ne versez jamais d\'eau sur un moteur, une carte électronique ou une prise. Travaillez sur un escabeau stable, pas sur une chaise.</div>
+<h2>Partie 1 : le climatiseur split</h2>
+<h3>Ce que vous pouvez faire vous-même</h3>
+<p>L\'unité intérieure, celle qui est dans la pièce, contient des filtres à poussière faciles à retirer. C\'est l\'entretien le plus utile et il prend quelques minutes.</p>
+<ol>
+<li><strong>Coupez le courant.</strong></li>
+<li><strong>Ouvrez le capot avant</strong> en le soulevant doucement. Consultez la notice si vous ne savez pas comment il s\'ouvre.</li>
+<li><strong>Retirez les filtres</strong> (des grilles fines en plastique), sans forcer.</li>
+<li><strong>Aspirez ou secouez</strong> la poussière à l\'extérieur.</li>
+<li><strong>Rincez-les à l\'eau tiède,</strong> éventuellement avec un peu de liquide vaisselle, en frottant avec une brosse douce. N\'utilisez ni eau chaude, ni solvant, ni alcool, qui peuvent les déformer.</li>
+<li><strong>Laissez-les sécher complètement,</strong> à l\'air libre et <strong>à l\'ombre</strong>. Le soleil direct peut les déformer.</li>
+<li><strong>Essuyez le capot et les volets</strong> avec un chiffon humide bien essoré.</li>
+<li><strong>Remettez les filtres bien secs</strong>, refermez, puis rebranchez.</li>
+</ol>
+<h3>À quelle fréquence ?</h3>
+<p>Suivez la notice de votre appareil. Certains fabricants recommandent de nettoyer les filtres toutes les deux semaines en utilisation régulière. En saison sèche, avec la poussière, un contrôle fréquent s\'impose : si le filtre est gris, il est temps. Beaucoup d\'appareils affichent aussi un voyant ou un code de rappel.</p>
+<div class="note"><strong>Signes qu\'un climatiseur a besoin d\'entretien :</strong> l\'air sort moins fort, la pièce met longtemps à refroidir, une odeur de renfermé apparaît au démarrage, ou de l\'eau goutte de l\'unité intérieure.</div>
+<h3>Ce qu\'il faut laisser à un technicien</h3>
+<ul>
+<li>Le nettoyage en profondeur de l\'échangeur (les ailettes métalliques derrière les filtres) et de la turbine.</li>
+<li>Le débouchage de l\'évacuation des condensats, si de l\'eau coule dans la pièce.</li>
+<li>L\'unité extérieure, le gaz réfrigérant et toute intervention électrique.</li>
+</ul>
+<p>Ces opérations demandent des outils et des compétences spécifiques. Un entretien professionnel régulier prolonge la vie de l\'appareil.</p>
+<h2>Partie 2 : le ventilateur</h2>
+<h3>Ventilateur sur pied ou de table</h3>
+<ol>
+<li><strong>Débranchez-le.</strong></li>
+<li><strong>Retirez la grille avant</strong> (clips ou bague à dévisser), puis l\'hélice en dévissant l\'écrou central. Notez bien le sens de montage.</li>
+<li><strong>Lavez les grilles et l\'hélice</strong> à l\'eau savonneuse dans une bassine, avec une éponge. Si elles sont collantes de graisse (ventilateur de cuisine), un nettoyant dégraissant aide.</li>
+<li><strong>Rincez et séchez entièrement</strong> avant de remonter.</li>
+<li><strong>Essuyez le bloc moteur</strong> avec un chiffon à peine humide, sans jamais le mouiller.</li>
+</ol>
+<h3>Ventilateur de plafond</h3>
+<p>Coupez l\'interrupteur, et le disjoncteur si possible. Astuce qui évite de répandre la poussière sur les meubles : <strong>glissez chaque pale dans une vieille taie d\'oreiller</strong>, puis tirez doucement vers vous. La poussière reste dans la taie. Terminez avec un chiffon humide.</p>
+<h2>Économiser l\'électricité avec un appareil propre</h2>
+<p>Un filtre bouché oblige le climatiseur à forcer pour faire passer l\'air : il tourne plus longtemps pour obtenir la même fraîcheur. Garder les filtres propres est donc aussi une façon simple de surveiller sa facture d\'électricité. Autres bons réflexes : fermez les portes et les fenêtres de la pièce climatisée, tirez les rideaux aux heures de soleil, et choisissez une température raisonnable plutôt que le réglage le plus froid.</p>
+<h2>Quel produit utiliser ?</h2>
+<p>De l\'eau tiède et un peu de savon suffisent pour les filtres. Pour les parties en plastique (capot, grilles, pales), un nettoyant multi-surfaces doux convient. Vaporisez toujours <strong>sur le chiffon</strong>, jamais directement sur l\'appareil. Portez des gants, et ne mélangez pas les produits.</p>
+<h2>Tableau récapitulatif</h2>
+<table>
+<thead><tr><th>Élément</th><th>Qui ?</th><th>Rythme indicatif</th></tr></thead>
+<tbody>
+<tr><td>Filtres du climatiseur</td><td>Vous</td><td>Selon la notice, plus souvent en saison sèche</td></tr>
+<tr><td>Capot et volets du climatiseur</td><td>Vous</td><td>À chaque nettoyage des filtres</td></tr>
+<tr><td>Échangeur, turbine, évacuation</td><td>Technicien</td><td>Selon les recommandations du fabricant</td></tr>
+<tr><td>Unité extérieure, gaz</td><td>Technicien</td><td>Selon les recommandations du fabricant</td></tr>
+<tr><td>Grilles et pales du ventilateur</td><td>Vous</td><td>Dès qu\'une couche de poussière est visible</td></tr>
+</tbody>
+</table>
+<h2>Bureaux, commerces, immeubles</h2>
+<p>Dans des bureaux, les appareils sont nombreux et tournent toute la journée. Intégrer leur dépoussiérage au nettoyage régulier évite qu\'ils ne redistribuent la poussière sur les postes de travail. Monsieur Dioss assure le nettoyage de bureaux et de locaux à Dakar : découvrez <a href="{{NETTOYAGE}}">nos services de nettoyage</a> ou <a href="{{DEVIS}}">demandez un devis sur WhatsApp</a>.</p>
+'),
+
+array(
+'slug' => 'eponge-torchon-planche-decouper-hygiene-cuisine',
+'title' => 'Éponges, torchons, planches à découper : les nids à microbes de la cuisine',
+'cat' => 'astuces-cuisine',
+'img' => 'spray.jpg',
+'excerpt' => 'Les objets qui nettoient la cuisine sont souvent les plus chargés en microbes. Comment les entretenir, quand les remplacer et comment éviter de contaminer les aliments.',
+'content' => '
+<p>On pense souvent que la cuisine est propre dès que le plan de travail brille. Pourtant, les objets qui servent à nettoyer restent humides, tièdes et nourris de restes : exactement ce qu\'il faut aux bactéries pour se multiplier. Une éponge mal entretenue peut ainsi répandre des microbes sur tout ce qu\'elle touche. Voici les gestes qui protègent votre famille.</p>
+<h2>L\'éponge : à changer souvent</h2>
+<p>L\'éponge est poreuse et reste mouillée des heures. Les chercheurs qui l\'ont étudiée s\'accordent sur un point : la passer au micro-ondes ou la tremper dans de la Javel élimine une partie des bactéries, <strong>jamais la totalité</strong>, et celles qui survivent recolonisent vite l\'éponge. La solution la plus sûre reste de la <strong>remplacer souvent.</strong></p>
+<ul>
+<li><strong>Rincez-la et essorez-la</strong> bien après chaque usage, et laissez-la sécher à l\'air, pas au fond de l\'évier.</li>
+<li><strong>Réservez-la à la vaisselle.</strong> N\'essuyez pas le jus de viande crue ou de poisson avec : utilisez plutôt du papier absorbant.</li>
+<li><strong>Remplacez-la</strong> dès qu\'elle sent mauvais, qu\'elle s\'effrite ou qu\'elle change de couleur, et de toute façon régulièrement.</li>
+<li><strong>Pensez à la brosse à vaisselle :</strong> elle sèche plus vite qu\'une éponge et se lave plus facilement.</li>
+</ul>
+<h2>Les torchons : un par usage</h2>
+<p>Le même torchon qui essuie les mains, la table et les assiettes transporte les microbes d\'une surface à l\'autre. Organisez-vous :</p>
+<ul>
+<li><strong>Un torchon pour les mains,</strong> un autre pour la vaisselle propre. Des couleurs différentes aident toute la famille à s\'y retrouver.</li>
+<li><strong>Changez-les souvent,</strong> et immédiatement après avoir manipulé de la viande ou du poisson crus.</li>
+<li><strong>Lavez-les à l\'eau chaude</strong> et faites-les sécher complètement, au soleil si possible.</li>
+<li>Ne les laissez pas en boule humide sur le plan de travail.</li>
+</ul>
+<h2>Les planches à découper : séparer le cru du cuit</h2>
+<p>C\'est le point le plus important pour éviter les intoxications. Le jus de poulet ou de poisson cru qui reste sur une planche peut contaminer les crudités, le pain ou les aliments déjà cuits.</p>
+<ol>
+<li><strong>Ayez au moins deux planches :</strong> une pour la viande et le poisson crus, une pour les légumes, les fruits et les aliments prêts à manger.</li>
+<li><strong>Lavez la planche juste après usage,</strong> à l\'eau chaude savonneuse, en brossant bien.</li>
+<li><strong>Rincez et laissez sécher debout,</strong> pour que l\'air circule des deux côtés.</li>
+<li><strong>Remplacez une planche très entaillée :</strong> les rayures profondes retiennent les restes et sont difficiles à nettoyer.</li>
+</ol>
+<h2>Désinfecter sans danger</h2>
+<p>Pour désinfecter une planche, un évier ou un plan de travail après de la viande crue, l\'eau de Javel diluée est efficace.</p>
+<ul>
+<li><strong>Respectez la dilution</strong> indiquée sur l\'étiquette de votre Javel : plus fort n\'est pas mieux.</li>
+<li><strong>Nettoyez d\'abord</strong> (eau savonneuse), <strong>puis désinfectez</strong> : la Javel agit mal sur une surface grasse ou sale.</li>
+<li><strong>Rincez à l\'eau potable</strong> les surfaces qui touchent les aliments.</li>
+<li>Portez des gants et ouvrez la fenêtre.</li>
+</ul>
+<div class="warn"><strong>Ne mélangez jamais l\'eau de Javel avec du vinaigre, du citron, un détartrant ou tout autre produit acide,</strong> ni avec de l\'ammoniaque. Ces mélanges dégagent des gaz toxiques. Utilisez un seul produit à la fois, et rincez entre deux produits.</div>
+<h2>Les autres zones à risque</h2>
+<table>
+<thead><tr><th>Zone</th><th>Pourquoi</th><th>Le bon geste</th></tr></thead>
+<tbody>
+<tr><td>Évier et bonde</td><td>Restes de nourriture et humidité permanente</td><td>Nettoyer chaque jour, désinfecter régulièrement</td></tr>
+<tr><td>Poignées (réfrigérateur, placards, robinet)</td><td>Touchées avec des mains sales</td><td>Essuyer avec un chiffon propre et un nettoyant</td></tr>
+<tr><td>Poubelle</td><td>Jus et odeurs</td><td>Sac fermé chaque soir, bac lavé chaque semaine</td></tr>
+<tr><td>Plan de travail</td><td>Contact direct avec les aliments</td><td>Nettoyer avant et après chaque préparation</td></tr>
+</tbody>
+</table>
+<h2>Le réfrigérateur, l\'autre point sensible</h2>
+<p>Un jus de viande qui coule sur une étagère, un reste oublié au fond : le réfrigérateur peut lui aussi contaminer les aliments. Rangez la viande et le poisson crus dans des boîtes fermées, sur l\'étagère du bas, pour qu\'ils ne gouttent pas sur le reste. Essuyez immédiatement tout liquide renversé, et videz puis lavez l\'intérieur régulièrement à l\'eau savonneuse, avant de rincer et de bien sécher.</p>
+<h2>Le geste de base : se laver les mains</h2>
+<p>Lavez-vous les mains à l\'eau et au savon avant de cuisiner, et après avoir touché de la viande, du poisson ou des œufs crus, la poubelle ou un téléphone. Aucun produit ne remplace ce geste.</p>
+<h2>Une cuisine saine, sans corvée</h2>
+<p>Pour les surfaces et le carrelage, notre <a href="{{CARREAUX}}">Nettoyant Carreaux Multi-Surfaces</a> dégraisse sans laisser de traces. Pour la graisse collée de la hotte et des équipements, découvrez BENET, notre dégraissant, dans la <a href="{{SHOP}}">boutique Monsieur Dioss</a>. Tous nos produits sont fabriqués au Sénégal.</p>
+'),
+
+array(
+'slug' => 'fourmis-cuisine-se-debarrasser',
+'title' => 'Fourmis dans la cuisine : comment s\'en débarrasser pour de bon',
+'cat' => 'astuces-cuisine',
+'img' => 'nettoyant-carreaux.jpg',
+'excerpt' => 'Une colonne de fourmis vers le sucre ou le riz ? Comprendre d\'où elles viennent, effacer leur piste, boucher leurs entrées et éviter qu\'elles ne reviennent.',
+'content' => '
+<p>Un matin, une file de fourmis traverse le plan de travail jusqu\'au pot de sucre. Le lendemain, elles sont dans le riz. Tuer celles que l\'on voit ne règle rien : elles reviennent, parce que le nid est ailleurs. Pour s\'en débarrasser durablement, il faut comprendre comment elles fonctionnent.</p>
+<h2>Pourquoi les fourmis entrent chez vous</h2>
+<p>Des fourmis éclaireuses explorent la maison. Dès qu\'elles trouvent de la nourriture, elles rentrent au nid en laissant derrière elles une <strong>piste chimique invisible.</strong> Les autres suivent cette piste : c\'est ce qui forme la colonne. Les fourmis visibles ne sont qu\'une petite partie de la colonie, et la reine reste au nid.</p>
+<p>Elles cherchent surtout :</p>
+<ul>
+<li>le sucre, le miel, les boissons sucrées renversées ;</li>
+<li>les miettes, les restes de riz, de pain, de graisse ;</li>
+<li>la nourriture des animaux ;</li>
+<li>l\'eau, en saison sèche.</li>
+</ul>
+<h2>Étape 1 : supprimez ce qui les attire</h2>
+<ul>
+<li><strong>Rangez le sucre, le riz, la farine et les biscuits dans des boîtes hermétiques.</strong> Un sachet replié ne suffit pas.</li>
+<li><strong>Essuyez le plan de travail</strong> et la table après chaque repas : miettes, gouttes de jus, traces de sauce.</li>
+<li><strong>Ne laissez pas la vaisselle sale</strong> dans l\'évier pendant la nuit.</li>
+<li><strong>Fermez la poubelle</strong> et sortez-la chaque soir.</li>
+<li><strong>Astuce :</strong> posez le pot de miel ou de confiture dans une assiette creuse remplie d\'un peu d\'eau.</li>
+</ul>
+<h2>Étape 2 : effacez la piste</h2>
+<p>Si vous vous contentez d\'écraser les fourmis, la piste reste et les suivantes la retrouvent. Il faut <strong>laver tout le trajet</strong>, de leur point d\'entrée jusqu\'à la nourriture.</p>
+<ul>
+<li>Un nettoyant multi-surfaces ou de l\'eau savonneuse suffit à effacer la piste. Insistez sur les plinthes et le bas des murs.</li>
+<li>Le vinaigre blanc dilué dans l\'eau est aussi souvent utilisé. C\'est un acide : testez-le d\'abord sur une petite zone, car il peut ternir le marbre, certaines pierres et les joints.</li>
+</ul>
+<div class="warn"><strong>Attention : ne mélangez jamais le vinaigre (ou tout produit acide) avec de l\'eau de Javel.</strong> Le mélange dégage un gaz toxique. Utilisez un seul produit à la fois, portez des gants et aérez la cuisine.</div>
+<h2>Étape 3 : trouvez et bouchez leur entrée</h2>
+<p>Suivez la colonne dans l\'autre sens : elle vous mène à l\'entrée. Une fissure minuscule suffit.</p>
+<ul>
+<li>Regardez autour des fenêtres et des encadrements de portes, le long des plinthes, derrière les placards, autour des tuyaux et des prises.</li>
+<li>Bouchez les fissures avec du mastic acrylique ou du silicone, disponibles en quincaillerie.</li>
+</ul>
+<h2>Étape 4 : les appâts, pour atteindre le nid</h2>
+<p>Quand les fourmis reviennent malgré tout, les <strong>appâts en gel ou en boîte</strong> vendus dans le commerce sont la solution la plus efficace. Les ouvrières rapportent l\'appât au nid et le partagent, jusqu\'à la reine. Il faut donc :</p>
+<ul>
+<li><strong>les poser sur le passage</strong> des fourmis, près de l\'entrée ;</li>
+<li><strong>ne pas effacer la piste autour de l\'appât</strong> pendant qu\'il agit, et ne pas tuer les fourmis qui le mangent ;</li>
+<li><strong>patienter plusieurs jours :</strong> le résultat n\'est pas immédiat.</li>
+</ul>
+<div class="warn"><strong>Appâts et insecticides :</strong> lisez et respectez l\'étiquette. Placez-les hors de portée des enfants et des animaux, jamais sur une surface qui touche les aliments. Évitez les bombes insecticides dans la cuisine : elles tuent les fourmis visibles mais pas le nid, et laissent des résidus près de la nourriture.</div>
+<h2>Et dans la nourriture déjà envahie ?</h2>
+<p>Si des fourmis sont entrées dans un paquet de sucre, de riz ou de biscuits, ne remettez pas ce paquet dans le placard : les autres fourmis le retrouveraient. Jetez ce qui est souillé, lavez le placard, puis rangez le reste dans des boîtes qui ferment bien.</p>
+<h2>Ce qui ne marche pas vraiment</h2>
+<table>
+<thead><tr><th>Méthode</th><th>Pourquoi c\'est décevant</th></tr></thead>
+<tbody>
+<tr><td>Écraser les fourmis</td><td>La piste reste, les autres reviennent</td></tr>
+<tr><td>Tracer un trait de craie</td><td>Les fourmis finissent par passer</td></tr>
+<tr><td>Bombe insecticide</td><td>Touche les ouvrières, pas la reine</td></tr>
+<tr><td>Citron, café, cannelle seuls</td><td>Au mieux un complément, pas une solution</td></tr>
+</tbody>
+</table>
+<h2>Les garder dehors</h2>
+<p>La prévention tient en trois réflexes : une cuisine sans miettes, des aliments dans des boîtes fermées, un sol et un plan de travail lavés régulièrement. Pour ce nettoyage quotidien, notre <a href="{{CARREAUX}}">Nettoyant Carreaux Multi-Surfaces</a> dégraisse le plan de travail et le carrelage sans laisser de traces. Si des odeurs remontent de l\'évier, elles attirent aussi les insectes : <a href="{{NDOMBO}}">NDOMBO, notre déboucheur anti-odeur</a>, aide à garder les canalisations propres.</p>
+<p>Si l\'invasion persiste malgré tout, le nid est peut-être dans un mur ou sous le sol : faites appel à un professionnel de la désinsectisation. Et pour une remise à neuf complète de la cuisine, nos équipes interviennent à Dakar : <a href="{{DEVIS}}">demandez un devis sur WhatsApp</a>.</p>
+'),
+
+array(
+'slug' => 'nettoyage-restaurant-plan-hygiene-cuisine-professionnelle',
+'title' => 'Restaurant, fast-food, traiteur : le plan de nettoyage d\'une cuisine professionnelle',
+'cat' => 'entreprises-bureaux',
+'img' => 'qualite.jpg',
+'excerpt' => 'Après chaque service, chaque jour, chaque semaine : le plan de nettoyage qui garde une cuisine professionnelle saine, rassure les clients et protège le matériel.',
+'content' => '
+<p>Dans un restaurant, la propreté ne se voit pas seulement dans la salle. Elle se joue en cuisine, derrière la porte : graisse sur la hotte, sol glissant, bac à graisse plein, planches mal lavées. Une cuisine professionnelle tourne vite et fort, et la saleté s\'y accumule en quelques heures. La solution n\'est pas de « faire un grand nettoyage de temps en temps », mais d\'avoir un <strong>plan de nettoyage</strong> que toute l\'équipe applique.</p>
+<h2>Pourquoi un plan écrit</h2>
+<ul>
+<li><strong>La sécurité des clients :</strong> une cuisine propre limite les risques d\'intoxication alimentaire.</li>
+<li><strong>La sécurité de l\'équipe :</strong> un sol gras fait glisser, une hotte encrassée de graisse présente un risque d\'incendie.</li>
+<li><strong>Le matériel dure plus longtemps :</strong> friteuses, fourneaux et chambres froides s\'usent plus vite quand ils sont encrassés.</li>
+<li><strong>Tout le monde sait qui fait quoi,</strong> même quand un employé est absent.</li>
+</ul>
+<h2>Le plan, fréquence par fréquence</h2>
+<table>
+<thead><tr><th>Quand</th><th>Quoi</th></tr></thead>
+<tbody>
+<tr><td>Pendant le service</td><td>Essuyer les éclaboussures, vider les déchets qui débordent, nettoyer une planche avant de changer d\'aliment</td></tr>
+<tr><td>Après chaque service</td><td>Plans de travail, planches, ustensiles, plaques de cuisson, vaisselle, sol de la cuisine</td></tr>
+<tr><td>Chaque jour, à la fermeture</td><td>Fourneaux et friteuses (extérieur), éviers, poignées, poubelles vidées et lavées, sol lavé à fond, serpillières lavées</td></tr>
+<tr><td>Chaque semaine</td><td>Filtres de hotte, intérieur des réfrigérateurs, murs carrelés, étagères de stockage, bas des équipements</td></tr>
+<tr><td>Chaque mois</td><td>Derrière et sous les équipements, chambre froide vidée et lavée, réserve, contrôle du bac à graisse</td></tr>
+<tr><td>Régulièrement, par un professionnel</td><td>Conduits de hotte, bac à graisse, grand nettoyage de remise à niveau</td></tr>
+</tbody>
+</table>
+<p>Adaptez ce tableau à votre activité : un fast-food qui frit toute la journée nettoiera sa hotte plus souvent qu\'un petit restaurant.</p>
+<h2>La méthode en quatre temps</h2>
+<p>Sur toutes les surfaces en contact avec les aliments, suivez le même ordre :</p>
+<ol>
+<li><strong>Enlever</strong> les déchets et les restes.</li>
+<li><strong>Nettoyer</strong> avec un détergent ou un dégraissant, pour retirer la graisse et la saleté.</li>
+<li><strong>Désinfecter</strong> avec un produit adapté, en respectant la dilution et le temps de contact indiqués sur l\'étiquette.</li>
+<li><strong>Rincer à l\'eau potable</strong> si le produit l\'exige, puis laisser sécher à l\'air.</li>
+</ol>
+<div class="note"><strong>Pourquoi nettoyer avant de désinfecter ?</strong> Un désinfectant agit mal sur une surface grasse ou sale. Sans nettoyage préalable, on désinfecte… la couche de graisse.</div>
+<h2>Les points chauds d\'une cuisine pro</h2>
+<h3>La hotte et ses filtres</h3>
+<p>La graisse de cuisson s\'y dépose à chaque service. Démontez les filtres métalliques, faites-les tremper dans une eau chaude additionnée de dégraissant, brossez, rincez et laissez sécher. Les conduits, eux, doivent être nettoyés par un professionnel.</p>
+<h3>Les friteuses et les fourneaux</h3>
+<p>Nettoyez l\'extérieur chaque jour, appareil éteint et refroidi. Pour l\'intérieur d\'une friteuse, suivez scrupuleusement la notice du fabricant, et ne versez jamais d\'eau sur de l\'huile chaude.</p>
+<h3>Le sol</h3>
+<p>Un sol de cuisine gras est un sol dangereux. Lavez-le avec un dégraissant, rincez, et signalez le sol mouillé pendant le séchage.</p>
+<h3>Le bac à graisse</h3>
+<p>Il empêche la graisse de boucher les canalisations. S\'il n\'est pas vidé régulièrement, les odeurs remontent et les canalisations se bouchent. Ne jetez jamais l\'huile de friture usagée dans l\'évier.</p>
+<h2>Produits : les règles de sécurité</h2>
+<ul>
+<li><strong>Un produit pour chaque usage :</strong> dégraissant pour la graisse, désinfectant pour les microbes, détartrant pour le calcaire.</li>
+<li><strong>Respectez les dilutions</strong> : un surdosage laisse des résidus et abîme les surfaces.</li>
+<li><strong>Gants obligatoires,</strong> lunettes pour les produits puissants, et aération de la cuisine.</li>
+<li><strong>Stockez les produits loin des aliments,</strong> dans leur emballage d\'origine, jamais dans une bouteille de boisson.</li>
+</ul>
+<div class="warn"><strong>Ne mélangez jamais l\'eau de Javel avec un détartrant ou un produit acide,</strong> ni avec de l\'ammoniaque : le mélange dégage un gaz toxique. Rincez toujours entre deux produits.</div>
+<h2>Organiser l\'équipe</h2>
+<ul>
+<li>Affichez le plan en cuisine, avec un nom en face de chaque tâche.</li>
+<li>Ajoutez une case à cocher et la date : le chef vérifie d\'un coup d\'œil.</li>
+<li>Formez chaque nouvel employé aux produits et aux gestes de sécurité.</li>
+<li>Utilisez des chiffons de couleurs différentes pour la cuisine, la salle et les toilettes.</li>
+</ul>
+<h2>Les bons produits, un bon partenaire</h2>
+<p>Pour la graisse collée des hottes, fourneaux et plans de travail, BENET, notre dégraissant professionnel en bidon de 5 litres, est disponible dans la <a href="{{SHOP}}">boutique Monsieur Dioss</a>. Pour le carrelage et les sanitaires, notre nettoyant carreaux &amp; WC existe aussi en grand format.</p>
+<p>Besoin d\'une remise à niveau complète ou d\'un nettoyage régulier de votre restaurant à Dakar ? Nos équipes s\'organisent avec vous pour intervenir au bon moment. Découvrez <a href="{{NETTOYAGE}}">nos services de nettoyage</a> ou <a href="{{DEVIS}}">demandez un devis sur WhatsApp</a>.</p>
+'),
+
+array(
+'slug' => 'choisir-premiers-produits-entretien-a-fabriquer',
+'title' => 'Quels produits d\'entretien fabriquer en premier ? Bien choisir sa gamme de départ',
+'cat' => 'fabriquer-entreprendre',
+'img' => 'gamme.jpg',
+'excerpt' => 'Javel, savon liquide, nettoyant sol, gel WC… Vouloir tout fabriquer dès le départ est l\'erreur classique. Les critères pour choisir deux ou trois produits et bien démarrer.',
+'content' => '
+<p>Quand on se lance dans la fabrication de produits d\'entretien, l\'envie est grande de tout proposer : eau de Javel, savon liquide, détergent, nettoyant sol, désodorisant, gel WC… C\'est souvent la première erreur. Une gamme trop large au départ immobilise de l\'argent en matières premières et en emballages, complique la production et brouille votre image. Mieux vaut commencer petit, et bien.</p>
+<h2>La règle : deux ou trois produits, maîtrisés</h2>
+<p>Un client ne revient pas parce que vous avez dix produits. Il revient parce que <strong>le produit qu\'il a acheté a marché</strong>, à chaque fois. Commencez avec une petite gamme que vous savez fabriquer de façon régulière, puis élargissez quand vos premiers clients vous en redemandent.</p>
+<h2>Les 6 critères pour choisir</h2>
+<h3>1. La demande autour de vous</h3>
+<p>Observez ce que les ménages, les boutiques de quartier et les entreprises achètent chaque semaine. Un produit utilisé tous les jours (vaisselle, sol, lessive) se revend plus vite qu\'un produit occasionnel. Posez la question directement à vos futurs clients : qu\'achetez-vous, en quel format, et qu\'est-ce qui vous déçoit dans ce que vous trouvez ?</p>
+<h3>2. La facilité de fabrication</h3>
+<p>Certains produits demandent plus de précision, de matériel ou de précautions que d\'autres. Au début, privilégiez ceux que vous pouvez fabriquer de façon fiable, en toute sécurité, avec un matériel simple.</p>
+<h3>3. La disponibilité des matières premières</h3>
+<p>Un produit n\'a d\'avenir que si vous pouvez trouver ses matières premières régulièrement, à Dakar ou dans votre région, avec une qualité constante. Identifiez au moins deux fournisseurs avant de vous engager.</p>
+<h3>4. Le conditionnement</h3>
+<p>Flacons, bidons, bouchons, étiquettes : l\'emballage pèse lourd dans le coût et dans l\'image. Vérifiez que vous trouvez des contenants adaptés au produit, et sûrs : jamais de bouteilles de boisson pour un produit d\'entretien.</p>
+<h3>5. La marge</h3>
+<p>Avant de choisir, calculez ce que chaque produit vous coûte vraiment (matières, emballage, étiquette, transport, temps) et le prix auquel il se vend. Un produit qui se vend beaucoup mais rapporte peu ne suffit pas à faire vivre une entreprise. Nous détaillons la méthode dans <a href="{{BLOG_COUT}}">notre article sur le coût de revient</a>.</p>
+<h3>6. La sécurité</h3>
+<p>Plus un produit est concentré ou réactif, plus sa fabrication et son stockage demandent de précautions. Commencez par ce que vous maîtrisez, dans un espace aéré, avec gants et lunettes.</p>
+<div class="warn"><strong>Règle d\'atelier :</strong> ne mélangez jamais un produit chloré (eau de Javel) avec un produit acide ou avec de l\'ammoniaque. Fabriquez-les à des moments différents, avec des ustensiles différents, et stockez-les séparément.</div>
+<h2>Panorama des familles de produits</h2>
+<table>
+<thead><tr><th>Famille</th><th>Ce que le client attend</th><th>Point de vigilance</th></tr></thead>
+<tbody>
+<tr><td>Liquide vaisselle</td><td>Dégraisse, mousse, doux pour les mains, parfum agréable</td><td>Régularité de la texture d\'un lot à l\'autre</td></tr>
+<tr><td>Nettoyant sol et multi-surfaces</td><td>Propre sans traces, bonne odeur qui dure</td><td>Dosage du parfum, stabilité</td></tr>
+<tr><td>Savon liquide pour les mains</td><td>Doux, agréable, ne dessèche pas</td><td>Tolérance cutanée, conservation</td></tr>
+<tr><td>Nettoyant WC et détartrant</td><td>Enlève le tartre, désodorise</td><td>Produit acide : manipulation et étiquetage rigoureux</td></tr>
+<tr><td>Eau de Javel</td><td>Désinfecte, blanchit</td><td>Produit chloré : sécurité, stockage à l\'abri de la chaleur et de la lumière</td></tr>
+<tr><td>Dégraissant</td><td>Décolle la graisse cuite</td><td>Produit puissant : gants, consignes claires</td></tr>
+</tbody>
+</table>
+<h2>Une combinaison qui a du sens</h2>
+<p>Choisissez des produits qui <strong>se vendent ensemble</strong> et qui partagent des matières premières ou des emballages. Par exemple, un liquide vaisselle et un nettoyant multi-surfaces s\'adressent au même client, au même moment, et peuvent souvent utiliser le même type de flacon. Vous gagnez sur les achats, sur le stock et sur la vente.</p>
+<h2>Tester avant de produire en quantité</h2>
+<ol>
+<li><strong>Fabriquez un petit lot</strong> et notez précisément chaque étape.</li>
+<li><strong>Faites tester</strong> par une dizaine de personnes de votre entourage, et demandez un avis franc.</li>
+<li><strong>Observez le produit dans le temps</strong> : aspect, odeur, séparation après plusieurs semaines.</li>
+<li><strong>Ajustez,</strong> refabriquez, et vérifiez que le résultat est identique.</li>
+<li>Seulement alors, <strong>passez à des quantités plus importantes.</strong></li>
+</ol>
+<h2>Élargir ensuite, au bon rythme</h2>
+<p>Vos clients vous diront eux-mêmes quel produit ajouter : « Vous ne faites pas aussi de la Javel ? » est le meilleur signal. Ajoutez un produit à la fois, avec la même rigueur. C\'est ainsi que se construit une gamme solide, et une marque en laquelle on a confiance.</p>
+<h2>Apprendre avec des formulations éprouvées</h2>
+<p>Choisir ses produits est une chose, les fabriquer avec une qualité professionnelle en est une autre. La formation Monsieur Dioss transmet des formulations testées, avec leurs protocoles de fabrication, les règles de sécurité, le contrôle qualité et le calcul des coûts. Une entreprise solide commence par un bon produit. <a href="{{FORMATION}}">Découvrir la formation</a>.</p>
+'),
+
+array(
+'slug' => 'vendre-produits-entretien-boutiques-whatsapp-revendeurs',
+'title' => 'Vendre ses produits d\'entretien : boutiques, marchés, WhatsApp et revendeurs',
+'cat' => 'fabriquer-entreprendre',
+'img' => 'entrepot.jpg',
+'excerpt' => 'Fabriquer un bon produit ne suffit pas : il faut le vendre. Les canaux qui fonctionnent au Sénégal, comment convaincre un boutiquier et fidéliser vos premiers clients.',
+'content' => '
+<p>Beaucoup de fabricants débutants ont de bons produits… qui dorment dans un coin de l\'atelier. Fabriquer est une compétence, vendre en est une autre. La bonne nouvelle : les produits d\'entretien s\'achètent toutes les semaines, par tout le monde. Il s\'agit de choisir les bons canaux, et de s\'y tenir.</p>
+<h2>Commencez par votre premier cercle</h2>
+<p>Famille, voisins, collègues, groupes WhatsApp du quartier ou de la mosquée, tontines : vos premiers clients sont souvent des gens qui vous connaissent. Ils vous donneront aussi les avis les plus francs. Proposez un petit format pour essayer et demandez un retour honnête. Si le produit leur plaît, ils en parleront autour d\'eux : le bouche-à-oreille reste l\'un des canaux de vente les plus puissants.</p>
+<h2>Les canaux de vente, un par un</h2>
+<table>
+<thead><tr><th>Canal</th><th>Avantages</th><th>À savoir</th></tr></thead>
+<tbody>
+<tr><td>Vente directe (voisinage, porte-à-porte)</td><td>Meilleure marge, contact direct avec le client</td><td>Demande du temps, volumes limités</td></tr>
+<tr><td>Boutiques de quartier</td><td>Visibilité quotidienne, achats réguliers</td><td>Le boutiquier veut une marge et des livraisons fiables</td></tr>
+<tr><td>Marchés</td><td>Beaucoup de passage, démonstration possible</td><td>Concurrence forte sur les prix</td></tr>
+<tr><td>WhatsApp et réseaux sociaux</td><td>Coût faible, commandes directes, démonstrations vidéo</td><td>Il faut publier régulièrement et livrer vite</td></tr>
+<tr><td>Entreprises, restaurants, écoles</td><td>Gros volumes, commandes régulières</td><td>Exigences de régularité, de formats et de facturation</td></tr>
+<tr><td>Revendeurs</td><td>Vous touchez des clients que vous n\'atteindriez pas seul</td><td>Partage de la marge, suivi nécessaire</td></tr>
+</tbody>
+</table>
+<h2>WhatsApp Business : votre vitrine</h2>
+<p>C\'est l\'outil le plus puissant pour un petit fabricant.</p>
+<ul>
+<li><strong>Créez un profil professionnel</strong> avec le nom de votre marque, votre logo, vos horaires et votre zone de livraison.</li>
+<li><strong>Remplissez le catalogue</strong> : une photo nette par produit, son format, son usage et son prix.</li>
+<li><strong>Publiez des statuts régulièrement</strong> : une démonstration avant / après, un conseil d\'utilisation, une livraison du jour. Une courte vidéo vaut mieux qu\'un long texte.</li>
+<li><strong>Répondez vite</strong> : un client qui attend des heures achète ailleurs.</li>
+</ul>
+<p>Les mêmes vidéos de démonstration peuvent être publiées sur TikTok, Facebook et Instagram. Montrez toujours de vraies démonstrations, avec vos vrais produits : la confiance se perd en un seul faux avant / après.</p>
+<h2>Convaincre un boutiquier</h2>
+<p>Le boutiquier a peu de place sur ses étagères et beaucoup de produits qui lui sont proposés. Pour qu\'il vous fasse une place :</p>
+<ol>
+<li><strong>Présentez un produit propre et bien étiqueté,</strong> avec un bouchon qui ne fuit pas.</li>
+<li><strong>Proposez un dépôt d\'essai</strong> de quelques unités, pour lever le risque.</li>
+<li><strong>Laissez-lui une marge claire</strong> entre votre prix et le prix de vente conseillé.</li>
+<li><strong>Repassez à date fixe</strong> pour réapprovisionner. Un produit en rupture est un produit remplacé par un concurrent.</li>
+<li><strong>Faites la demande à sa place</strong> : envoyez vos clients du quartier acheter chez lui.</li>
+</ol>
+<h2>Fixer des prix qui tiennent</h2>
+<p>Vendre en direct, à une boutique ou à un revendeur, ce n\'est pas le même prix. Prévoyez dès le départ une grille : prix public, prix revendeur, prix de gros. Chaque niveau doit couvrir votre coût de revient et vous laisser une marge. Pour calculer ce coût sans rien oublier, lisez <a href="{{BLOG_COUT}}">notre méthode du coût de revient</a>.</p>
+<div class="note"><strong>Ne cassez pas vos prix pour vendre plus.</strong> Une baisse de prix se rattrape difficilement. Préférez un avantage : un petit format pour essayer, un cadeau pour une commande groupée, une livraison offerte au-delà d\'une certaine quantité.</div>
+<h2>Livrer : le détail qui fait vendre</h2>
+<p>Un client qui commande sur WhatsApp veut savoir quand il sera livré, et combien coûte la livraison. Définissez vos zones, vos jours de tournée et vos frais à l\'avance, et annoncez-les clairement. Regrouper les livraisons par quartier vous fait gagner du temps et du carburant. Emballez bien les flacons pour éviter toute fuite pendant le transport : un bidon qui coule dans un sac, c\'est un client perdu.</p>
+<h2>Fidéliser : le vrai moteur</h2>
+<ul>
+<li><strong>Une qualité identique à chaque lot.</strong> C\'est ce qui fait revenir un client.</li>
+<li><strong>Un suivi simple</strong> : notez qui achète quoi et quand. Un message au bon moment (« Votre bidon doit être bientôt fini ? ») déclenche souvent une nouvelle commande.</li>
+<li><strong>Des conseils d\'utilisation</strong> : un client qui utilise bien le produit obtient un meilleur résultat, et en rachète.</li>
+<li><strong>Des consignes de sécurité sur chaque étiquette</strong> : gants, tenir hors de portée des enfants, ne pas mélanger avec d\'autres produits, et jamais la Javel avec un produit acide.</li>
+</ul>
+<h2>Une marque, pas seulement un produit</h2>
+<p>Un nom facile à retenir, une étiquette soignée, un numéro WhatsApp bien visible : ce sont ces détails qui transforment un produit fait maison en une marque que l\'on recommande. Créez. Fabriquez. Vendez. Développez.</p>
+<p>La formation Monsieur Dioss accompagne les futurs fabricants sur toute la chaîne : formulations professionnelles, sécurité, qualité, coûts et mise en vente. <a href="{{FORMATION}}">Découvrir la formation</a>.</p>
 '),
 
 );
