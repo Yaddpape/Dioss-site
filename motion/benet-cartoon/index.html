@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BENET Dessin animé</title>
+<!--
+  Monsieur DIOSS contre le Monstre de graisse — BENET Dégraissant en dessin animé, 15 s, 1080 × 1920, 30 i/s.
+  Style plat des étiquettes : contours noirs épais, couleurs du Sénégal, gants bleus. La mascotte est celle
+  du logo officiel (tex/mascotte.png), animée comme une marionnette découpée ; le flacon est la vraie photo (tex/flacon.png).
+  Une seule horloge : window.seek(secondes). ?render : l'export pilote seek(). Bande-son : score.js.
+
+   0 – 3 s   Le Monstre de graisse se réveille sur la hotte : « Personne ne me décolle ! »
+   3 – 6 s   Monsieur Dioss arrive en dérapage, BENET à la main : « Ah bon ? » puis « BENET, action choc ! »
+   6 – 9 s   PSCHITT, le monstre mousse et panique, la raclette dorée le balaie, SPLOTCH dans l'évier.
+   9 – 12 s  La hotte brille, trois bénéfices claquent.
+  12 – 15 s  Retour au réel : le vrai flacon, les prix, « Commandez dès maintenant ! ».
+  Prix : ?promo=1 affiche la promotion (500 ml à 3 000 F, 750 ml à 5 000 F) ; sans, les prix habituels.
+-->
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+#c{display:block;width:1080px;height:1920px;transform-origin:0 0}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>window.ready = new Promise(r => { window.__ready = r; });</script>
+<script>
+(async function () {
+'use strict';
+const Q = new URLSearchParams(location.search);
+const PROMO = Q.get('promo') === '1';
+const W = 1080, H = 1920, DUR = 15;
+const cv = document.getElementById('c'), c = cv.getContext('2d');
+
+// ---------- temps ----------
+const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+const prog = (t, a, d) => cl((t - a) / d, 0, 1);
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const inCubic = p => p * p * p;
+const inOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const outBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const outElastic = p => p === 0 || p === 1 ? p : Math.pow(2, -10 * p) * Math.sin((p * 10 - .75) * (2 * Math.PI / 3)) + 1;
+const lerp = (a, b, p) => a + (b - a) * p;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- ressources ----------
+const INK = '#141414', LW = 9;
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const [MASCOT, BOTTLE, LOGO] = await Promise.all([img('tex/mascotte.png'), img('tex/flacon.png'), img('../../examples/logo.png')]);
+for (const [w, f] of [[900, 'archivo-latin-900-normal'], [800, 'archivo-latin-800-normal']]) { const ff = new FontFace('Archivo', `url(fonts/${f}.woff2)`, { weight: String(w) }); await ff.load(); document.fonts.add(ff); }
+{ const ff = new FontFace('Inter', 'url(fonts/inter-latin-600-normal.woff2)', { weight: '600' }); await ff.load(); document.fonts.add(ff); }
+
+// ---------- outils de dessin ----------
+function path(pts, close = true) { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); if (close) c.closePath(); }
+function ink(fill, lw = LW) { if (fill) { c.fillStyle = fill; c.fill(); } c.lineWidth = lw; c.strokeStyle = INK; c.lineJoin = c.lineCap = 'round'; c.stroke(); }
+function rrect(x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function star4(x, y, s, a = 0) { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? s * .22 : s, an = i * Math.PI / 4; c.lineTo(Math.sin(an) * r, -Math.cos(an) * r); } c.closePath(); c.restore(); }
+// texte BD : gros contour noir, ombre décalée
+function comic(txt, x, y, size, fill, { rot = 0, scale = 1, stroke = 16, align = 'center', alpha = 1, font = 900 } = {}) {
+  c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(rot); c.scale(scale, scale);
+  c.font = `${font} ${size}px Archivo`; c.textAlign = align; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  c.lineWidth = stroke; c.strokeStyle = INK; c.fillStyle = INK; c.fillText(txt, 6, 8); c.strokeText(txt, 6, 8);
+  c.strokeText(txt, 0, 0); c.fillStyle = fill; c.fillText(txt, 0, 0); c.restore();
+}
+function fitSize(txt, max, size, font = 900) { c.font = `${font} ${size}px Archivo`; while (c.measureText(txt).width > max && size > 20) { size -= 2; c.font = `${font} ${size}px Archivo`; } return size; }
+// bulle de BD avec pointe vers (tx, ty)
+function bubble(lines, x, y, w, h, tx, ty, p, { fill = '#fff', color = INK, size = 64, shout = false } = {}) {
+  if (p <= 0) return; const s = outBack(cl(p, 0, 1), 2.2);
+  c.save(); c.translate(x, y); c.scale(s, s); c.translate(-x, -y);
+  if (shout) { c.beginPath(); const n = 22; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, r = i % 2 ? .86 : 1.06; c.lineTo(x + Math.cos(a) * w / 2 * r, y + Math.sin(a) * h / 2 * r); } c.closePath(); }
+  else rrect(x - w / 2, y - h / 2, w, h, h * .32);
+  ink(fill, 10);
+  // pointe
+  const bx = x + (tx - x) * .18, by = y + h / 2 - 6; c.beginPath(); c.moveTo(bx - 34, by); c.lineTo(tx, ty); c.lineTo(bx + 34, by); c.closePath(); ink(fill, 10);
+  c.fillStyle = fill; c.fillRect(bx - 30, by - 12, 60, 14);
+  c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
+  lines.forEach((l, i) => { const fs = fitSize(l, w - 70, size); c.font = `900 ${fs}px Archivo`; c.fillText(l, x, y + (i - (lines.length - 1) / 2) * fs * 1.05); });
+  c.restore();
+}
+
+// ---------- décor : cuisine ----------
+const HOOD = { top: 560, bot: 1000, tw: 560, bw: 940, cx: 540 };
+function kitchen(t, clean) {
+  // mur en carreaux
+  c.fillStyle = '#F4E7CC'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = '#E2CFA8'; c.lineWidth = 5;
+  for (let x = 0; x <= W; x += 120) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1450); c.stroke(); }
+  for (let y = 0; y <= 1450; y += 120) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  // cheminée et hotte
+  path([[430, -20], [650, -20], [650, HOOD.top], [430, HOOD.top]]); ink('#B9C3CC');
+  c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(455, 0, 22, HOOD.top - 6);
+  const hx = HOOD.cx, L = [[hx - HOOD.tw / 2, HOOD.top], [hx + HOOD.tw / 2, HOOD.top], [hx + HOOD.bw / 2, HOOD.bot], [hx - HOOD.bw / 2, HOOD.bot]];
+  path(L); ink('#CBD4DC');
+  // grille
+  path([[hx - 210, 640], [hx + 210, 640], [hx + 330, 930], [hx - 330, 930]]); ink('#8F9AA5', 7);
+  c.strokeStyle = '#6E7883'; c.lineWidth = 6; for (let i = 1; i < 14; i++) { const u = i / 14; c.beginPath(); c.moveTo(hx - 210 + 420 * u, 648); c.lineTo(hx - 330 + 660 * u, 922); c.stroke(); }
+  // reflets de l'inox
+  c.save(); path(L); c.clip(); c.fillStyle = 'rgba(255,255,255,.45)'; path([[hx - 300, HOOD.top], [hx - 250, HOOD.top], [hx - 420, HOOD.bot], [hx - 470, HOOD.bot]]); c.fill();
+  if (clean > 0) { const sx = -300 + 1700 * clean; c.fillStyle = 'rgba(255,255,255,.75)'; path([[sx, HOOD.top], [sx + 90, HOOD.top], [sx - 90, HOOD.bot], [sx - 180, HOOD.bot]]); c.fill(); }
+  c.restore();
+  rrect(hx - HOOD.bw / 2 - 20, HOOD.bot - 4, HOOD.bw + 40, 62, 14); ink('#DCE3E9');
+  // lampes
+  c.fillStyle = 'rgba(255,220,130,.35)'; [hx - 250, hx + 250].forEach(x => { path([[x - 40, 1058], [x + 40, 1058], [x + 150, 1420], [x - 150, 1420]]); c.fill(); });
+  [hx - 250, hx + 250].forEach(x => { rrect(x - 44, 1050, 88, 18, 9); ink('#FFE6A0', 6); });
+  // plan de travail, plaque, évier
+  rrect(-20, 1440, W + 40, 60, 0); ink('#8B5A33'); c.fillStyle = '#6E4526'; c.fillRect(0, 1500, W, 420);
+  c.strokeStyle = INK; c.lineWidth = LW; c.beginPath(); c.moveTo(0, 1500); c.lineTo(W, 1500); c.stroke();
+  for (let i = 0; i < 4; i++) { rrect(30 + i * 258, 1540, 236, 360, 18); ink('#7D5030', 7); rrect(30 + i * 258 + (i % 2 ? 24 : 176), 1660, 36, 110, 14); ink('#E0C08A', 6); }
+  rrect(170, 1418, 420, 36, 10); ink('#2B2B2E', 7); [260, 500].forEach(x => { c.beginPath(); c.ellipse(x, 1424, 70, 12, 0, 0, Math.PI * 2); ink(null, 6); });
+  rrect(800, 1430, 260, 40, 16); ink('#AEB8C1', 7); c.fillStyle = '#4C565F'; c.beginPath(); c.ellipse(930, 1447, 100, 11, 0, 0, Math.PI * 2); c.fill();
+  path([[1000, 1430], [1000, 1330], [1040, 1330]], false); ink(null, 14); c.strokeStyle = '#C9D2DA'; c.lineWidth = 7; c.stroke();
+}
+// taches de graisse sur la hotte, effacées derrière la raclette
+const SPL = []; for (let i = 0; i < 26; i++) { const v = rnd(), x = lerp(HOOD.cx - 380, HOOD.cx + 380, rnd()), y = lerp(600, 990, v); SPL.push({ x, y, r: 16 + rnd() * 34, d: rnd() }); }
+function splats(t, wipe) {
+  SPL.forEach((s, i) => {
+    if (wipe !== null && lineSide(s.x, s.y, wipe) < 0) return;
+    const wob = 1 + .06 * Math.sin(t * 4 + i);
+    c.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, r = s.r * wob * (.8 + .3 * Math.sin(k * 2.3 + i)); c.lineTo(s.x + Math.cos(a) * r, s.y + Math.sin(a) * r * .8); } c.closePath(); ink('#7A4A12', 6);
+    c.fillStyle = 'rgba(255,230,170,.7)'; c.beginPath(); c.ellipse(s.x - s.r * .3, s.y - s.r * .25, s.r * .22, s.r * .12, -.5, 0, Math.PI * 2); c.fill();
+  });
+}
+// la raclette avance en diagonale : ligne passant par (wx, 540) inclinée
+function lineSide(x, y, wx) { return (x - wx) - (y - 540) * .55; }
+
+// ---------- le Monstre de graisse ----------
+function monster(t) {
+  const wake = prog(t, .35, .25), laugh = t > .6 && t < 3.2, panic = prog(t, 6.35, .3);
+  const wipe = prog(t, 7.55, .7), fall = prog(t, 8.25, .65);
+  let x = 540, y = 800, s = 1 + .08 * Math.sin(t * 3), rot = 0;
+  if (t < .35) s = .75 + .05 * Math.sin(t * 6);
+  else s *= .75 + .25 * outElastic(wake);
+  if (laugh) { y -= Math.abs(Math.sin(t * 9)) * 26; s *= 1 + .05 * Math.sin(t * 18); }
+  if (panic > 0 && wipe === 0) { x += Math.sin(t * 60) * 7 * panic; s *= 1 - .12 * panic; }
+  if (wipe > 0) { const e = inOut(wipe); x += 170 * e; y += 260 * e; s *= 1 - .3 * e; rot = .5 * e; }
+  if (fall > 0) { const e = inCubic(fall); x = lerp(710, 930, e); y = lerp(1060, 1450, e); s *= 1 - .75 * e; rot = .5 + 4 * e; }
+  if (t >= 8.9) return;
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+  const R = 230, col = panic > 0 ? ['#A8752F', '#7A4E18'] : ['#8E5A1A', '#5C3509'];
+  // corps gluant
+  const pts = []; for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; let r = R * (1 + .07 * Math.sin(a * 3 + t * 5) + .05 * Math.sin(a * 5 - t * 7)); if (a > .3 && a < 2.8) r *= 1 + .12 * Math.max(0, Math.sin(a * 6 + 1)); pts.push([Math.cos(a) * r, Math.sin(a) * r * .86]); }
+  const g = c.createRadialGradient(-60, -70, 20, 0, 0, R * 1.1); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]);
+  path(pts); c.fillStyle = g; c.fill(); c.lineWidth = 11; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+  // coulures
+  [[-120, 170, 90], [-20, 190, 140], [110, 175, 70], [190, 120, 60]].forEach(([dx, dy, len], i) => { const L2 = len * (1 + .25 * Math.sin(t * 2 + i)); rrect(dx - 16, dy - 20, 32, L2, 16); ink(col[1], 8); c.beginPath(); c.arc(dx, dy + L2 - 4, 22, 0, Math.PI * 2); ink(col[1], 8); });
+  // reflets
+  c.fillStyle = 'rgba(255,236,190,.55)'; c.beginPath(); c.ellipse(-100, -110, 60, 26, -.6, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(-150, -50, 18, 10, -.6, 0, Math.PI * 2); c.fill();
+  // visage
+  const eyeOpen = t < .35 ? 0 : 1, big = 1 + .35 * panic;
+  [-78, 78].forEach((ex, i) => {
+    c.save(); c.translate(ex, -40);
+    if (!eyeOpen) { c.beginPath(); c.arc(0, 0, 34, .2, Math.PI - .2); ink(null, 9); c.restore(); return; }
+    c.beginPath(); c.ellipse(0, 0, 44 * big, 50 * big, 0, 0, Math.PI * 2); ink('#FFD21F', 9);
+    const px = panic > 0 ? 0 : (t > 3.2 && t < 6 ? 14 : (i ? -6 : 6)), py = panic > 0 ? 0 : 6;
+    c.fillStyle = INK; c.beginPath(); c.arc(px, py, (panic > 0 ? 9 : 18), 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(px - 5, py - 6, 5, 0, Math.PI * 2); c.fill();
+    c.restore();
+    // sourcils : méchants, puis relevés de peur
+    c.save(); c.translate(ex, -104 - 14 * panic); c.rotate((i ? -1 : 1) * (panic > 0 ? -.35 : .45)); rrect(-48, -11, 96, 22, 11); ink(INK, 4); c.restore();
+  });
+  // bouche
+  if (panic > 0) { c.beginPath(); c.ellipse(0, 80, 46, 56 * (1 + .1 * Math.sin(t * 30)), 0, 0, Math.PI * 2); ink('#3A1204', 10); }
+  else if (laugh || t >= 3.2) {
+    const open = laugh ? 40 + 22 * Math.abs(Math.sin(t * 9)) : 24;
+    c.beginPath(); c.moveTo(-110, 50); c.quadraticCurveTo(0, 50 + open * 2.4, 110, 50); c.quadraticCurveTo(0, 50 + open * .4, -110, 50); c.closePath(); ink('#3A1204', 10);
+    c.fillStyle = '#FFF7E6'; for (let k = 0; k < 5; k++) { const tx = -80 + k * 40; path([[tx - 14, 54 + open * .2], [tx + 14, 54 + open * .2], [tx, 54 + open * .2 + 26]]); c.fill(); }
+  } else { c.beginPath(); c.moveTo(-60, 70); c.quadraticCurveTo(0, 90, 60, 66); ink(null, 9); }
+  // sueur et mousse quand BENET agit
+  if (panic > 0) {
+    [[170, -120], [-190, -90]].forEach(([sx, sy], i) => { const f = (t * 1.5 + i * .5) % 1; c.save(); c.translate(sx, sy + f * 60); c.globalAlpha = 1 - f; c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(18, 4, 0, 16); c.quadraticCurveTo(-18, 4, 0, -26); ink('#9FD8FF', 6); c.restore(); });
+    const foam = prog(t, 6.3, .6); for (let k = 0; k < 34; k++) { const a = k * 2.399, rr = 40 + (k * 37) % 170, ph = (t * 1.3 + k * .13) % 1; const bx = Math.cos(a) * rr, by = Math.sin(a) * rr * .8; c.globalAlpha = foam * (1 - ph * .6); c.beginPath(); c.arc(bx, by - ph * 18, (8 + (k % 4) * 6) * foam * (.6 + ph), 0, Math.PI * 2); ink('#FFFFFF', 4); }
+    c.globalAlpha = 1;
+  }
+  c.restore();
+}
+
+// ---------- Monsieur Dioss (logo officiel) avec le vrai flacon ----------
+function mascot(t) {
+  if (t < 3 || t >= 12) return null;
+  const MW = 560, MH = MW * MASCOT.height / MASCOT.width;
+  let x = 540, y = 1490, rot = 0, sx = 1, sy = 1;
+  const enter = prog(t, 3, .45);
+  if (t < 3.45) { x = lerp(1500, 540, outCubic(enter)); rot = -.18; }
+  else { const land = prog(t, 3.45, .5); rot = -.18 * (1 - outElastic(land)); sy = 1 - .12 * Math.sin(land * Math.PI) * (1 - land); sx = 2 - sy; }
+  if (t > 5.9 && t < 7.4) { const a = prog(t, 5.9, .25) * (1 - prog(t, 7.2, .2)); rot -= .14 * a; y -= 30 * a; }
+  if (t > 9 && t < 12) { const hop = Math.abs(Math.sin((t - 9) * Math.PI * 1.6)); y -= 60 * hop * (1 - prog(t, 11.4, .4)); sy = 1 + .06 * hop; sx = 2 - sy; }
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(sx, sy);
+  // ombre
+  c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(0, 6, MW * .42, 22, 0, 0, Math.PI * 2); c.fill();
+  c.drawImage(MASCOT, -MW / 2, -MH, MW, MH);
+  // le vrai flacon BENET dans sa main droite (à la place du spray du dessin)
+  const BH = 330, BW = BH * BOTTLE.width / BOTTLE.height, bx = -MW / 2 - 18, by = -MH - 20;
+  c.save(); c.translate(bx + BW / 2, by + BH); c.rotate(t > 5.9 && t < 7.4 ? -.25 * prog(t, 5.9, .25) * (1 - prog(t, 7.2, .2)) : 0);
+  c.shadowColor = 'rgba(255,255,255,.95)'; c.shadowBlur = 0; c.drawImage(BOTTLE, -BW / 2, -BH, BW, BH); c.restore();
+  c.restore();
+  return { x, y, MW, MH, nozzle: [x - MW / 2 - 18 + 8, y - MH - 20 + 30] };
+}
+// vitesse et poussière à l'arrivée
+function speedLines(t) {
+  const p = prog(t, 3, .5); if (p <= 0 || p >= 1) return;
+  c.strokeStyle = 'rgba(20,20,20,' + (.8 * (1 - p)) + ')'; c.lineCap = 'round';
+  for (let i = 0; i < 9; i++) { const y = 1130 + i * 42, x = lerp(1400, 600, outCubic(p)) + 60 + (i % 3) * 50; c.lineWidth = 10 - (i % 3) * 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 260 + (i % 2) * 120, y); c.stroke(); }
+  const d = prog(t, 3.35, .6); if (d > 0 && d < 1) for (let i = 0; i < 7; i++) { c.globalAlpha = 1 - d; c.beginPath(); c.arc(780 + i * 38 + d * 80 * (i % 3), 1480 - d * (40 + i * 12), 22 + d * 40, 0, Math.PI * 2); ink('#EFE2C8', 6); } c.globalAlpha = 1;
+}
+// la brume de BENET vers le monstre
+const MI = []; for (let i = 0; i < 260; i++) MI.push({ a: (rnd() - .5) * .6, sp: .55 + rnd() * .6, d: rnd() * .5, r: 9 + rnd() * 18 });
+function mist(t, m) {
+  const p = prog(t, 6.05, 1.1); if (!m || p <= 0 || p >= 1) return;
+  const [nx, ny] = m.nozzle, tx = 540, ty = 800, dx = tx - nx, dy = ty - ny, base = Math.atan2(dy, dx), len = Math.hypot(dx, dy);
+  MI.forEach(q => { const k = cl((p - q.d * .5) / .5, 0, 1); if (k <= 0 || k >= 1) return; const d = len * q.sp * outCubic(k) * 1.2, a = base + q.a * k; c.globalAlpha = (1 - k) * .9; c.beginPath(); c.arc(nx + Math.cos(a) * d, ny + Math.sin(a) * d, q.r * (.5 + k), 0, Math.PI * 2); c.fillStyle = '#EAF6FF'; c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(20,20,20,.35)'; c.stroke(); });
+  c.globalAlpha = 1;
+}
+// la raclette dorée
+function squeegee(t) {
+  const p = prog(t, 7.5, .8); if (p <= 0 || p >= 1) return null;
+  const wx = lerp(-200, 1400, inOut(p));
+  c.save(); c.translate(wx, 540); c.rotate(-Math.atan(.55));
+  rrect(-22, -560, 44, 1120, 18); ink('#F6B712', 10);
+  c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(-10, -540, 8, 1080);
+  rrect(18, -560, 26, 1120, 10); ink('#1d1d1d', 8);
+  rrect(-180, -40, 170, 80, 30); ink('#F6B712', 10);
+  c.restore();
+  return wx;
+}
+// étincelles de propreté
+function sparkles(t, a, list) { list.forEach(([x, y, d, s]) => { const p = prog(t, a + d, .9); if (p <= 0 || p >= 1) return; const k = p < .35 ? p / .35 : 1 - (p - .35) / .65; c.save(); c.globalAlpha = k; star4(x, y, s * (.5 + k * .7), p); ink('#FFFFFF', 6); c.restore(); }); }
+// onomatopées
+function sfx(t, a, d, txt, x, y, size, fill, rot) { const p = prog(t, a, d); if (p <= 0 || p >= 1) return; const k = outBack(prog(t, a, .18), 2.5), o = 1 - prog(t, a + d - .2, .2); comic(txt, x, y, size, fill, { rot, scale: .4 + .6 * k, alpha: o, stroke: 18 }); }
+
+// ---------- badges des bénéfices ----------
+const BEN = [['DÉGRAISSE', 'EN PROFONDEUR'], ['MOINS DE', 'FROTTAGE'], ['PRO ET', 'GRAND PUBLIC']];
+function badge(i, t, a) {
+  const p = prog(t, a, .35); if (p <= 0) return;
+  const k = outBack(p, 2.4), x = 300, y = 620 + i * 200;
+  c.save(); c.translate(x, y); c.rotate((i % 2 ? .04 : -.04) * (1 + (1 - p) * 4)); c.scale(k, k);
+  rrect(-250, -80, 500, 160, 40); ink('#00163F', 10);
+  c.beginPath(); c.arc(-170, 0, 56, 0, Math.PI * 2); ink('#FEDF10', 8);
+  c.save(); c.translate(-170, 0); c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = c.lineJoin = 'round';
+  if (i === 0) { c.beginPath(); c.moveTo(0, -30); c.bezierCurveTo(-12, -10, -22, 2, -22, 12); c.arc(0, 12, 22, Math.PI, 0, true); c.bezierCurveTo(22, 2, 12, -10, 0, -30); c.stroke(); }
+  if (i === 1) { c.beginPath(); c.moveTo(-24, 26); c.lineTo(24, 26); [-18, -6, 6, 18].forEach((hx, j) => { c.moveTo(hx, 26); c.lineTo(hx, -8 - [6, 22, 26, 14][j]); }); c.stroke(); }
+  if (i === 2) { c.beginPath(); c.moveTo(-28, 0); c.lineTo(0, -26); c.lineTo(28, 0); c.moveTo(-18, -8); c.lineTo(-18, 26); c.lineTo(18, 26); c.lineTo(18, -8); c.stroke(); }
+  c.restore();
+  c.textAlign = 'left'; c.textBaseline = 'middle';
+  const f1 = fitSize(BEN[i][0], 320, 52), f2 = fitSize(BEN[i][1], 320, 52), fs = Math.min(f1, f2);
+  c.font = `900 ${fs}px Archivo`; c.fillStyle = '#fff'; c.fillText(BEN[i][0], -90, -26); c.fillStyle = '#FEDF10'; c.fillText(BEN[i][1], -90, 30);
+  c.restore();
+}
+
+// ---------- fin : le réel ----------
+const PR = PROMO ? [['500 ml', '5 000 F CFA', '3 000 F'], ['750 ml', '7 500 F CFA', '5 000 F'], ['5 L', '', '24 000 F']]
+                 : [['500 ml', '', '5 000 F'], ['750 ml', '', '7 500 F'], ['5 L', '', '24 000 F']];
+function finale(t) {
+  // fond rayons
+  const g = c.createRadialGradient(540, 900, 50, 540, 900, 1300); g.addColorStop(0, '#5A2306'); g.addColorStop(.55, '#1C0903'); g.addColorStop(1, '#060201');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(720, 760); c.rotate(t * .25); c.fillStyle = 'rgba(255,180,60,.16)'; for (let i = 0; i < 18; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 1700, 0, .13); c.closePath(); c.fill(); c.rotate(Math.PI * 2 / 18); } c.restore();
+  // titre
+  const t1 = outBack(prog(t, 12.05, .3), 2), t2 = outBack(prog(t, 12.2, .3), 2);
+  comic('DÉCOLLE', 540, 250, 124, '#FFFFFF', { scale: t1, stroke: 18 });
+  comic('LA GRAISSE COLLÉE !', 540, 372, fitSize('LA GRAISSE COLLÉE !', 900, 100), '#FEDF10', { scale: t2, stroke: 18 });
+  // logo et flacon réel
+  const lk = outBack(prog(t, 12.1, .4)); c.save(); c.translate(270, 720); c.scale(lk, lk); c.rotate((1 - lk) * -.5); const LW2 = 400, LH2 = LW2 * LOGO.height / LOGO.width; c.drawImage(LOGO, -LW2 / 2, -LH2 / 2, LW2, LH2); c.restore();
+  const bk = outBack(prog(t, 12.2, .45)), BH = 600, BW = BH * BOTTLE.width / BOTTLE.height;
+  c.save(); c.translate(780, 1000 + 40 * Math.sin(t * 2.2) * .2); c.scale(bk, bk); c.rotate(.05 * Math.sin(t * 1.6));
+  c.shadowColor = 'rgba(255,170,60,.7)'; c.shadowBlur = 60; c.drawImage(BOTTLE, -BW / 2, -BH, BW, BH); c.restore();
+  // étiquettes de prix
+  PR.forEach(([sz, old, now], i) => {
+    const a = 12.5 + i * .16, k = outBack(prog(t, a, .3), 2.2); if (k <= 0) return;
+    c.save(); c.translate(190 + i * 350, 1120); c.scale(k, k); c.rotate((i - 1) * .03);
+    rrect(-160, -100, 320, 200, 28); ink('#FEDF10', 9);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.font = '900 44px Archivo'; c.fillText(sz, 0, -56);
+    if (old) { c.fillStyle = '#6b5a2a'; c.font = '800 32px Archivo'; c.fillText(old, 0, -8); const ow = c.measureText(old).width, s = outCubic(prog(t, a + .3, .3)); c.strokeStyle = '#F50715'; c.lineWidth = 6; c.beginPath(); c.moveTo(-ow / 2 - 6, -4); c.lineTo(-ow / 2 - 6 + (ow + 12) * s, -14); c.stroke(); }
+    c.fillStyle = '#6E0201'; const fs = fitSize(now, 280, 66); c.font = `900 ${fs}px Archivo`; c.fillText(now, 0, old ? 52 : 30);
+    c.restore();
+  });
+  // bandeau de commande
+  const bd = outBack(prog(t, 13.0, .4), 1.6); if (bd > 0) {
+    c.save(); c.translate(540, 1340 + 140 * (1 - bd));
+    rrect(-450, -75, 900, 150, 42); c.fillStyle = '#00163F'; c.fill(); c.lineWidth = 8; c.strokeStyle = '#0498FB'; c.stroke();
+    c.font = '800 44px Archivo'; const w1 = c.measureText('Commandez dès maintenant !').width; c.font = '900 58px Archivo'; const w2 = c.measureText('77 252 66 52').width;
+    const tw = 96 + 26 + Math.max(w1, w2 + 190), x0 = -tw / 2;
+    c.beginPath(); c.arc(x0 + 48, 0, 48, 0, Math.PI * 2); c.fillStyle = '#FEDF10'; c.fill();
+    c.save(); c.translate(x0 + 48, 0); c.rotate(t > 13.4 ? .25 * Math.sin((t - 13.4) * 18) * Math.max(0, 1 - (t - 13.4) * 1.2) : 0); c.fillStyle = '#00163F'; c.scale(2.2, 2.2); c.translate(-12, -12);
+    c.fill(new Path2D('M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z')); c.restore();
+    c.textAlign = 'left'; c.textBaseline = 'middle'; const tx = x0 + 96 + 26;
+    c.font = '800 44px Archivo'; c.fillStyle = '#fff'; c.fillText('Commandez dès ', tx, -28); c.fillStyle = '#FEDF10'; c.fillText('maintenant', tx + c.measureText('Commandez dès ').width, -28); c.fillStyle = '#fff'; c.fillText(' !', tx + c.measureText('Commandez dès maintenant').width, -28);
+    c.font = '900 58px Archivo'; c.fillText('77 252 66 52', tx, 30); c.font = '600 28px Inter'; c.fillText(' – Dakar et banlieue', tx + w2, 34);
+    c.restore();
+  }
+  if (PROMO) { const v = prog(t, 12.8, .3); c.globalAlpha = v; c.font = '600 30px Inter'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('Offre 500 ml et 750 ml : date de fin à confirmer', 540, 1245); c.globalAlpha = 1; }
+}
+
+// ---------- caméra : secousses et coups de zoom ----------
+const HITS = [[.35, 16], [3.45, 22], [6.05, 10], [7.55, 14], [8.9, 24], [9.6, 8], [10.3, 8], [11, 8], [12, 14], [12.5, 6], [12.66, 6], [12.82, 6], [13, 10]];
+function camera(t) {
+  let dx = 0, dy = 0; HITS.forEach(([h, a]) => { const e = t - h; if (e < 0 || e > .35) return; const k = a * Math.exp(-e * 12); dx += k * Math.sin(e * 90); dy += k * Math.cos(e * 70); });
+  const z = 1 + [[.35, .08], [3.45, .05], [6.05, .04], [8.9, .06], [12, .07]].reduce((m, [a, k]) => m + (t >= a ? k * (1 - outCubic(prog(t, a, .45))) : 0), 0);
+  c.translate(W / 2 + dx, H * .45 + dy); c.scale(z, z); c.translate(-W / 2, -H * .45);
+}
+
+function draw(t) {
+  t = cl(t, 0, DUR);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+  camera(t);
+  if (t < 12) {
+    const wx = t >= 7.5 ? (t < 8.3 ? lerp(-200, 1400, inOut(prog(t, 7.5, .8))) : 99999) : null;
+    kitchen(t, t > 8.9 ? prog(t, 9.1, 1.2) : 0);
+    splats(t, wx);
+    monster(t);
+    const m = mascot(t);
+    speedLines(t);
+    mist(t, m);
+    squeegee(t);
+    // bulles et onomatopées
+    bubble(['PERSONNE NE', 'ME DÉCOLLE !'], 540, 390, 860, 300, 520, 570, prog(t, .6, .3) * (1 - prog(t, 2.95, .15)), { size: 66, shout: true, fill: '#FEDF10' });
+    if (t > .8 && t < 2.9) ['HA', 'HA', 'HA'].forEach((h, i) => { const k = ((t - .8) * 1.6 + i * .33) % 1; comic(h, 860 + i * 40 - k * 40, 980 - k * 160, 46, '#FFFFFF', { alpha: 1 - k, rot: .2, stroke: 10 }); });
+    if (m) bubble(['AH BON ?'], 760, 770, 420, 150, 720, m.y - m.MH + 10, prog(t, 4.0, .25) * (1 - prog(t, 4.95, .12)), { size: 80 });
+    if (m) bubble(['BENET,', 'ACTION CHOC !'], 730, 760, 560, 210, 700, m.y - m.MH + 10, prog(t, 5.05, .25) * (1 - prog(t, 5.95, .12)), { size: 72, fill: '#FEDF10' });
+    sfx(t, 6.08, 1.0, 'PSCHITT !', 330, 1130, 120, '#9FE3FF', -.14);
+    bubble(['NOOON !'], 250, 450, 360, 150, 430, 640, prog(t, 6.7, .2) * (1 - prog(t, 7.5, .1)), { size: 80, shout: true });
+    sfx(t, 7.6, .7, 'SHLAK !', 760, 560, 130, '#FEDF10', .12);
+    sfx(t, 8.9, .9, 'SPLOTCH !', 580, 1290, 112, '#C98A3A', -.1);
+    if (t > 8.9 && t < 9.6) for (let i = 0; i < 8; i++) { const p = prog(t, 8.9, .6), a = -Math.PI / 2 + (i - 3.5) * .3; c.globalAlpha = 1 - p; c.beginPath(); c.arc(930 + Math.cos(a) * 160 * p, 1440 + Math.sin(a) * 200 * p + 260 * p * p, 14, 0, Math.PI * 2); ink('#8E5A1A', 5); } c.globalAlpha = 1;
+    // la hotte brille
+    if (t > 8.3) sparkles(t, 8.3, [[300, 700, .1, 46], [760, 660, .35, 60], [600, 900, .6, 40], [420, 880, .9, 54], [820, 900, 1.2, 44], [540, 620, 1.6, 52], [250, 940, 2.0, 40], [700, 760, 2.4, 50]]);
+    if (t > 9.2 && t < 10.2) { const m2 = mascot(t); if (m2) sparkles(t, 9.2, [[m2.x + 70, m2.y - m2.MH + 110, 0, 40]]); }
+    if (t >= 9) {
+      const a1 = outBack(prog(t, 9.05, .3), 2), a2 = outBack(prog(t, 9.2, .3), 2), o = 1 - prog(t, 11.85, .15);
+      comic('BENET', 540, 250, 124, '#FFFFFF', { scale: a1, stroke: 18, alpha: o });
+      comic('ÇA DÉCOLLE !', 540, 372, 104, '#FEDF10', { scale: a2, stroke: 18, alpha: o });
+      [9.6, 10.3, 11.0].forEach((a, i) => badge(i, t, a));
+    }
+  } else finale(t);
+  // transition : iris en étoile vers le réel
+  const ir = prog(t, 11.75, .5); if (ir > 0 && ir < 1) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const r = ir < .5 ? ir * 2 : (1 - ir) * 2; c.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, rr = (i % 2 ? .8 : 1) * 2400 * r; c.lineTo(540 + Math.cos(a) * rr, 960 + Math.sin(a) * rr); } c.closePath(); c.fillStyle = '#FEDF10'; c.fill(); c.lineWidth = 16; c.strokeStyle = INK; c.stroke(); c.restore(); }
+  c.restore();
+}
+window.seek = t => { draw(t); return Promise.resolve(); };
+window.DURATION = DUR;
+window.__ready();
+if (Q.has('render')) { draw(0); return; }
+const fit = () => { cv.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; }; fit(); addEventListener('resize', fit);
+const t0 = performance.now(); const loop = () => { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop();
+})();
+</script>
+</body>
+</html>
