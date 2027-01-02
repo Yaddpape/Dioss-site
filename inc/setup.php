@@ -7,7 +7,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'MD_SETUP_VERSION', '3' );
+define( 'MD_SETUP_VERSION', '4' );
 
 add_action( 'after_switch_theme', 'md_run_setup' );
 add_action( 'admin_init', function () {
