@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Monsieur DIOSS, bonne année 2027</title>
+<!--
+  Vœux 2027 de Monsieur DIOSS (MOTION.md, look A Prestige : bleu nuit, or, coup de raclette). 17,5 s, 1080 × 1920, 30 i/s.
+  Une seule horloge : window.seek(secondes). Ouvrir normalement : lecture en boucle. Avec ?render : l'export pilote seek().
+
+  1. 0 – 5,2 s    « 2026 » terni ; la raclette dorée passe et révèle « 2027 » en or. Étincelles, « BONNE ANNÉE ».
+  2. 5,2 – 11,2 s La gamme entre produit par produit sur deux étagères dorées, un reflet la traverse. « Fabriqué au Sénégal. »
+  3. 11,2 – 17,5 s Logo, « LE PATRON / DE LA PROPRETÉ », le numéro de commande, la grande signature en contour.
+  Choix du client (2 janvier 2027) : look Prestige, vœux + produits, signature « Le patron de la propreté », sans prix.
+  Entre les scènes, un fondu lent de 0,6 s ; dans une scène, rien ne repart.
+-->
+<style>
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+:root{--noir:#07080B;--nuit:#0A1428;--nuit2:#0F1C38;--or:#D9B25A;--or-clair:#F0CD7A;--pointe:#FFF3CF;--or-sombre:#7A5A12;--texte:#E8ECF3;--chapeau:#C3CBD9;--filet:#22314F}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;transform-origin:0 0;
+  background:radial-gradient(900px 900px at 100% 0%,rgba(19,36,73,.9),rgba(19,36,73,0) 70%),radial-gradient(1200px 1400px at 50% 45%,#0F1C38 0%,#0A1428 45%,#07080B 100%)}
+.abs{position:absolute}
+canvas{position:absolute;inset:0}
+.sc{position:absolute;inset:0;transform-origin:50% 45%}
+.sur{left:0;right:0;text-align:center;font:700 32px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+.sur::before{content:'';display:inline-block;width:64px;height:3px;background:var(--or);vertical-align:middle;margin:0 22px 6px 0}
+.h{left:40px;right:40px;text-align:center;font:900 124px/1.04 Archivo,sans-serif;letter-spacing:-.022em;color:#fff;text-transform:uppercase}
+.h b{color:var(--or);font-weight:900}
+.p{left:60px;right:60px;text-align:center;font:600 42px/1.35 Inter,sans-serif;color:var(--chapeau)}
+.p b{color:var(--texte);font-weight:700}
+#s1sur{top:520px}
+#s1h{top:1150px}
+#s1p{top:1310px}
+#s2sur{top:200px}
+#s2h{top:262px;font-size:104px}
+#s2p{top:1620px}
+.prod{transform-origin:50% 100%}
+.prod img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 30px rgba(0,0,0,.7))}
+.shelf{height:3px;left:60px;width:960px;background:linear-gradient(90deg,rgba(217,178,90,0),var(--or) 12%,var(--or-clair) 50%,var(--or) 88%,rgba(217,178,90,0));transform-origin:0 50%}
+#logo{left:230px;top:330px;width:620px}
+#s3sur{top:1000px}
+#s3h{top:1062px;font-size:96px;white-space:nowrap}
+#s3p{top:1380px}
+#sig{left:0;right:0;top:1640px;text-align:center;font:900 124px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2.5px #4A3C18;white-space:nowrap}
+.shine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.shine i{position:absolute;top:-10%;bottom:-10%;width:180px;left:-900px;background:linear-gradient(90deg,rgba(255,243,207,0),rgba(255,243,207,.6),rgba(255,243,207,0));transform:rotate(20deg)}
+#grain{opacity:.045;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="sc1" class="sc">
+  <canvas id="num" width="1080" height="1920"></canvas>
+  <div id="s1sur" class="abs sur">Monsieur DIOSS</div>
+  <div id="s1h" class="abs h">Bonne année</div>
+  <div id="s1p" class="abs p">Merci pour votre confiance.<br><b>Belle et propre année à tous !</b></div>
+ </div>
+ <div id="sc2" class="sc">
+  <div id="s2sur" class="abs sur">Toute la gamme</div>
+  <div id="s2h" class="abs h">Prête pour <b>2027</b></div>
+  <div id="sh1" class="abs shelf" style="top:1020px"></div>
+  <div id="sh2" class="abs shelf" style="top:1540px"></div>
+  <div id="prods"></div>
+  <div class="shine" id="shine2"><i></i></div>
+  <div id="s2p" class="abs p">Fabriqué au Sénégal.</div>
+ </div>
+ <div id="sc3" class="sc">
+  <img id="logo" class="abs" src="../../examples/logo-halo.png" alt="Monsieur DIOSS">
+  <div id="s3sur" class="abs sur">Bonne année 2027</div>
+  <div id="s3h" class="abs h">Le patron<br>de la <b>propreté</b></div>
+  <div id="s3p" class="abs p">Commandez : <b>77 252 66 52</b><br>monsieurdioss.com</div>
+  <div id="sig" class="abs">Monsieur Dioss</div>
+  <div class="shine" id="shine3"><i></i></div>
+ </div>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <canvas id="grain" width="1080" height="1920"></canvas>
+</div>
+<script>
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  var DUR = 17.5, F1 = 5.2, F2 = 11.2, FADE = .6;
+  var B0 = .5, BD = 1.9;                        // la raclette : départ, durée (MOTION.md §9)
+  // La gamme : fichier, gauche, bas, hauteur, moment d'entrée (un toutes les 0,45 s)
+  var PRODS = [['benet', 70, 1018, 520, 6.0], ['ultra', 520, 1018, 540, 6.45],
+               ['carreaux', 135, 1538, 460, 6.9], ['mousse', 346, 1538, 460, 7.35], ['ndombo', 577, 1538, 240, 7.8]];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), num = $('num'), nc = num.getContext('2d'), fx = $('fx'), c = fx.getContext('2d');
+  var cl = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  var prog = function (t, a, d) { return cl((t - a) / d, 0, 1); };
+  function bez(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0 || x >= 1) return x;
+      var t = x;
+      for (var i = 0; i < 8; i++) {
+        var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x;
+        var dx = 3 * x1 * (1 - t) * (1 - 4 * t + 3 * t * t) + 3 * x2 * t * (2 - 3 * t) + 3 * t * t;
+        if (Math.abs(dx) < 1e-6) break; t -= cx / dx;
+      }
+      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+    };
+  }
+  var enter = bez(.2, .7, .2, 1), wipe = bez(.62, 0, .28, 1), draw = bez(.6, 0, .2, 1);
+  function rise(el, t, a) { // apparition du site : fondu et montée de 26 px en 0,8 s ; ensuite, l'élément reste
+    var p = enter(prog(t, a, .8));
+    el.style.opacity = p; el.style.transform = 'translateY(' + (26 * (1 - p)) + 'px)'; el.style.visibility = t >= a ? 'visible' : 'hidden';
+  }
+  function star(x, y, s, a, al) { // étincelle à quatre branches
+    c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.beginPath();
+    for (var i = 0; i < 8; i++) { var r = i % 2 ? s * .22 : s, an = i * Math.PI / 4; c.lineTo(Math.sin(an) * r, -Math.cos(an) * r); }
+    c.closePath(); c.shadowColor = 'rgba(255,243,207,.9)'; c.shadowBlur = 24; c.fill(); c.restore();
+  }
+  function sparkle(t, x, y, t0, s) { // grossit, tourne de 45°, s'éteint en 1,1 s
+    var p = prog(t, t0, 1.1); if (p <= 0 || p >= 1) return;
+    var sc = p < .35 ? p / .35 : 1 - (p - .35) / .65 * .6, al = p < .35 ? p / .35 : 1 - (p - .35) / .65;
+    c.fillStyle = '#FFF3CF'; star(x, y, s * sc, p * Math.PI / 4, al);
+  }
+  function burst(t, x, y, t0) { // petit feu d'artifice : douze étincelles qui s'écartent et retombent
+    var p = prog(t, t0, 1.4); if (p <= 0 || p >= 1) return;
+    var r = 220 * bez(.2, .7, .2, 1)(p), al = 1 - p;
+    for (var i = 0; i < 12; i++) {
+      var an = i * Math.PI / 6 + t0, px = x + Math.cos(an) * r, py = y + Math.sin(an) * r + 90 * p * p;
+      c.fillStyle = i % 3 ? '#F0CD7A' : '#FFF3CF'; star(px, py, (i % 2 ? 14 : 22) * (1 - .5 * p), an, al);
+    }
+    c.fillStyle = 'rgba(255,243,207,' + (.5 * (1 - prog(t, t0, .25))) + ')'; c.beginPath(); c.arc(x, y, 40 * prog(t, t0, .25) + 4, 0, 6.283); c.fill();
+  }
+
+  // ---- scène 1 : 2026 terni, la raclette révèle 2027 en or ----
+  var NY = 900, NF = '900 280px Archivo';
+  function numerals(t) {
+    nc.clearRect(0, 0, 1080, 1920);
+    nc.font = NF; nc.textAlign = 'center'; nc.textBaseline = 'middle';
+    // la lame traverse tout l'écran, inclinée de 16 % (décalage de 16 % de la largeur du haut en bas)
+    var tilt = .16 * 1080, w = wipe(prog(t, B0, BD)), x = -60 + (1080 + tilt + 120) * w;
+    var top = 0, bot = 1920, tl = tilt;
+    // l'ancienne année, ternie (derrière la lame)
+    nc.save(); nc.beginPath(); nc.moveTo(x, top - 40); nc.lineTo(1100, top - 40); nc.lineTo(1100, bot + 40); nc.lineTo(x - tl, bot + 40); nc.closePath(); nc.clip();
+    nc.filter = 'blur(3px)'; nc.lineWidth = 4; nc.strokeStyle = '#4A3C18'; nc.strokeText('2026', 540, NY);
+    nc.globalAlpha = .35; nc.fillStyle = '#1E283D'; nc.fillText('2026', 540, NY); nc.restore();
+    // la nouvelle, en or (devant la lame)
+    if (w > 0) {
+      nc.save(); nc.beginPath(); nc.moveTo(-20, top - 40); nc.lineTo(x, top - 40); nc.lineTo(x - tl, bot + 40); nc.lineTo(-20, bot + 40); nc.closePath(); nc.clip();
+      var g = nc.createLinearGradient(0, NY - 130, 0, NY + 130);
+      g.addColorStop(0, '#FFF3CF'); g.addColorStop(.35, '#F0CD7A'); g.addColorStop(.7, '#D9B25A'); g.addColorStop(1, '#7A5A12');
+      nc.shadowColor = 'rgba(217,178,90,.45)'; nc.shadowBlur = 50; nc.fillStyle = g; nc.fillText('2027', 540, NY); nc.restore();
+    }
+    if (w > 0 && w < 1) { // reflet clair qui suit la lame, puis la lame or métal (MOTION.md §6)
+      nc.save();
+      var rg = nc.createLinearGradient(x - 240, 0, x, 0); rg.addColorStop(0, 'rgba(255,243,207,0)'); rg.addColorStop(1, 'rgba(255,243,207,.13)');
+      nc.beginPath(); nc.moveTo(x - 240, top - 40); nc.lineTo(x, top - 40); nc.lineTo(x - tl, bot + 40); nc.lineTo(x - tl - 240, bot + 40); nc.closePath();
+      nc.fillStyle = rg; nc.fill();
+      var lg = nc.createLinearGradient(x - 22, 0, x + 6, 0);
+      lg.addColorStop(0, '#7A5A12'); lg.addColorStop(.3, '#D9B25A'); lg.addColorStop(.52, '#FFF3CF'); lg.addColorStop(.7, '#F0CD7A'); lg.addColorStop(1, '#000');
+      nc.beginPath(); nc.moveTo(x - 22, top - 70); nc.lineTo(x + 6, top - 70); nc.lineTo(x + 6 - tl, bot + 70); nc.lineTo(x - 22 - tl, bot + 70); nc.closePath();
+      nc.fillStyle = lg; nc.fill(); nc.restore();
+    }
+  }
+
+  // ---- scène 2 : la gamme ----
+  var prodEls = PRODS.map(function (p) {
+    var d = document.createElement('div'); d.className = 'abs prod';
+    var im = new Image(); im.src = 'produits/' + p[0] + '.webp'; im.alt = ''; d.appendChild(im); $('prods').appendChild(d);
+    d._im = im; return d;
+  });
+  function layout() {
+    PRODS.forEach(function (p, i) {
+      var im = prodEls[i]._im, w = p[3] * im.naturalWidth / im.naturalHeight;
+      prodEls[i].style.cssText += ';left:' + p[1] + 'px;top:' + (p[2] - p[3]) + 'px;width:' + w + 'px;height:' + p[3] + 'px';
+    });
+  }
+
+  function seekNow(t) {
+    t = cl(t, 0, DUR);
+    var o1 = 1 - prog(t, F1, FADE), o2 = prog(t, F1, FADE) * (1 - prog(t, F2, FADE)), o3 = prog(t, F2, FADE);
+    [['sc1', o1, 0], ['sc2', o2, F1], ['sc3', o3, F2]].forEach(function (s) {
+      var el = $(s[0]); el.style.opacity = s[1]; el.style.visibility = s[1] > 0 ? 'visible' : 'hidden';
+      el.style.transform = 'scale(' + (1.03 + .03 * prog(t, s[2], 7)) + ')';   // la tenue : un zoom lent
+    });
+    c.clearRect(0, 0, 1080, 1920);
+    // 1
+    if (o1 > 0) {
+      numerals(t); rise($('s1sur'), t, .2); rise($('s1h'), t, 2.4); rise($('s1p'), t, 2.48);
+      c.save(); c.globalAlpha = o1;
+      sparkle(t, 300, 800, 1.7, 70); sparkle(t, 760, 1010, 2.0, 60); sparkle(t, 880, 770, 2.25, 80);
+      burst(t, 250, 380, 3.0); burst(t, 830, 330, 3.6); burst(t, 560, 250, 4.3);
+      c.restore();
+    }
+    // 2
+    if (o2 > 0) {
+      rise($('s2sur'), t, F1 + .3); rise($('s2h'), t, F1 + .38);
+      [['sh1', F1 + .6], ['sh2', F1 + .9]].forEach(function (s) { $(s[0]).style.transform = 'scaleX(' + draw(prog(t, s[1], 1.8)) + ')'; });
+      PRODS.forEach(function (p, i) { rise(prodEls[i], t, p[4]); });
+      var q2 = prog(t, 9.3, 1.1); $('shine2').firstChild.style.left = (q2 > 0 && q2 < 1 ? -500 + 2000 * q2 : -900) + 'px';
+      rise($('s2p'), t, 9.6);
+      c.save(); c.globalAlpha = o2; sparkle(t, 700, 560, 9.5, 60); sparkle(t, 250, 1200, 9.8, 50); sparkle(t, 880, 1350, 10.1, 56); c.restore();
+    }
+    // 3
+    if (o3 > 0) {
+      rise($('logo'), t, F2 + .4); rise($('s3sur'), t, F2 + .8); rise($('s3h'), t, F2 + .88); rise($('s3p'), t, F2 + 1.6); rise($('sig'), t, F2 + 1.8);
+      var q3 = prog(t, F2 + 2.4, 1.0); $('shine3').firstChild.style.left = (q3 > 0 && q3 < 1 ? -500 + 2000 * q3 : -900) + 'px';
+      c.save(); c.globalAlpha = o3;
+      sparkle(t, 820, 400, F2 + 1.0, 70); sparkle(t, 250, 700, F2 + 1.3, 56);
+      burst(t, 220, 900, F2 + 3.0); burst(t, 860, 820, F2 + 3.8); burst(t, 540, 180, F2 + 4.6);
+      c.restore();
+    }
+  }
+  window.seek = function (t) { seekNow(t); return Promise.resolve(); };
+  window.DURATION = DUR;
+
+  // grain argentique fixe
+  (function () { var g = $('grain').getContext('2d'), d = g.createImageData(1080, 1920), s = 7;
+    for (var i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; var v = s & 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); })();
+
+  function fit() { var sc = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = 'scale(' + sc + ')'; }
+  window.ready = document.fonts.ready.then(function () {
+    return Promise.all(['900 40px Archivo', '800 40px Archivo', '600 20px Inter', '700 20px Inter'].map(function (f) { return document.fonts.load(f); }));
+  }).then(function () {
+    return Promise.all(prodEls.map(function (d) { return d._im.decode(); }).concat([$('logo').decode()]));
+  }).then(function () {
+    layout();
+    var sig = $('sig'); for (var fs = 124; fs > 60; fs -= 2) { sig.style.fontSize = fs + 'px'; if (sig.scrollWidth <= 1000) break; }
+  });
+  if (Q.has('render')) { window.ready.then(function () { seekNow(0); }); return; }
+  fit(); addEventListener('resize', fit);
+  window.ready.then(function () {
+    var t0 = performance.now();
+    (function loop() { seekNow(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })();
+  });
+})();
+</script>
+</body>
+</html>
